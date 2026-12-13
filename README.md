@@ -91,9 +91,9 @@ before you merge.
 
 ### Custom domain
 
-No custom domain is attached yet; canonical, Open Graph, `robots.txt` and
-`sitemap.xml` all use `https://website-builder-portfolio.vercel.app`. When a
-domain is chosen:
+The site is served from `https://easywurld.com.ng`. Canonical, Open Graph,
+`robots.txt`, `sitemap.xml` and every demo backlink use that origin. To move to
+a different domain:
 
 1. Add it in the Vercel dashboard.
 2. Set `VITE_SITE_URL=https://your-domain` in the project environment.

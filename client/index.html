@@ -8,10 +8,7 @@
       name="description"
       content="We build websites, write the words and set up simple systems for small businesses in Lagos. Clear sites that load fast, show up in search and turn visitors into messages. Simplify. Optimize. Grow."
     />
-    <link
-      rel="canonical"
-      href="easywurld.com.ng"
-    />
+    <link rel="canonical" href="https://easywurld.com.ng/" />
 
     <meta
       property="og:title"
@@ -24,14 +21,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Easywurld" />
     <meta property="og:locale" content="en_NG" />
-    <meta
-      property="og:url"
-      content="easywurld.com.ng"
-    />
-    <meta
-      property="og:image"
-      content="easywurld.com.ng"
-    />
+    <meta property="og:url" content="https://easywurld.com.ng/" />
+    <meta property="og:image" content="https://easywurld.com.ng/brand/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -45,7 +36,7 @@
     />
     <meta
       name="twitter:image"
-      content="easywurld.com.ng"
+      content="https://easywurld.com.ng/brand/og.png"
     />
     <meta
       name="twitter:description"
@@ -132,6 +123,43 @@
         }
       }
     </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+      /* Meta Pixel — set the ID below (a 15-16 digit number from Meta Events
+         Manager). Nothing is sent while the placeholder is in place, so the
+         page stays clean until the ID is added. */
+      (function () {
+        var PIXEL_ID = "REPLACE_WITH_META_PIXEL_ID";
+        if (!/^\d{15,16}$/.test(PIXEL_ID)) return;
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod
+              ? n.callMethod.apply(n, arguments)
+              : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = !0;
+          n.version = "2.0";
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(
+          window,
+          document,
+          "script",
+          "https://connect.facebook.net/en_US/fbevents.js"
+        );
+        fbq("init", PIXEL_ID);
+        fbq("track", "PageView");
+      })();
+    </script>
+    <!-- End Meta Pixel Code -->
   </head>
 
   <body>

@@ -34,8 +34,7 @@ export const BRAND = {
 const ENV =
   (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
 
-export const SITE_URL =
-  ENV.VITE_SITE_URL ?? "https://website-builder-portfolio.vercel.app";
+export const SITE_URL = ENV.VITE_SITE_URL ?? "https://easywurld.com.ng";
 
 /** One-line description used wherever a short summary is needed. */
 export const DESCRIPTION =
