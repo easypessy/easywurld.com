@@ -126,11 +126,10 @@
 
     <!-- Meta Pixel Code -->
     <script>
-      /* Meta Pixel — set the ID below (a 15-16 digit number from Meta Events
-         Manager). Nothing is sent while the placeholder is in place, so the
-         page stays clean until the ID is added. */
+      /* Meta Pixel. The guard only exists so a malformed or missing ID can
+         never inject a broken fbevents.js request. */
       (function () {
-        var PIXEL_ID = "REPLACE_WITH_META_PIXEL_ID";
+        var PIXEL_ID = "2994109460972476";
         if (!/^\d{15,16}$/.test(PIXEL_ID)) return;
         !(function (f, b, e, v, n, t, s) {
           if (f.fbq) return;
