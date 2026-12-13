@@ -13,8 +13,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SITE =
-  process.env.VITE_SITE_URL ?? "https://website-builder-portfolio.vercel.app";
+const SITE = process.env.VITE_SITE_URL ?? "https://easywurld.com.ng";
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 const DATA_DIR = path.join(ROOT, "client", "src", "data");
