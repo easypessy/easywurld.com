@@ -2201,3 +2201,98 @@ img {
 .lead-done-mark-alt {
   background: var(--accent);
 }
+
+/* ---------------------------------------------------------- /services plain
+   The services page is meant to be read by someone skimming on a phone:
+   four short lines at the top, then "this is for you if" and "what you get"
+   before any list of features. */
+.svc-short {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px 32px;
+  margin-top: 26px;
+}
+
+.svc-good,
+.svc-get,
+.svc-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.svc-good li,
+.svc-get li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.svc-good li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.svc-get li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 0.9em;
+}
+
+.svc-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.svc-items li {
+  position: relative;
+  padding-left: 16px;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.svc-items li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.svc-faq-item {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.svc-faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .svc-short {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .svc-short,
+  .svc-items {
+    grid-template-columns: 1fr;
+  }
+}

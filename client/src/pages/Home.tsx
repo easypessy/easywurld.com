@@ -12,6 +12,7 @@ import {
   HOME_WHY,
   HOME_WORK,
   MARQUEE,
+  svcSlug,
 } from "@/data/content";
 import { ANSWERS } from "@/data/answers";
 import ProjectCard from "@/components/site/ProjectCard";
@@ -90,10 +91,10 @@ export default function Home() {
             <h2 style={{ maxWidth: "20ch" }}>{HOME_SERVICES.title}</h2>
           </Reveal>
           <div style={{ marginTop: 30, borderTop: "1px solid var(--line)" }}>
-            {HOME_SERVICES.items.map(({ n, title, body }, i) => (
+            {HOME_SERVICES.items.map(({ n, title, body, category }, i) => (
               <Reveal key={n} delay={i * 40}>
                 <Link
-                  href="/services"
+                  href={`/services#${svcSlug(category)}`}
                   style={{
                     display: "grid",
                     gridTemplateColumns: "56px 1.1fr 1.5fr 24px",
