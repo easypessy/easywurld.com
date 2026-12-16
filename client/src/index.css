@@ -1148,6 +1148,167 @@ section {
   color: var(--muted);
 }
 
+/* ---------- lead capture ----------
+   One form, four places: the slide-in card, the contact brief, the free-review
+   form and the footer sign-up. Shared rules so they cannot look like four
+   different sites. */
+.lead-card {
+  position: fixed;
+  z-index: 90;
+  left: 20px;
+  bottom: 20px;
+  width: min(372px, calc(100vw - 40px));
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgb(20 23 15 / 16%);
+  padding: 24px 22px 14px;
+  animation: lead-in 0.32s var(--ease) both;
+}
+.lead-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+@keyframes lead-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lead-card {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  /* Sits above the chat launcher, which owns the bottom-right corner. */
+  .lead-card {
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    width: auto;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+}
+.lead-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.lead-card-close:hover {
+  background: var(--beige);
+}
+.lead-card-title {
+  font-size: var(--t-md);
+  margin: 8px 0 8px;
+  padding-right: 20px;
+}
+.lead-card-body {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  margin-bottom: 18px;
+}
+.lead-card .field {
+  margin-bottom: 12px;
+}
+.lead-card .btn,
+.lead-form-footer .btn {
+  width: 100%;
+  justify-content: center;
+}
+.lead-card-later {
+  display: block;
+  margin: 4px auto 0;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 16px;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.consent input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  accent-color: var(--green);
+}
+.lead-error {
+  margin-top: 10px;
+  font-size: var(--t-xs);
+  color: #a12a1c;
+}
+.lead-done {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--beige);
+  padding: 20px;
+}
+.lead-done-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+}
+.lead-done-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.lead-done-body {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+.footer-signup {
+  margin-top: 22px;
+}
+.footer-signup p {
+  color: #c3d2c8;
+  font-size: var(--t-xs);
+  max-width: 32ch;
+}
+.footer-signup .field label {
+  color: #c3d2c8;
+}
+.footer-signup .field input {
+  background: #0f3a2d;
+  border-color: #2c5a49;
+  color: var(--paper);
+}
+.footer-signup .field input::placeholder {
+  color: #8fa89a;
+}
+.footer-signup .consent {
+  color: #c3d2c8;
+}
+
 /* ---------- misc ---------- */
 .kicker {
   font-family: var(--fm);
@@ -1459,6 +1620,9 @@ section {
 .filters button,
 .hdr nav a,
 .ftr-links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   min-height: 44px;
 }
 .btn {
@@ -1903,5 +2067,132 @@ img {
   }
   .of-card:hover > div {
     transform: none;
+  }
+}
+
+/* ---------- answers page ---------- */
+.answer-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.answer-jump a {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+}
+.answer-jump a:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+.answer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  scroll-margin-top: 96px;
+}
+.answer h2 {
+  font-size: var(--t-lg);
+  margin-bottom: 14px;
+  max-width: 30ch;
+}
+.answer p {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.answer-short {
+  font-size: var(--t-base) !important;
+  color: var(--ink) !important;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 16px;
+}
+.answer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: var(--t-sm);
+}
+
+/* ---------- privacy page ---------- */
+.policy h2 {
+  font-size: var(--t-lg);
+  margin: 34px 0 12px;
+}
+.policy h2:first-child {
+  margin-top: 0;
+}
+.policy p,
+.policy li {
+  font-size: var(--t-sm);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.policy p {
+  margin-bottom: 12px;
+}
+.policy ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.policy li {
+  margin-bottom: 8px;
+}
+
+/* ---------- homepage answers band ---------- */
+.home-answer {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 24px;
+  gap: 20px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.home-answer:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.home-answer-q {
+  font-family: var(--fh);
+  font-size: var(--t-md);
+  line-height: 1.3;
+}
+.home-answer-a {
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.home-answer svg {
+  margin-top: 4px;
+  color: var(--accent);
+}
+.home-answer:hover .home-answer-q {
+  color: var(--accent);
+}
+@media (max-width: 880px) {
+  .home-answer {
+    grid-template-columns: 1fr 24px;
+  }
+  .home-answer-a {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .home-answer svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Six nav links plus the CTA need a little more room before the burger. */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .hdr nav {
+    gap: 16px;
   }
 }

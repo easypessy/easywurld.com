@@ -1,4 +1,35 @@
+# Easywurld — everything here is public. Nothing to hide, so nothing blocked.
+
 User-agent: *
+Allow: /
+
+# Answer engines and AI crawlers are welcome: the /answers page exists to be
+# quoted. Listed explicitly because some default allowlists miss them.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://easywurld.com.ng/sitemap.xml

@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { Link } from "wouter";
+import { Mail, MessageCircle } from "lucide-react";
 import { CATEGORIES } from "@/data";
 import { BRAND, CONTACT_PAGE } from "@/data/content";
-import { Seo, Reveal } from "@/components/site/Layout";
+import { Seo, Reveal, JsonLd, breadcrumbs } from "@/components/site/Layout";
+import LeadForm from "@/components/site/LeadForm";
 
 const {
   seo,
@@ -11,6 +12,8 @@ const {
   lead,
   whatsappTitle,
   whatsappBody,
+  emailTitle,
+  emailBody,
   nextTitle,
   next,
   location,
@@ -18,63 +21,17 @@ const {
 } = CONTACT_PAGE;
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
-
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const get = (k: string) => String(f.get(k) ?? "").trim();
-
-    /* Honeypot: real visitors never see or fill this field. If it has a value
-       we assume a bot and quietly do nothing. */
-    if (get("company")) {
-      setSent(true);
-      return;
-    }
-
-    const lines = [
-      CONTACT_PAGE.messageIntro,
-      "",
-      `Name: ${get("name")}`,
-      `Business: ${get("business") || "—"}`,
-      `Needs help with: ${get("service")}`,
-      `Link: ${get("link") || "—"}`,
-      `Contact: ${get("contact") || "—"}`,
-      "",
-      `What I'm trying to solve: ${get("problem") || "—"}`,
-    ];
-    /* Best-effort capture. Opening WhatsApp below is the primary path; this
-       just records the brief if the visitor closes the tab before sending.
-       Nothing here blocks or delays the WhatsApp open. */
-    fetch("/api/enquiry", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        name: get("name"),
-        business: get("business"),
-        service: get("service"),
-        problem: get("problem"),
-        link: get("link"),
-        contact: get("contact"),
-        company: get("company"),
-        page: "contact",
-      }),
-      keepalive: true,
-    }).catch(() => {});
-
-    window.open(
-      `${BRAND.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`,
-      "_blank",
-      "noopener"
-    );
-    setSent(true);
-  }
-
-  const field = form.fields;
-
   return (
     <>
       <Seo title={seo.title} description={seo.description} path="/contact" />
+      <JsonLd
+        id="contact-crumbs"
+        data={breadcrumbs(
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" }
+        )}
+      />
+
       <section style={{ paddingBottom: 24 }}>
         <div className="wrap">
           <Reveal>
@@ -102,9 +59,25 @@ export default function Contact() {
                 <MessageCircle size={18} /> {BRAND.phoneDisplay}
               </a>
 
+              {/* The address is a real mailbox on Zoho Mail — not an alias that
+                  disappears into a black hole. */}
               <div
                 style={{
-                  marginTop: 40,
+                  marginTop: 32,
+                  borderTop: "1px solid var(--line)",
+                  paddingTop: 26,
+                }}
+              >
+                <h3>{emailTitle}</h3>
+                <p>{emailBody}</p>
+                <a href={BRAND.emailHref} className="btn btn-ghost">
+                  <Mail size={18} /> {BRAND.email}
+                </a>
+              </div>
+
+              <div
+                style={{
+                  marginTop: 32,
                   borderTop: "1px solid var(--line)",
                   paddingTop: 26,
                 }}
@@ -125,14 +98,19 @@ export default function Contact() {
               </div>
 
               <div className="note" style={{ marginTop: 26 }}>
-                <p>{location}</p>
+                <p style={{ marginBottom: 0 }}>
+                  {location}{" "}
+                  <Link href="/privacy" className="textlink">
+                    What we do with your details
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={80}>
-            <form
-              onSubmit={submit}
+            <div
               style={{
                 background: "var(--white)",
                 border: "1px solid var(--line)",
@@ -143,95 +121,32 @@ export default function Contact() {
                 {form.kicker}
               </p>
 
-              {/* Honeypot — visually hidden, not announced to screen readers. */}
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="company">{field.company.label}</label>
-                <input
-                  id="company"
-                  name="company"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  placeholder={field.company.placeholder}
-                />
-              </div>
+              <LeadForm
+                source="contact page"
+                interest="project"
+                variant="brief"
+                askBusiness
+                askMessage
+                askLink
+                needOptions={[...CATEGORIES, CONTACT_PAGE.fallbackService]}
+                submitLabel={form.submit}
+              />
 
-              <div className="field">
-                <label htmlFor="name">{field.name.label}</label>
-                <input
-                  id="name"
-                  name="name"
-                  required
-                  autoComplete="name"
-                  placeholder={field.name.placeholder}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="business">{field.business.label}</label>
-                <input
-                  id="business"
-                  name="business"
-                  autoComplete="organization"
-                  placeholder={field.business.placeholder}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="service">{field.service.label}</label>
-                <select
-                  id="service"
-                  name="service"
-                  defaultValue={CATEGORIES[0]}
-                >
-                  {CATEGORIES.map(c => (
-                    <option key={c}>{c}</option>
-                  ))}
-                  <option>{CONTACT_PAGE.fallbackService}</option>
-                </select>
-              </div>
-              <div className="field">
-                <label htmlFor="problem">{field.problem.label}</label>
-                <textarea
-                  id="problem"
-                  name="problem"
-                  rows={4}
-                  placeholder={field.problem.placeholder}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="link">{field.link.label}</label>
-                <input
-                  id="link"
-                  name="link"
-                  placeholder={field.link.placeholder}
-                />
-                <span className="hint">{field.link.hint}</span>
-              </div>
-              <div className="field">
-                <label htmlFor="contact">{field.contact.label}</label>
-                <input
-                  id="contact"
-                  name="contact"
-                  required
-                  placeholder={field.contact.placeholder}
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="btn btn-solid"
-                style={{ width: "100%", justifyContent: "center" }}
-              >
-                {form.submit} <ArrowUpRight size={17} />
-              </button>
-              <p className="hint" style={{ marginTop: 12, marginBottom: 0 }}>
+              <p className="hint" style={{ marginTop: 14 }}>
                 {form.footnote}
               </p>
-              {sent && (
-                <p role="status" className="note" style={{ marginTop: 16 }}>
-                  {form.sent}
-                </p>
-              )}
-            </form>
+
+              <p className="hint" style={{ marginTop: 10 }}>
+                <a
+                  href={BRAND.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="textlink"
+                >
+                  {form.whatsappInstead}
+                </a>
+              </p>
+            </div>
           </Reveal>
         </div>
       </section>

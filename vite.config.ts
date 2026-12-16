@@ -1,7 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { renderPrerender } from "./client/src/data/content";
 
 /**
@@ -26,8 +26,98 @@ function prerenderPlugin(): Plugin {
   };
 }
 
+/**
+ * Serves /api/lead and /api/enquiry during `npm run dev`.
+ *
+ * Vercel runs these as functions in production; Vite does not, so without this
+ * every form in local development answered 404 and the only way to test a lead
+ * was to deploy. The real handler is loaded — not a mock — so validation,
+ * honeypot checks and error messages behave exactly as they will in production.
+ * Without LEADS_WEBHOOK_URL set, it answers { stored: false }, which is also
+ * what production does until the sheet webhook is configured.
+ */
+function devApiPlugin(): Plugin {
+  const routes: Record<string, string> = {
+    "/api/lead": path.resolve(import.meta.dirname, "api", "lead.ts"),
+    "/api/enquiry": path.resolve(import.meta.dirname, "api", "enquiry.ts"),
+  };
+
+  async function handle(
+    server: ViteDevServer,
+    req: any,
+    res: any,
+    file: string
+  ) {
+    let raw = "";
+    req.on("data", (chunk: Buffer) => (raw += chunk));
+    req.on("end", async () => {
+      const send = (code: number, body: unknown) => {
+        res.statusCode = code;
+        res.setHeader("content-type", "application/json");
+        res.end(JSON.stringify(body));
+      };
+      try {
+        const mod = await server.ssrLoadModule(file);
+        let body: unknown = {};
+        try {
+          body = JSON.parse(raw || "{}");
+        } catch {
+          body = {};
+        }
+        const fakeRes = {
+          statusCode: 200,
+          status(code: number) {
+            this.statusCode = code;
+            return this;
+          },
+          setHeader(key: string, value: string) {
+            res.setHeader(key, value);
+          },
+          json(payload: unknown) {
+            send(this.statusCode, payload);
+          },
+          end() {
+            res.end();
+          },
+        };
+        await mod.default(
+          {
+            method: req.method,
+            body,
+            headers: req.headers,
+            socket: req.socket,
+          },
+          fakeRes
+        );
+      } catch (err) {
+        send(500, { ok: false, error: String(err) });
+      }
+    });
+  }
+
+  return {
+    name: "easywurld-api-dev",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = (req.url ?? "").split("?")[0];
+        const file = routes[url];
+        if (!file) return next();
+        if (req.method !== "POST") {
+          res.statusCode = 405;
+          res.setHeader("content-type", "application/json");
+          return res.end(
+            JSON.stringify({ ok: false, error: "Method not allowed" })
+          );
+        }
+        void handle(server, req, res, file);
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), prerenderPlugin()],
+  plugins: [react(), tailwindcss(), prerenderPlugin(), devApiPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
