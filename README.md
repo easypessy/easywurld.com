@@ -104,6 +104,27 @@ Without `LEADS_WEBHOOK_URL` set, forms still work — the endpoint just answers
 Two rules the code enforces: consent is an explicit tick (no pre-ticked box),
 and a lead with no readable email is rejected rather than half-stored.
 
+## How the site talks about the work
+
+The services page is read by people who are not going to read a services page.
+The rule there, and on the homepage service rows, is mechanical:
+
+- no sentence longer than 15 words,
+- no word longer than 13 letters,
+- none of the banned jargon (`strategy`, `solution`, `leverage`, `seamless`,
+  `optimise`, `deliverable`, `funnel`, `journey`, `positioning`, …).
+
+`client/src/data/services.test.ts` enforces all three and names the offending
+string. If a sentence fails, rewrite the sentence — do not relax the limit. The
+current copy averages about 12 words a sentence and reads at roughly a
+10-year-old level, which is as plain as copy can get while still saying
+"website", "Google" and "business".
+
+The same seven names are used in four places on purpose — the page headings,
+the homepage rows, `servicesJsonLd()` and the `OfferCatalog` in
+`client/index.html` — so a person, Google and an AI assistant are told the same
+thing.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a

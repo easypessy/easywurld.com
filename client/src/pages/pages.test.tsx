@@ -14,6 +14,7 @@ import Answers from "./Answers";
 import Contact from "./Contact";
 import FreeReview from "./FreeReview";
 import Privacy from "./Privacy";
+import Services from "./Services";
 
 /* wouter's memory-location hook relies on useSyncExternalStore, which has no
    server snapshot. A plain hook is all the router needs here: the path is
@@ -46,6 +47,26 @@ describe("pages render", () => {
       expect(html).toContain(a.short);
     }
     expect(html).toContain('id="website-cost-lagos"');
+  });
+
+  it("renders every service in plain words, with its own anchor", async () => {
+    const { SERVICES_PAGE, svcSlug } = await import("@/data/content");
+    const { CATEGORIES } = await import("@/data/types");
+    const html = decode(render("/services", <Services />));
+
+    // The three-second summary has to be on the page, not only in a variable.
+    expect(html).toContain(SERVICES_PAGE.inShort.line);
+    expect(html).toContain("What you get");
+
+    for (const c of CATEGORIES) {
+      const d = SERVICES_PAGE.detail[c];
+      expect(html, c).toContain(d.plainName);
+      expect(html, c).toContain(d.oneLine);
+      expect(html, c).toContain(`id="${svcSlug(c)}"`);
+      for (const g of d.goodIf) expect(html, c).toContain(g);
+    }
+
+    for (const f of SERVICES_PAGE.faq.items) expect(html).toContain(f.q);
   });
 
   it("renders the contact page with name, email and WhatsApp fields", () => {

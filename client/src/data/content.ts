@@ -11,6 +11,7 @@
  * a result, a testimonial or a statistic — see README.md.
  */
 
+import { CATEGORIES } from "./types";
 import type { Category } from "./types";
 import { ANSWERS } from "./answers";
 
@@ -42,7 +43,8 @@ export const SITE_URL = ENV.VITE_SITE_URL ?? "https://easywurld.com.ng";
 
 /** One-line description used wherever a short summary is needed. */
 export const DESCRIPTION =
-  "We build websites, write the words and set up simple systems for small businesses in Lagos. Clear sites that load fast, show up in search and turn visitors into messages.";
+  "We build websites for small businesses in Lagos. We help people find you on Google and " +
+  "write the words. We also set up simple systems so no message is lost.";
 
 /* ------------------------------------------------------------------- home */
 
@@ -50,8 +52,8 @@ export const HOME_HERO = {
   eyebrow: BRAND.tagline,
   title: BRAND.slogan,
   lead:
-    "Marketing clarity for small businesses in Lagos — strategy, design, words and simple " +
-    "systems that work together. Clear, fast and built to bring in messages.",
+    "We build websites for small businesses in Lagos. We help people find you on Google and " +
+    "write the words. We set up simple systems so no message is lost.",
   primary: "Start a project",
   secondary: "Explore our work",
   services: "Our services",
@@ -62,7 +64,7 @@ export const HOME_HERO = {
 /** Title tag and meta description for the homepage. Kept here so the static
  *  shell in index.html and the per-route <Seo> component cannot disagree. */
 export const HOME_SEO = {
-  title: "Easywurld | Web Design & SEO for Lagos Small Businesses",
+  title: "Easywurld — websites and Google help for Lagos businesses",
   description: DESCRIPTION,
 };
 
@@ -102,42 +104,49 @@ export const HOME_PROBLEMS = {
 
 export const HOME_SERVICES = {
   eyebrow: "02 / What we do",
-  title: "Seven services that fit together.",
+  title: "Seven things we do.",
   items: [
     {
       n: "01",
-      title: "Digital marketing strategy",
-      body: "Who you are talking to, what you say, and where you say it. The thinking before the making.",
+      title: "A plan for your marketing",
+      category: "Digital Marketing" as Category,
+      body: "Who to talk to, what to say, and where. Written down on one page.",
     },
     {
       n: "02",
-      title: "Web design",
-      body: "Sites for businesses and services. A visitor should know what you do in ten seconds.",
+      title: "A website that works",
+      category: "Web Design" as Category,
+      body: "Fast on a phone. Says what you do in ten seconds. You own it.",
     },
     {
       n: "03",
-      title: "Landing pages",
-      body: "One offer, one action. We answer the doubts in between.",
+      title: "One page that sells one thing",
+      category: "Landing Pages" as Category,
+      body: "One offer, one button. No confusing menu.",
     },
     {
       n: "04",
-      title: "Business systems",
-      body: "Enquiry desks, lead checks and follow-up flows. Simple, and clear about what they can't do.",
+      title: "Simple systems",
+      category: "Business Systems" as Category,
+      body: "So messages get answered and sorted, even when you are asleep.",
     },
     {
       n: "05",
-      title: "Social media management",
-      body: "A content plan that still works in a busy month.",
+      title: "Posts you can keep up with",
+      category: "Social Media" as Category,
+      body: "One month of posts, planned and written. Not a blank page every week.",
     },
     {
       n: "06",
-      title: "Copywriting & business content",
-      body: "Plain words for your website, offers, emails and service pages.",
+      title: "The words",
+      category: "Copywriting" as Category,
+      body: "Your site, your offers and your emails, in plain English.",
     },
     {
       n: "07",
-      title: "Reports & presentations",
-      body: "Reports and decks people read to the end.",
+      title: "Reports and slides",
+      category: "Reports & Presentations" as Category,
+      body: "Your numbers and ideas, in a document people finish.",
     },
   ],
 };
@@ -209,140 +218,342 @@ export const HOME_CTA = {
 
 export const SERVICES_PAGE = {
   seo: {
-    title: "Services — Websites, Copy, Social & Systems in Lagos | Easywurld",
+    title: "What we do — websites, Google help and words | Easywurld",
     description:
-      "Marketing plans, web design, landing pages, simple systems, social media, copywriting " +
-      "and business reports for small businesses in Lagos.",
+      "We build websites for small businesses in Lagos. We help people find you on Google, " +
+      "write the words, and set up simple systems. Plain names, plain prices, in writing.",
   },
   eyebrow: "Services",
-  title: "Seven services that work as one.",
+  title: "What we do, in plain words.",
   lead:
-    "Most small businesses don't need seven suppliers. They need a plan, a design, words and " +
-    "systems that agree with each other. That is why we keep them together.",
+    "Seven things. Most people start with a website, then want to be found on Google. " +
+    "You can take one thing, or all of them.",
+  /* The three-second version. This is the block a stranger, a search result or an
+     AI assistant should be able to repeat back correctly. */
+  inShort: {
+    eyebrow: "In one line",
+    line:
+      "We build your website and help people find it on Google. We write the words. " +
+      "We set up simple systems so no message is lost.",
+    items: [
+      {
+        title: "We build websites",
+        body: "Fast, clear, and it works on a cheap phone.",
+      },
+      {
+        title: "We help people find you on Google",
+        body: "Page titles, a Google Business Profile, and a site Google can read.",
+      },
+      {
+        title: "We write the words",
+        body: "Your site, your offers, your posts, your emails.",
+      },
+      {
+        title: "We set up simple systems",
+        body: "So messages get answered and nobody is forgotten.",
+      },
+    ],
+  },
   detail: {
     "Digital Marketing": {
+      plainName: "A plan for your marketing",
+      oneLine: "We pick who to talk to, what to say, and where to say it.",
       blurb:
-        "The thinking that comes before any design: who you are for, what you say, where you say it, and what happens next.",
-      items: [
-        "Marketing strategy",
-        "Audience research",
-        "Positioning",
-        "Content strategy",
-        "Campaign planning",
-        "Customer journey mapping",
-        "Brand messaging",
-        "Marketing systems",
+        "Most small businesses talk to everybody, so nobody listens. We choose the right people " +
+        "and the right words, then write it down.",
+      goodIf: [
+        "You are not sure who your customer really is.",
+        "You pay for ads and nothing comes back.",
       ],
-      deliver:
-        "A written plan you can use without us. Not a slide deck we present and take away.",
+      youGet: [
+        "One page you can follow without us",
+        "The words to use on your site and posts",
+        "A list of what to stop paying for",
+      ],
+      items: [
+        "Who to sell to",
+        "What to say",
+        "Where to say it",
+        "Google words to target",
+        "Launch plans",
+        "What to stop paying for",
+        "A one-page plan",
+        "A monthly check",
+      ],
+      deliver: "A plan on one page, in words you can use.",
     },
     "Web Design": {
+      plainName: "A website that works",
+      oneLine: "We build a fast site that says what you do in ten seconds.",
       blurb:
-        "Websites for businesses, services and local shops. We build around the three questions your visitors arrive with.",
+        "A stranger looks you up and decides in a few seconds. Your site has to answer three " +
+        "things fast. What you do, who it is for, and how to reach you.",
+      goodIf: [
+        "Your site is old, slow, or broken on a phone.",
+        "People still ask what you do after they see it.",
+      ],
+      youGet: [
+        "A site you own, on your own domain",
+        "The words written for you",
+        "Works on cheap Android phones",
+      ],
       items: [
         "Business websites",
-        "Corporate sites",
-        "Service websites",
-        "Local business sites",
-        "E-commerce-style sites",
-        "Portfolio websites",
-        "Responsive build",
-        "Content editing setup",
+        "Service pages",
+        "Small shop sites",
+        "Portfolio sites",
+        "Booking pages",
+        "Mobile first build",
+        "You can edit the text",
+        "Google and speed basics",
       ],
-      deliver:
-        "A working site you own, on phones and computers, with the content set up so you can change it.",
+      deliver: "A working site you can change yourself, without calling us.",
     },
     "Landing Pages": {
+      plainName: "One page that sells one thing",
+      oneLine: "One page, one offer, one button, so people know what to do.",
       blurb:
-        "One offer, one action. Pages for launches, campaigns and enquiries. Every section has to earn its place.",
-      items: [
-        "Lead-generation pages",
-        "Product launches",
-        "Service pages",
-        "Campaign pages",
-        "Event registration",
-        "Sales pages",
-        "Consultation booking",
-        "Offer pages",
+        "When you are launching something or running adverts, a big website gets in the way. " +
+        "One page asks for one action and answers the doubt that stops it.",
+      goodIf: [
+        "You are running an advert or a launch.",
+        "People visit but nobody messages.",
       ],
-      deliver:
-        "One page, built to get a reply, with the doubts answered before we ask for anything.",
+      youGet: [
+        "One page, built around one action",
+        "The doubts answered before they are asked",
+        "A thank-you page with the next step",
+      ],
+      items: [
+        "One-offer pages",
+        "Launch pages",
+        "Advert landing pages",
+        "Event sign-up",
+        "Booking pages",
+        "Quotes and enquiries",
+        "Price and payment links",
+        "Thank-you pages",
+      ],
+      deliver: "One page, built to get a reply.",
     },
     "Business Systems": {
+      plainName: "Simple systems so nothing is lost",
+      oneLine:
+        "Simple tools that answer and sort messages while you are busy or asleep.",
       blurb:
-        "Simple assistants and workflows with clear limits. We decide what they should say no to before we decide what they do.",
-      items: [
-        "Out-of-hours enquiry desks",
-        "Customer support assistants",
-        "Sales assistants",
-        "Lead qualification",
-        "Appointment workflows",
-        "Order capture",
-        "Internal knowledge desks",
-        "Follow-up sequences",
+        "You cannot answer at 11pm. A simple system can take the message and answer the usual " +
+        "questions. It can tell you in the morning. It also has to know what it must not answer.",
+      goodIf: [
+        "Messages arrive at night and go cold.",
+        "You type the same five answers every day.",
       ],
-      deliver:
-        "A written workflow, the conversation design, and the rules that keep it honest.",
+      youGet: [
+        "A written flow of what happens to each message",
+        "The replies, written in your words",
+        "A written limit on what it will not answer",
+      ],
+      items: [
+        "WhatsApp auto-reply",
+        "The same ten questions, answered",
+        "New enquiries sorted",
+        "Booking reminders",
+        "Follow-up messages",
+        "Simple internal tools",
+        "Handover notes",
+        "Limits written down",
+      ],
+      deliver: "A workflow on paper, and the tool set up to match it.",
     },
     "Social Media": {
+      plainName: "Posts you can keep up with",
+      oneLine:
+        "We plan and write a month of posts you can actually keep up with.",
       blurb:
-        "A content plan that fits the time you really have, not the time a plan assumes you have.",
-      items: [
-        "Social strategy",
-        "Content pillars",
-        "Content calendars",
-        "Campaign concepts",
-        "Caption frameworks",
-        "Grid direction",
-        "Templates for non-designers",
-        "Handover training",
+        "A plan that needs five free evenings a week will fail in week two. We plan for the " +
+        "time you really have. You get templates you can run alone.",
+      goodIf: [
+        "You post for two weeks, then go quiet.",
+        "You never know what to post next.",
       ],
-      deliver:
-        "A calendar, templates and rules your team can run after we leave.",
+      youGet: [
+        "A month of posts, planned",
+        "Captions written in your voice",
+        "Templates you can edit on your phone",
+      ],
+      items: [
+        "One month of posts",
+        "Post ideas and hooks",
+        "Captions in plain words",
+        "Simple picture templates",
+        "A posting rhythm",
+        "What to post each week",
+        "Saved replies for messages",
+        "A short handover guide",
+      ],
+      deliver: "A calendar, templates, and rules you can run yourself.",
     },
     Copywriting: {
+      plainName: "The words for your site",
+      oneLine:
+        "We write the words for your site, offers and emails in plain English.",
       blurb:
-        "Plain, exact words for websites, offers, emails and products. Written to be read, not to sound clever.",
+        "Words are the cheapest thing to fix and the thing most sites get wrong. We write short " +
+        "sentences, real prices and no clever lines that mean nothing.",
+      goodIf: [
+        "Your site says a lot and explains nothing.",
+        "You do not like writing, or you never have time.",
+      ],
+      youGet: [
+        "Final words in a document you can paste",
+        "Titles and descriptions for Google",
+        "A short guide so you can write more",
+      ],
       items: [
-        "Website copy",
-        "Landing-page copy",
-        "Sales copy",
+        "Website words",
+        "Offer and price pages",
+        "Email sequences",
         "Product descriptions",
         "Service descriptions",
-        "Email sequences",
-        "Brand messaging",
-        "FAQ and objection copy",
+        "Google titles and descriptions",
+        "Question and answer pages",
+        "A guide to write more",
       ],
-      deliver:
-        "Final words in a document you can paste, plus a short guide so you can write more later.",
+      deliver: "Finished words, ready to paste.",
     },
     "Reports & Presentations": {
+      plainName: "Reports and slides people read",
+      oneLine:
+        "We turn your numbers and ideas into a report or slide deck people finish.",
       blurb:
-        "Business documents people read to the end, designed for where they will really be read.",
+        "A report nobody reads is a waste of a week. We cut the padding and put the point first. " +
+        "Then we design it for the screen or the printer it will be seen on.",
+      goodIf: [
+        "Your report is due and the words are not written.",
+        "Your slides are full of text nobody reads.",
+      ],
+      youGet: [
+        "A finished document or deck",
+        "A template you can reuse",
+        "The short version on one page",
+      ],
       items: [
         "Business reports",
-        "Seminar and project reports",
+        "Project and school reports",
         "Proposals",
         "Pitch decks",
-        "Training presentations",
-        "Executive summaries",
-        "Briefing documents",
-        "Document templates",
+        "Training slides",
+        "One-page summaries",
+        "Templates you can reuse",
+        "Printing-ready files",
       ],
-      deliver:
-        "A designed document and a reusable template, so the next one takes an hour.",
+      deliver: "A finished document and a template, so the next one is quick.",
     },
-  } as Record<Category, { blurb: string; items: string[]; deliver: string }>,
+  } as Record<
+    Category,
+    {
+      plainName: string;
+      oneLine: string;
+      blurb: string;
+      goodIf: string[];
+      youGet: string[];
+      items: string[];
+      deliver: string;
+    }
+  >,
+  /* Written for the person who does not want to read a services page. One
+     question per doubt, answered in a sentence or two. */
+  faq: {
+    eyebrow: "Plain answers",
+    title: "Questions about the work.",
+    items: [
+      {
+        q: "What does Easywurld actually do?",
+        a: "We build websites for small businesses in Lagos. We also help you show up on Google and write the words. On top of that, we set up simple systems so messages do not get lost.",
+      },
+      {
+        q: "How much does a website cost?",
+        a: "A small business site usually starts at a few hundred thousand naira. A shop with payments and a dashboard costs more. You get a price in writing before any work starts.",
+      },
+      {
+        q: "Can I start with just one page?",
+        a: "Yes. A one-page site is a normal first job. You can add pages later without paying someone to start again.",
+      },
+      {
+        q: "What is SEO, in plain words?",
+        a: "It is how you show up when someone types what you sell into Google. Good page titles and real words do most of the work. So do a Google Business Profile and a fast site.",
+      },
+      {
+        q: "Do you only work with businesses in Lagos?",
+        a: "No. We are in Lagos and most work happens on WhatsApp, calls and email. A video call works the same from anywhere.",
+      },
+      {
+        q: "How do I start?",
+        a: "Send a WhatsApp message saying what you sell and what is not working. You get an answer the same day, and a price range before anything else.",
+      },
+    ],
+  },
   pricing: {
     eyebrow: "Pricing",
     title: "What it costs",
     paragraphs: [
-      "We don't put fixed prices here, because a one-page site and a seven-page site are not the same job. What we do is give you a number before any work starts. In writing. With what is included, and what is not.",
-      "Send us a short description of the problem on WhatsApp. You will get a price range the same day, or an honest answer that this is not a job we should take.",
+      "We do not put one price on this page. A one-page site and a seven-page site are not the same job. You get a number in writing before work starts. It says what is included, and what is not.",
+      "Send a short message on WhatsApp about the problem. You get a price range the same day. If it is not a job we should take, we will say so.",
     ],
-    cta: "Ask for a range",
+    cta: "Ask for a price",
   },
 };
+
+/** Anchor id for a service block. One rule, so a shared link cannot rot. */
+export const svcSlug = (c: Category) =>
+  c.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+
+/**
+ * The seven services, stated in the shape Google and AI assistants read.
+ * "Nobody knows us" is a visibility problem, not a copy problem: this tells a
+ * crawler what is sold, where, and by whom, in the same words the page uses.
+ */
+export const servicesJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Services",
+  itemListElement: CATEGORIES.map((c, i) => {
+    const d = SERVICES_PAGE.detail[c];
+    return {
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: d.plainName,
+        description: d.oneLine,
+        serviceType: c,
+        url: `${SITE_URL}/services#${svcSlug(c)}`,
+        areaServed: [
+          { "@type": "City", name: BRAND.city },
+          { "@type": "Country", name: BRAND.country },
+        ],
+        provider: {
+          "@type": "ProfessionalService",
+          name: BRAND.name,
+          url: SITE_URL,
+          telephone: BRAND.phoneIntl,
+          email: BRAND.email,
+        },
+      },
+    };
+  }),
+});
+
+/** FAQPage for the plain questions on the services page. Generated from the
+ *  array that renders the page, so the markup can never drift from the words. */
+export const servicesFaqJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: SERVICES_PAGE.faq.items.map(f => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
 
 /* ------------------------------------------------------------------ about */
 
@@ -546,7 +757,11 @@ export const FREE_REVIEW_PAGE = {
  */
 export function renderPrerender() {
   const serviceLines = HOME_SERVICES.items
-    .map(s => `        <h2>${s.title}</h2>\n        <p>${s.body}</p>`)
+    .map(
+      s =>
+        `        <h2><a href="/services#${svcSlug(s.category)}">${s.title}</a></h2>` +
+        `\n        <p>${s.body}</p>`
+    )
     .join("\n");
 
   /* The answers are also here, in the crawler copy, because a scriptless
