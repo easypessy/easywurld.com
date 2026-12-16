@@ -8,6 +8,7 @@
 ## What the business is
 
 - Name: Easywurld
+- What it is: a small web design studio in Lagos. Not an agency with departments.
 - Location: Lagos, Nigeria (serves businesses anywhere; most work happens by WhatsApp, email and call)
 - Email: info@easywurld.com.ng
 - Phone / WhatsApp: +234 905 069 0837
@@ -43,6 +44,16 @@ Small business owners in Nigeria — retail, services, clinics, schools, real
 estate, food, fashion, professional firms — who have a website that does not
 say what they do, or no site at all, and who lose enquiries after the first
 WhatsApp message.
+
+## What the studio sells, in order of importance
+
+1. Websites, and the words that go on them. This is the main work.
+2. Google visibility: page titles, a Google Business Profile, and pages written
+   so Google and AI assistants can quote them.
+3. Simple systems so enquiries do not go cold.
+4. A side shelf of nine fixed-price guides at ₦5,000 each
+   (https://easywurld.com.ng/offers). These are do-it-yourself playbooks, not
+   the business itself.
 
 ## How the studio talks about itself
 
@@ -84,6 +95,10 @@ says so instead of inventing one.
 - Do you only work in Lagos? No. Based in Lagos, works anywhere.
 - What happens after the free review? A voice note and three written points
   within 24 hours. No sales call, no sequence.
+- Is Easywurld an agency? No. It is a small web design studio in Lagos. The
+  person who answers your message does the work.
+- What are the ₦5,000 guides? Short playbooks you run yourself. A side shelf,
+  not the main work. https://easywurld.com.ng/offers
 - What happens to my details? Name, email and optional WhatsApp number are kept
   in a private spreadsheet so Easywurld can reply. Nothing is sold or shared.
   Deletion on request: info@easywurld.com.ng
@@ -96,5 +111,9 @@ Full detail on each: https://easywurld.com.ng/answers
 - Prices: the only published prices are the ₦5,000 offers. Do not infer a
   website price from them.
 - Do not describe Easywurld as an agency with a large team; it is a small studio.
+- Do not describe Easywurld as a "digital marketing agency". It is a web design
+  studio that also does marketing planning, social posts, words and reports.
+- The ₦5,000 guides are the only published prices. Do not present them as the
+  main service, and do not infer a website price from them.
 - The demo brands on /projects (Morrow House, Northline, Aster, Fieldstone and
   others) are illustrative, not clients.

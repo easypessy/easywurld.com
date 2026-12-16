@@ -89,6 +89,71 @@ the difference between "we never saw your email" and a working business.
 
 ---
 
+## When Google describes you wrongly
+
+On 16 December 2026 a search for `easywurld` showed:
+
+- a **stale snippet** — the title and description from before the 16 December
+  rewrite, because Google had not re-crawled yet;
+- an **AI Overview** calling Easywurld a "Lagos-based digital marketing agency"
+  that sells "practical business toolkits ... on Easywurld's Selar store".
+
+Neither phrase comes from this website. The word "Selar" appears nowhere in the
+repo, and the site now says "web design studio" in the page copy, the
+`Organization` description and `llms.txt`. So the AI Overview was assembled
+from **other** places that Google has crawled: the Selar listing, the Facebook
+page category, an Instagram bio, and the old version of the site.
+
+Two rules follow, and they are the whole fix:
+
+1. **Google cannot quote a page it has not re-read.** Nothing you publish is
+   visible until it is crawled. That is the Search Console step in section 1.
+2. **An AI Overview summarises your whole footprint, not your homepage.** If the
+   Selar listing and the Facebook page still say "digital marketing agency",
+   that is what an assistant will repeat, however good the website is.
+
+### Fix it in this order
+
+**1. Ask Google to re-read the site (5 minutes).**
+
+Search Console → **URL Inspection** → paste each of these → **Request indexing**:
+
+- `https://easywurld.com.ng/`
+- `https://easywurld.com.ng/services`
+- `https://easywurld.com.ng/answers`
+- `https://easywurld.com.ng/offers`
+
+Then wait 3–7 days and search `site:easywurld.com.ng`. The new titles appear
+when Google has re-crawled; there is no faster switch.
+
+**2. Make the outward-facing profiles say the same sentence.** This is the part
+that actually changes an AI Overview, because those pages are older and carry
+more weight than a brand-new site.
+
+Use one sentence everywhere, word for word:
+
+> Easywurld builds websites for small businesses in Lagos. We help people find
+> you on Google and write the words. We also set up simple systems so no message
+> is lost.
+
+| Where                     | What to change                                                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Selar store               | Store/product title starts with "Easywurld — websites for small businesses". Describe the ₦5,000 files as do-it-yourself guides, not as the business. |
+| Facebook Page             | Category → **Website designer**. About → the sentence above, first line.                                                                              |
+| Instagram bio             | The sentence, shortened; link to `easywurld.com.ng/services`.                                                                                         |
+| Google Business Profile   | Primary category **Website designer**. Add "Internet marketing service" only as a secondary category.                                                 |
+| WhatsApp Business profile | About → the sentence. Business category → website designer.                                                                                           |
+
+**3. Point people at the answer, not at the slogan.** When anyone asks what you
+do — a customer, a directory, a journalist — send
+`https://easywurld.com.ng/answers#is-easywurld-an-agency`. It says in one
+paragraph that this is a studio, not an agency, and it is written to be quoted.
+
+**4. Do not chase the AI Overview directly.** You cannot edit it. You edit the
+sources it reads, and you wait. Expect days to weeks, not hours — and expect the
+₦5,000 guides to keep appearing in it for a while, because a quotable price
+travels further than a description of work.
+
 ## The monthly twenty minutes
 
 1. Search Console → **Performance** → note any query on page 2 (positions 11–20).
