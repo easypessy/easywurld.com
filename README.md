@@ -127,6 +127,11 @@ thing.
 
 ## Selling and following up
 
+**[docs/whatsapp-playbook.md](docs/whatsapp-playbook.md)** is the same job on
+WhatsApp: the number to send from, the four messages, the 10–15-a-day limit that
+keeps the number alive, and a Meta AI prompt with rules so the drafts do not come
+back full of "I hope this finds you well".
+
 **[docs/email-playbook.md](docs/email-playbook.md)** holds the two email
 sequences and the rules behind them: the reply and two follow-ups for someone
 who filled a form, and the two-email limit for a business found cold. It also
