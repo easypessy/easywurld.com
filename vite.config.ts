@@ -103,7 +103,8 @@ function devApiPlugin(): Plugin {
         const url = (req.url ?? "").split("?")[0];
         const file = routes[url];
         if (!file) return next();
-        if (req.method !== "POST") {
+        // GET is the health check (is the sheet wired up?), POST is a lead.
+        if (req.method !== "POST" && req.method !== "GET") {
           res.statusCode = 405;
           res.setHeader("content-type", "application/json");
           return res.end(

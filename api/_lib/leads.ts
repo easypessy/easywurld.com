@@ -155,11 +155,20 @@ export function throttled(
   return recent.length > limit;
 }
 
-export type WebhookResult = { stored: boolean; error?: string };
+export type WebhookResult = {
+  stored: boolean;
+  /** Why it was not stored. Shown to the browser so it can fall back instead of
+   *  pretending the lead was filed. */
+  reason?: "not-configured" | "webhook-error";
+};
+
+/** True once the spreadsheet webhook is wired up. Used by the health check. */
+export const webhookConfigured = () =>
+  Boolean(process.env.LEADS_WEBHOOK_URL ?? process.env.ENQUIRY_WEBHOOK_URL);
 
 export async function forward(lead: CleanLead): Promise<WebhookResult> {
   const url = process.env.LEADS_WEBHOOK_URL ?? process.env.ENQUIRY_WEBHOOK_URL;
-  if (!url) return { stored: false };
+  if (!url) return { stored: false, reason: "not-configured" };
 
   try {
     const res = await fetch(url, {
@@ -178,7 +187,7 @@ export async function forward(lead: CleanLead): Promise<WebhookResult> {
     if (!res.ok) throw new Error(`webhook responded ${res.status}`);
     return { stored: true };
   } catch {
-    return { stored: false, error: "Could not store the lead." };
+    return { stored: false, reason: "webhook-error" };
   }
 }
 

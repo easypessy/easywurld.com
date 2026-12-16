@@ -53,6 +53,10 @@ export default function LeadForm({
   onSaved,
 }: LeadFormProps) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
+  /* "saved" means a row exists in the sheet. "handoff" means it did not reach
+     the sheet, so we send the person to WhatsApp with the message written. */
+  const [delivery, setDelivery] = useState<"saved" | "handoff">("saved");
+  const [handoff, setHandoff] = useState("");
   const [error, setError] = useState("");
   /* Labels are human ("free review page"); ids must not contain whitespace. */
   const uid = source.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
@@ -123,6 +127,8 @@ export default function LeadForm({
       const json = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
         error?: string;
+        stored?: boolean;
+        reason?: string;
       };
 
       if (!res.ok || json.ok === false) {
@@ -133,6 +139,37 @@ export default function LeadForm({
 
       rememberLeadSubmitted();
       trackLead(interest);
+
+      /* The endpoint answers ok:true even when the spreadsheet webhook is not
+         configured (see docs/leads-sheet-webhook.md). Do not tell someone their
+         details are in when they are not: hand them to WhatsApp with the same
+         message, so the lead still exists somewhere a person will read. */
+      if (json.stored === false) {
+        setDelivery("handoff");
+        setHandoff(
+          [
+            "Hello Easywurld, I just filled the form on your website.",
+            "",
+            `Name: ${name}`,
+            `Email: ${email}`,
+            whatsapp ? `WhatsApp: ${whatsapp}` : "",
+            get("business") ? `Business: ${get("business")}` : "",
+            get("need") ? `Needs help with: ${get("need")}` : "",
+            get("link") ? `Link: ${get("link")}` : "",
+            get("message") ? `Message: ${get("message")}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n")
+        );
+        console.warn(
+          "[easywurld] lead not stored:",
+          json.reason ?? "unknown",
+          "— set LEADS_WEBHOOK_URL and LEADS_WEBHOOK_KEY in Vercel."
+        );
+      } else {
+        setDelivery("saved");
+      }
+
       setState("done");
       form.reset();
       onSaved?.();
@@ -143,6 +180,43 @@ export default function LeadForm({
   }
 
   if (state === "done") {
+    if (delivery === "handoff") {
+      const text = encodeURIComponent(handoff);
+      return (
+        <div className="lead-done" role="status" aria-live="polite">
+          <span
+            className="lead-done-mark lead-done-mark-alt"
+            aria-hidden="true"
+          >
+            <MessageCircle size={18} />
+          </span>
+          <div>
+            <p className="lead-done-title">{LEAD_COPY.handoff.title}</p>
+            <p className="lead-done-body">{LEAD_COPY.handoff.body}</p>
+            <a
+              className="btn btn-wa"
+              href={`${BRAND.whatsapp}?text=${text}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ marginTop: 14 }}
+            >
+              <MessageCircle size={17} /> {LEAD_COPY.handoff.whatsapp}
+            </a>
+            <p style={{ marginTop: 10 }}>
+              <a
+                className="textlink"
+                href={`mailto:${BRAND.email}?subject=${encodeURIComponent(
+                  "Enquiry from the website"
+                )}&body=${text}`}
+              >
+                {LEAD_COPY.handoff.email}
+              </a>
+            </p>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="lead-done" role="status" aria-live="polite">
         <span className="lead-done-mark" aria-hidden="true">

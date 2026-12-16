@@ -23,6 +23,7 @@ import {
   forward,
   throttled,
   validateLead,
+  webhookConfigured,
   type LeadInput,
 } from "./_lib/leads";
 
@@ -61,8 +62,22 @@ export default async function handler(req: Req, res: Res) {
     return;
   }
 
+  /* Health check. Open /api/lead in a browser (or curl it) to see whether the
+     form is actually wired to the spreadsheet. No secret is exposed — just
+     whether the two environment variables reached this deployment. */
+  if (req.method === "GET") {
+    const configured = webhookConfigured();
+    return res.status(200).json({
+      ok: true,
+      configured,
+      message: configured
+        ? "Lead capture is connected. Submissions are written to the sheet."
+        : "Lead capture is NOT connected. Set LEADS_WEBHOOK_URL and LEADS_WEBHOOK_KEY in Vercel, then redeploy. Forms fall back to WhatsApp until then.",
+    });
+  }
+
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
@@ -85,7 +100,12 @@ export default async function handler(req: Req, res: Res) {
   }
 
   const result = await forward(checked.lead);
-  return res
-    .status(200)
-    .json({ ok: true, stored: result.stored, id: checked.lead.id });
+  return res.status(200).json({
+    ok: true,
+    stored: result.stored,
+    id: checked.lead.id,
+    // The browser uses this to hand the person to WhatsApp instead of telling
+    // them their details were received when they were not.
+    ...(result.stored ? {} : { reason: result.reason ?? "not-configured" }),
+  });
 }

@@ -2196,3 +2196,8 @@ img {
     gap: 16px;
   }
 }
+
+/* Hand-off state: not an error, but not the green "saved" tick either. */
+.lead-done-mark-alt {
+  background: var(--accent);
+}

@@ -17,6 +17,13 @@ by link, or export it into anything public — it holds personal data.
 
 ## One-time setup (about ten minutes)
 
+> **Check first, in ten seconds:** open
+> <https://easywurld.com.ng/api/lead> in a browser.
+> `"configured": false` means this page has not been done yet — the site is
+> live, but nothing is being written to the sheet, and every form is falling
+> back to WhatsApp. `"configured": true` means the two variables below are in
+> place.
+
 ### 1. Add the script to the sheet
 
 1. Open the sheet above.
@@ -35,6 +42,10 @@ by link, or export it into anything public — it holds personal data.
 5. Check the other two constants: `NOTIFY_EMAIL` should be
    `info@easywurld.com.ng`, `SHEET_NAME` should be `Leads`.
 6. **Save** (⌘/Ctrl + S). Name the project `Easywurld leads`.
+7. **Test it before deploying.** In the function dropdown at the top, choose
+   `testLead` and press **Run**. Approve the permissions prompt. Within a few
+   seconds you should have a new row in the **Leads** tab and an email at
+   `info@easywurld.com.ng`. Delete the test row. If that works, the rest will.
 
 ### 2. Deploy it as a web app
 
@@ -60,7 +71,12 @@ by link, or export it into anything public — it holds personal data.
 
 ### 3. Tell Vercel where to send leads
 
-1. Vercel → the `easywurld.com` project → **Settings → Environment Variables**.
+The project that serves `easywurld.com.ng` is **`easypessy-website-builder-portfolio`**
+(it also holds the `www` redirect). `website-builder-portfolio` is a second,
+separate project — setting variables on the wrong one does nothing.
+
+1. Vercel → **easypessy-website-builder-portfolio** → **Settings → Environment
+   Variables**.
 2. Add two variables, for **Production** (and Preview if you want test leads):
 
    | Name                | Value                                  |
@@ -89,7 +105,12 @@ curl -sS -X POST 'https://easywurld.com.ng/api/lead' \
   }'
 ```
 
-You want `{"ok":true,"stored":true,...}`. Then check:
+You want `{"ok":true,"stored":true,...}`. If you get `"stored":false` with a
+`reason`, the browser was about to fall back to WhatsApp — check
+<https://easywurld.com.ng/api/lead> for `configured`, then re-check the two
+variables and redeploy.
+
+Then check:
 
 - a new row at the bottom of the **Leads** tab,
 - an email in `info@easywurld.com.ng`,
@@ -124,6 +145,14 @@ The **Summary** tab counts itself: totals, this month, last 7 days, opt-ins,
 wins, and a by-source breakdown.
 
 ---
+
+## What a visitor sees before this is set up
+
+The form does not claim success. It answers `stored: false`, shows **"One tap
+and it's with us"**, and opens WhatsApp with their name, email, number and
+message already written — so an enquiry is never lost, even with the sheet
+unwired. Once `configured` is `true`, the same form shows the green "Got it"
+confirmation instead.
 
 ## Day-to-day
 

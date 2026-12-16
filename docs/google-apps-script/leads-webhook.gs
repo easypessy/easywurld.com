@@ -124,7 +124,8 @@ function doPost(e) {
 function doGet() {
   return HtmlService.createHtmlOutput(
     "<p style='font-family:system-ui;padding:24px'>" +
-      "Easywurld lead endpoint. It accepts POST only.</p>"
+      "Easywurld lead endpoint. It accepts POST only. " +
+      "If you are here by accident, the website is easywurld.com.ng.</p>"
   );
 }
 
@@ -156,6 +157,7 @@ function isDuplicate(sheet, email, page) {
 }
 
 function notify(body, name, email, whatsapp) {
+  // name/email/whatsapp are already cleaned by the caller.
   var lines = [
     "New enquiry from easywurld.com.ng",
     "",

@@ -46,6 +46,14 @@ export const LEAD_COPY = {
     body: "Your details are with us. If you want a faster reply, the same message is one tap away on WhatsApp.",
     whatsapp: "Continue on WhatsApp",
   },
+  /** Shown when the submission was not filed in the sheet. Honest, and it still
+   *  gets the person to a human. */
+  handoff: {
+    title: "One tap and it's with us.",
+    body: "Send it on WhatsApp — the message is already written, and it reaches a person straight away.",
+    whatsapp: "Send it on WhatsApp",
+    email: "Or email it to info@easywurld.com.ng",
+  },
   errors: {
     name: "Please add your name.",
     email: "That email address looks incomplete.",
