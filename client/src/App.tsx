@@ -16,6 +16,8 @@ const OfferDetail = lazy(() => import("./pages/OfferDetail"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const FreeReview = lazy(() => import("./pages/FreeReview"));
+const Answers = lazy(() => import("./pages/Answers"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function Router() {
@@ -38,6 +40,8 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
         <Route path="/free-review" component={FreeReview} />
+        <Route path="/answers" component={Answers} />
+        <Route path="/privacy" component={Privacy} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

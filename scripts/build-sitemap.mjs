@@ -51,6 +51,8 @@ const STATIC = [
   ["/about", "yearly", "0.6"],
   ["/contact", "yearly", "0.7"],
   ["/free-review", "monthly", "0.8"],
+  ["/answers", "monthly", "0.8"],
+  ["/privacy", "yearly", "0.3"],
 ];
 
 const escape = s =>

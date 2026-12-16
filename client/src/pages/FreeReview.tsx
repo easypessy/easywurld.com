@@ -1,7 +1,9 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
 import { BRAND, FREE_REVIEW_PAGE } from "@/data/content";
-import { Seo, Reveal } from "@/components/site/Layout";
+import { LEAD_COPY } from "@/data/leads";
+import { Seo, Reveal, JsonLd, breadcrumbs } from "@/components/site/Layout";
+import LeadForm from "@/components/site/LeadForm";
 
 const { seo, eyebrow, title, lead, cta, meta, get, how, not, cta2 } =
   FREE_REVIEW_PAGE;
@@ -15,6 +17,13 @@ export default function FreeReview() {
         title={seo.title}
         description={seo.description}
         path="/free-review"
+      />
+      <JsonLd
+        id="review-crumbs"
+        data={breadcrumbs(
+          { name: "Home", path: "/" },
+          { name: "Free review", path: "/free-review" }
+        )}
       />
 
       <section style={{ paddingBottom: 30 }}>
@@ -45,6 +54,51 @@ export default function FreeReview() {
               <span className="kicker">{meta}</span>
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* WhatsApp is the fastest path, but not everyone wants to open it. This
+          form is the second door, and it is the one that lands in the sheet. */}
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="grid-2" style={{ alignItems: "start" }}>
+            <Reveal>
+              <div>
+                <p className="eyebrow">Prefer not to open WhatsApp?</p>
+                <h2 style={{ maxWidth: "20ch" }}>
+                  Leave your details. We send the review to you.
+                </h2>
+                <p style={{ maxWidth: "44ch", color: "var(--ink-2)" }}>
+                  Name, email, and your site if you have one. We reply by email
+                  within a day — or on WhatsApp if you leave a number, which
+                  most people do because it is faster.
+                </p>
+                <p className="hint" style={{ maxWidth: "46ch" }}>
+                  {LEAD_COPY.privacyNote}{" "}
+                  <Link href="/privacy" className="textlink">
+                    The long version
+                  </Link>
+                  .
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <div
+                style={{
+                  background: "var(--white)",
+                  border: "1px solid var(--line)",
+                  padding: "26px 24px",
+                }}
+              >
+                <LeadForm
+                  source="free review page"
+                  interest="review"
+                  variant="review"
+                  submitLabel="Send my link"
+                />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 

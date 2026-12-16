@@ -13,6 +13,7 @@ import {
   HOME_WORK,
   MARQUEE,
 } from "@/data/content";
+import { ANSWERS } from "@/data/answers";
 import ProjectCard from "@/components/site/ProjectCard";
 import HomeHero from "@/components/site/HomeHero";
 import { Seo, Reveal } from "@/components/site/Layout";
@@ -301,6 +302,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ANSWERS — the question-first band. Internal links into /answers are
+          what make that page findable; it should not live only in the footer. */}
+      <section>
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">06 / Straight answers</p>
+            <h2 style={{ maxWidth: "20ch" }}>
+              The things people ask before they message us.
+            </h2>
+          </Reveal>
+          <div style={{ marginTop: 30 }}>
+            {ANSWERS.slice(0, 4).map((a, i) => (
+              <Reveal key={a.slug} delay={i * 50}>
+                <Link
+                  href={`/answers#${a.slug}`}
+                  className="home-answer"
+                  aria-label={a.question}
+                >
+                  <span className="home-answer-q">{a.question}</span>
+                  <span className="home-answer-a">{a.short}</span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <p style={{ marginTop: 22 }}>
+            <Link href="/answers" className="textlink">
+              All {ANSWERS.length} answers, including pricing and timelines →
+            </Link>
+          </p>
+        </div>
+      </section>
+
       {/* CTA */}
       <section style={{ background: "var(--beige-2)" }}>
         <div className="wrap" style={{ textAlign: "center" }}>
@@ -338,6 +372,12 @@ export default function Home() {
                 {HOME_CTA.contact}
               </Link>
             </div>
+            <p style={{ marginTop: 22 }}>
+              <span className="kicker">Or email </span>
+              <a href={BRAND.emailHref} className="textlink">
+                {BRAND.email}
+              </a>
+            </p>
           </Reveal>
         </div>
       </section>

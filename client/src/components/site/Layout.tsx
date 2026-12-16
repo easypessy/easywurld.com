@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Mail, Menu, X } from "lucide-react";
 import { BRAND, SITE_URL } from "@/data/content";
+import { LEAD_COPY } from "@/data/leads";
+import LeadForm from "./LeadForm";
+import LeadCapture from "./LeadCapture";
 
 /** @deprecated Use `BRAND.whatsapp` from `@/data/content` instead. */
 export const WA = BRAND.whatsapp;
@@ -62,8 +65,11 @@ export function Seo({
     meta("og:image:height", "630", true);
     meta("twitter:card", "summary_large_image");
     meta("twitter:image", origin + image);
+    meta("twitter:image:alt", title);
     meta("twitter:title", title);
     meta("twitter:description", description);
+    meta("twitter:site", "@easywurld");
+    meta("robots", "index,follow,max-image-preview:large,max-snippet:-1");
     set('link[rel="canonical"]', "href", url, () => {
       const l = document.createElement("link");
       l.setAttribute("rel", "canonical");
@@ -71,6 +77,38 @@ export function Seo({
     });
   }, [title, description, path, type, image]);
   return null;
+}
+
+/* ---------- structured data ----------
+   Page-level JSON-LD. The base Organization / WebSite graph lives in
+   index.html; anything route-specific (FAQPage, BreadcrumbList, Service) is
+   mounted here so it is added and removed with the route. */
+export function JsonLd({ data, id }: { data: object; id: string }) {
+  useEffect(() => {
+    const el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.dataset.seoJsonld = id;
+    el.textContent = JSON.stringify(data);
+    document.head.appendChild(el);
+    return () => {
+      el.remove();
+    };
+  }, [data, id]);
+  return null;
+}
+
+/** BreadcrumbList for a page that is one level under the homepage. */
+export function breadcrumbs(...trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: SITE_URL + t.path,
+    })),
+  };
 }
 
 /* ---------- reveal on scroll (motion-safe) ---------- */
@@ -106,6 +144,7 @@ const NAV = [
   ["Projects", "/projects"],
   ["Services", "/services"],
   ["Offers", "/offers"],
+  ["Answers", "/answers"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ] as const;
@@ -213,6 +252,20 @@ function Footer() {
               Clear marketing for small businesses. Strategy, design, words and
               simple systems — Lagos, Nigeria.
             </p>
+            <div className="footer-signup">
+              <p>
+                <strong style={{ color: "var(--paper)" }}>
+                  {LEAD_COPY.footer.title}
+                </strong>{" "}
+                {LEAD_COPY.footer.body}
+              </p>
+              <LeadForm
+                source="footer"
+                interest="newsletter"
+                variant="footer"
+                submitLabel={LEAD_COPY.footer.submit}
+              />
+            </div>
           </div>
           <div>
             <h4>Services</h4>
@@ -245,9 +298,13 @@ function Footer() {
               >
                 WhatsApp · {BRAND.phoneDisplay}
               </a>
+              <a href={BRAND.emailHref}>
+                <Mail size={14} aria-hidden="true" /> {BRAND.email}
+              </a>
               <Link href="/free-review">Free website review</Link>
+              <Link href="/answers">Answers to common questions</Link>
               <Link href="/contact">Start a project</Link>
-              <Link href="/about">About Easywurld</Link>
+              <Link href="/privacy">Privacy &amp; data</Link>
             </div>
           </div>
         </div>
@@ -258,6 +315,9 @@ function Footer() {
           <span>
             Concept and sample work is labelled on every project. No client
             results are claimed.
+          </span>
+          <span>
+            <a href={BRAND.emailHref}>{BRAND.email}</a> · Lagos, Nigeria
           </span>
         </div>
       </div>
@@ -275,6 +335,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <Header />
       <main id="content">{children}</main>
       <Footer />
+      <LeadCapture />
     </>
   );
 }

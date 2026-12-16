@@ -14,53 +14,61 @@
  * Run:  node tools/fb-scheduler/build-fb-kit.mjs
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
 // Day 1 of the pack. The active Easywurld campaign starts Mon 19 Oct 2026
 // (matches the Post Commander / 30-day plan in Google Drive). To shift the
 // whole run, change this one date and rebuild.
 const START_DATE = new Date(2026, 9, 19); // month is 0-based: 9 = October
-const SRC_DIR = path.join(REPO_ROOT, 'tmp', 'kit', 'Easywurld_Posts_By_Day');
-const OUT_DIR = path.join(REPO_ROOT, 'launch-content', 'fb-scheduler');
+const SRC_DIR = path.join(REPO_ROOT, "tmp", "kit", "Easywurld_Posts_By_Day");
+const OUT_DIR = path.join(REPO_ROOT, "launch-content", "fb-scheduler");
 
 const SLOT_META = {
-  '0800': {
-    kind: 'carousel',
-    time: '08:00',
-    title: 'Morning carousel · Facebook feed',
-    format: '6-slide carousel (Slide_1.png → Slide_6.png)',
+  "0800": {
+    kind: "carousel",
+    time: "08:00",
+    title: "Morning carousel · Facebook feed",
+    format: "6-slide carousel (Slide_1.png → Slide_6.png)",
     core: true,
   },
-  '1230': {
-    kind: 'video',
-    time: '12:30',
-    title: 'Short video · Facebook reel/video',
-    format: 'Video.mp4 (+ caption with voiceover notes)',
+  1230: {
+    kind: "video",
+    time: "12:30",
+    title: "Short video · Facebook reel/video",
+    format: "Video.mp4 (+ caption with voiceover notes)",
     core: true,
   },
-  '1500': {
-    kind: 'feed',
-    time: '15:00',
-    title: 'Honest-answer post · Facebook feed',
-    format: 'Image.png + text',
+  1500: {
+    kind: "feed",
+    time: "15:00",
+    title: "Honest-answer post · Facebook feed",
+    format: "Image.png + text",
     core: true,
   },
-  '2000': {
-    kind: 'feed',
-    time: '20:00',
-    title: 'Second feed post · Facebook feed',
-    format: 'Image.png + text',
+  2000: {
+    kind: "feed",
+    time: "20:00",
+    title: "Second feed post · Facebook feed",
+    format: "Image.png + text",
     core: false,
   },
 };
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const pad = (n) => String(n).padStart(2, '0');
+const WEEKDAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+const pad = n => String(n).padStart(2, "0");
 
 function addDays(base, n) {
   const d = new Date(base);
@@ -82,8 +90,8 @@ function collectPosts() {
     const date = addDays(START_DATE, day - 1);
     const folders = fs
       .readdirSync(dayDir, { withFileTypes: true })
-      .filter((e) => e.isDirectory() && /facebook/i.test(e.name))
-      .map((e) => e.name)
+      .filter(e => e.isDirectory() && /facebook/i.test(e.name))
+      .map(e => e.name)
       .sort();
 
     for (const folder of folders) {
@@ -93,10 +101,12 @@ function collectPosts() {
       const meta = SLOT_META[hhmm];
       if (!meta) throw new Error(`No slot meta for ${hhmm} (${folder})`);
       const dir = path.join(dayDir, folder);
-      const caption = fs.readFileSync(path.join(dir, 'Caption.txt'), 'utf8').trim();
+      const caption = fs
+        .readFileSync(path.join(dir, "Caption.txt"), "utf8")
+        .trim();
       const media = fs
         .readdirSync(dir)
-        .filter((f) => f !== 'Caption.txt')
+        .filter(f => f !== "Caption.txt")
         .sort();
       posts.push({
         id: `D${pad(day)}-${slotNo}`,
@@ -114,7 +124,7 @@ function collectPosts() {
     }
   }
   return posts.sort((a, b) =>
-    a.day === b.day ? a.hhmm.localeCompare(b.hhmm) : a.day - b.day,
+    a.day === b.day ? a.hhmm.localeCompare(b.hhmm) : a.day - b.day
   );
 }
 
@@ -122,24 +132,24 @@ function collectPosts() {
 
 function icsEscape(text) {
   return text
-    .replace(/\\/g, '\\\\')
-    .replace(/;/g, '\\;')
-    .replace(/,/g, '\\,')
-    .replace(/\r?\n/g, '\\n');
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r?\n/g, "\\n");
 }
 
 function foldLine(line) {
   // RFC 5545: fold at 75 octets, continuation lines start with a space.
-  const bytes = Buffer.from(line, 'utf8');
+  const bytes = Buffer.from(line, "utf8");
   if (bytes.length <= 75) return line;
   const out = [];
-  let current = '';
+  let current = "";
   let currentLen = 0;
   for (const ch of line) {
-    const len = Buffer.byteLength(ch, 'utf8');
+    const len = Buffer.byteLength(ch, "utf8");
     if (currentLen + len > 75) {
       out.push(current);
-      current = ' ' + ch;
+      current = " " + ch;
       currentLen = 1 + len;
     } else {
       current += ch;
@@ -147,7 +157,7 @@ function foldLine(line) {
     }
   }
   if (current) out.push(current);
-  return out.join('\r\n');
+  return out.join("\r\n");
 }
 
 function icsLine(key, value) {
@@ -156,65 +166,71 @@ function icsLine(key, value) {
 
 function buildIcs(posts) {
   const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Easywurld//FB Scheduler Kit//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'X-WR-CALNAME:Easywurld Facebook Reminders',
-    'X-WR-TIMEZONE:Africa/Lagos',
-    'BEGIN:VTIMEZONE',
-    'TZID:Africa/Lagos',
-    'BEGIN:STANDARD',
-    'DTSTART:19700101T000000',
-    'TZOFFSETFROM:+0100',
-    'TZOFFSETTO:+0100',
-    'TZNAME:WAT',
-    'END:STANDARD',
-    'END:VTIMEZONE',
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Easywurld//FB Scheduler Kit//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "X-WR-CALNAME:Easywurld Facebook Reminders",
+    "X-WR-TIMEZONE:Africa/Lagos",
+    "BEGIN:VTIMEZONE",
+    "TZID:Africa/Lagos",
+    "BEGIN:STANDARD",
+    "DTSTART:19700101T000000",
+    "TZOFFSETFROM:+0100",
+    "TZOFFSETTO:+0100",
+    "TZNAME:WAT",
+    "END:STANDARD",
+    "END:VTIMEZONE",
   ];
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const stamp = new Date()
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
 
   for (const p of posts) {
     const [h, min] = [p.hhmm.slice(0, 2), p.hhmm.slice(2)];
-    const start = `${ymd(new Date(p.date + 'T00:00:00'))}T${h}${min}00`;
-    const endDate = addDays(new Date(p.date + 'T00:00:00'), 0);
+    const start = `${ymd(new Date(p.date + "T00:00:00"))}T${h}${min}00`;
+    const endDate = addDays(new Date(p.date + "T00:00:00"), 0);
     const endMin = Number(h) * 60 + Number(min) + 15;
     const eh = pad(Math.floor(endMin / 60));
     const em = pad(endMin % 60);
     const end = `${ymd(endDate)}T${eh}${em}00`;
-    const summary = `FB ${p.time} · ${p.title.replace(/·.*$/, '').trim()} · Day ${p.day}${p.core ? ' (CORE)' : ' (optional)'}`;
+    const summary = `FB ${p.time} · ${p.title.replace(/·.*$/, "").trim()} · Day ${p.day}${p.core ? " (CORE)" : " (optional)"}`;
     const description = [
       p.caption,
-      '',
-      `[MEDIA] ${p.folder} → ${p.media.join(', ')}`,
-      '[HOW] Open Meta Business Suite → Create post → paste this text, upload the media above, schedule for this date/time (Africa/Lagos). Or post live now.',
-    ].join('\n');
+      "",
+      `[MEDIA] ${p.folder} → ${p.media.join(", ")}`,
+      "[HOW] Open Meta Business Suite → Create post → paste this text, upload the media above, schedule for this date/time (Africa/Lagos). Or post live now.",
+    ].join("\n");
 
     lines.push(
-      'BEGIN:VEVENT',
-      icsLine('UID', `${p.id}@easywurld-fb-kit`),
+      "BEGIN:VEVENT",
+      icsLine("UID", `${p.id}@easywurld-fb-kit`),
       `DTSTAMP:${stamp}`,
       `DTSTART;TZID=Africa/Lagos:${start}`,
       `DTEND;TZID=Africa/Lagos:${end}`,
-      icsLine('SUMMARY', icsEscape(summary)),
-      icsLine('DESCRIPTION', icsEscape(description)),
-      icsLine('LOCATION', icsEscape('Facebook Page — Meta Business Suite')),
-      'BEGIN:VALARM',
-      'ACTION:DISPLAY',
-      icsLine('DESCRIPTION', icsEscape(`${summary} — open the FB Scheduler Console`)),
-      'TRIGGER:-PT10M',
-      'END:VALARM',
-      'BEGIN:VALARM',
-      'ACTION:DISPLAY',
-      icsLine('DESCRIPTION', icsEscape(`${summary} — due now`)),
-      'TRIGGER:PT0S',
-      'END:VALARM',
-      'END:VEVENT',
+      icsLine("SUMMARY", icsEscape(summary)),
+      icsLine("DESCRIPTION", icsEscape(description)),
+      icsLine("LOCATION", icsEscape("Facebook Page — Meta Business Suite")),
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      icsLine(
+        "DESCRIPTION",
+        icsEscape(`${summary} — open the FB Scheduler Console`)
+      ),
+      "TRIGGER:-PT10M",
+      "END:VALARM",
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      icsLine("DESCRIPTION", icsEscape(`${summary} — due now`)),
+      "TRIGGER:PT0S",
+      "END:VALARM",
+      "END:VEVENT"
     );
   }
-  lines.push('END:VCALENDAR');
-  return lines.join('\r\n') + '\r\n';
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n") + "\r\n";
 }
 
 /* ------------------------ Google Calendar CSV output --------------------- */
@@ -226,65 +242,65 @@ function csvCell(value) {
 function buildCsv(posts) {
   const rows = [
     [
-      'Subject',
-      'Start Date',
-      'Start Time',
-      'End Date',
-      'End Time',
-      'All Day Event',
-      'Description',
-      'Location',
-      'Private',
-    ].join(','),
+      "Subject",
+      "Start Date",
+      "Start Time",
+      "End Date",
+      "End Time",
+      "All Day Event",
+      "Description",
+      "Location",
+      "Private",
+    ].join(","),
   ];
   for (const p of posts) {
-    const d = new Date(p.date + 'T00:00:00');
+    const d = new Date(p.date + "T00:00:00");
     const mm = pad(d.getMonth() + 1);
     const dd = pad(d.getDate());
     const [h, min] = [Number(p.hhmm.slice(0, 2)), Number(p.hhmm.slice(2))];
-    const ampm = h >= 12 ? 'PM' : 'AM';
+    const ampm = h >= 12 ? "PM" : "AM";
     const h12 = h % 12 === 0 ? 12 : h % 12;
     const endMin = h * 60 + min + 15;
     const eh = endMin >= 1440 ? 0 : Math.floor(endMin / 60);
     const em = endMin % 60;
-    const eampm = eh >= 12 ? 'PM' : 'AM';
+    const eampm = eh >= 12 ? "PM" : "AM";
     const eh12 = eh % 12 === 0 ? 12 : eh % 12;
     const description = [
       p.caption,
-      '',
-      `[MEDIA] ${p.folder} -> ${p.media.join(', ')}`,
-      '[HOW] Meta Business Suite: paste text, upload media, schedule (Africa/Lagos).',
-    ].join('\n');
+      "",
+      `[MEDIA] ${p.folder} -> ${p.media.join(", ")}`,
+      "[HOW] Meta Business Suite: paste text, upload media, schedule (Africa/Lagos).",
+    ].join("\n");
     rows.push(
       [
-        `FB ${p.time} - ${p.title} - Day ${p.day}${p.core ? ' (CORE)' : ' (optional)'}`,
+        `FB ${p.time} - ${p.title} - Day ${p.day}${p.core ? " (CORE)" : " (optional)"}`,
         `${mm}/${dd}/${d.getFullYear()}`,
         `${pad(h12)}:${pad(min)} ${ampm}`,
         `${mm}/${dd}/${d.getFullYear()}`,
         `${pad(eh12)}:${pad(em)} ${eampm}`,
-        'False',
+        "False",
         csvCell(description),
-        'Facebook Page',
-        'False',
-      ].join(','),
+        "Facebook Page",
+        "False",
+      ].join(",")
     );
   }
-  return rows.join('\n') + '\n';
+  return rows.join("\n") + "\n";
 }
 
 /* ------------------------------ HTML console ----------------------------- */
 
 function buildHtml(posts) {
   const meta = {
-    brand: 'Easywurld',
+    brand: "Easywurld",
     generated: new Date().toISOString().slice(0, 10),
     startDate: isoDate(START_DATE),
     endDate: isoDate(addDays(START_DATE, 29)),
     total: posts.length,
-    whatsapp: '0905 069 0837',
+    whatsapp: "0905 069 0837",
   };
-  const json = JSON.stringify({ meta, posts }).replace(/</g, '\\u003c');
-  return TEMPLATE.replace('/*__DATA__*/', `window.KIT = ${json};`);
+  const json = JSON.stringify({ meta, posts }).replace(/</g, "\\u003c");
+  return TEMPLATE.replace("/*__DATA__*/", `window.KIT = ${json};`);
 }
 
 const TEMPLATE = `<!DOCTYPE html>
@@ -736,18 +752,35 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:rgba(3
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const posts = collectPosts();
-if (posts.length !== 120) throw new Error(`Expected 120 FB posts, got ${posts.length}`);
+if (posts.length !== 120)
+  throw new Error(`Expected 120 FB posts, got ${posts.length}`);
 
-fs.writeFileSync(path.join(OUT_DIR, 'fb-posts.json'), JSON.stringify(posts, null, 2) + '\n');
-fs.writeFileSync(path.join(OUT_DIR, 'Easywurld_FB_Reminders.ics'), buildIcs(posts));
-fs.writeFileSync(path.join(OUT_DIR, 'Easywurld_FB_Google_Calendar_Import.csv'), buildCsv(posts));
-fs.writeFileSync(path.join(OUT_DIR, 'Easywurld_FB_Scheduler_Console.html'), buildHtml(posts));
+fs.writeFileSync(
+  path.join(OUT_DIR, "fb-posts.json"),
+  JSON.stringify(posts, null, 2) + "\n"
+);
+fs.writeFileSync(
+  path.join(OUT_DIR, "Easywurld_FB_Reminders.ics"),
+  buildIcs(posts)
+);
+fs.writeFileSync(
+  path.join(OUT_DIR, "Easywurld_FB_Google_Calendar_Import.csv"),
+  buildCsv(posts)
+);
+fs.writeFileSync(
+  path.join(OUT_DIR, "Easywurld_FB_Scheduler_Console.html"),
+  buildHtml(posts)
+);
 
-const core = posts.filter((p) => p.core).length;
-console.log(`✓ Built ${posts.length} Facebook posts (${core} CORE, ${posts.length - core} optional)`);
+const core = posts.filter(p => p.core).length;
+console.log(
+  `✓ Built ${posts.length} Facebook posts (${core} CORE, ${posts.length - core} optional)`
+);
 console.log(`  Date range: ${posts[0].date} → ${posts[posts.length - 1].date}`);
-posts.forEach((p) => {
+posts.forEach(p => {
   if (!p.caption.length) throw new Error(`Empty caption: ${p.folder}`);
   if (!p.media.length) throw new Error(`No media: ${p.folder}`);
 });
-console.log('  All captions and media present. Outputs in launch-content/fb-scheduler/');
+console.log(
+  "  All captions and media present. Outputs in launch-content/fb-scheduler/"
+);

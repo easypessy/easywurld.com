@@ -12,6 +12,7 @@
  */
 
 import type { Category } from "./types";
+import { ANSWERS } from "./answers";
 
 /* ------------------------------------------------------------------ brand */
 
@@ -22,6 +23,9 @@ export const BRAND = {
   phoneDisplay: "0905 069 0837",
   phoneIntl: "+2349050690837",
   whatsapp: "https://wa.me/2349050690837",
+  /** On Zoho Mail. The only public address; nothing else is monitored. */
+  email: "info@easywurld.com.ng",
+  emailHref: "mailto:info@easywurld.com.ng",
   country: "Nigeria",
   city: "Lagos",
   hours: "Mo-Sa 09:00-18:00",
@@ -410,8 +414,8 @@ export const CONTACT_PAGE = {
   seo: {
     title: "Contact Easywurld — Start a project",
     description:
-      "Tell Easywurld what you are trying to solve. WhatsApp 0905 069 0837, or send a short " +
-      "brief through the form.",
+      "Email info@easywurld.com.ng, WhatsApp 0905 069 0837, or send a short brief. Tell us what " +
+      "you are trying to solve and we reply the same working day.",
   },
   eyebrow: "Contact",
   title: "Tell us what you're trying to solve.",
@@ -422,6 +426,10 @@ export const CONTACT_PAGE = {
   whatsappBody:
     "If you would rather just talk, skip the form. Tell us the problem in one sentence and we " +
     "will take it from there.",
+  emailTitle: "Or send an email",
+  emailBody:
+    "Plain email works too. It is the same inbox we read every working day, usually the same " +
+    "day you write.",
   nextTitle: "What happens next",
   next: [
     "We reply with questions, or tell you it is not a good fit.",
@@ -434,36 +442,16 @@ export const CONTACT_PAGE = {
     "We are based in Lagos, Nigeria. We work with businesses anywhere, but most " +
     "conversations start with one WhatsApp message.",
   form: {
+    /* The field labels and hints live in data/leads.ts — one copy for the
+       contact form, the free-review form, the slide-in card and the footer. */
     kicker: "Send a short brief",
-    fields: {
-      name: { label: "Name", placeholder: "Your name" },
-      business: { label: "Business", placeholder: "Business name" },
-      service: { label: "What do you need help with?" },
-      problem: {
-        label: "What are you trying to solve?",
-        placeholder: "One or two sentences is plenty.",
-      },
-      link: {
-        label: "Website or social link",
-        placeholder: "@yourbusiness or https://…",
-        hint: "Optional, but it saves us asking later.",
-      },
-      contact: {
-        label: "How should we reach you?",
-        placeholder: "Phone, email or WhatsApp number",
-      },
-      company: { label: "Company", placeholder: "Optional" },
-    },
-    submit: "Continue on WhatsApp",
+    submit: "Send the brief",
     footnote:
-      "This form opens WhatsApp with your answers filled in. Nothing is saved on this website, " +
-      "and nothing is sent anywhere else.",
-    sent:
-      "WhatsApp should have opened in a new tab. If it did not, use the button above, or " +
-      "message 0905 069 0837.",
+      "We save your name, email and — if you add one — your WhatsApp number so we can reply. " +
+      "Nothing is sold or shared. Ask us to delete it any time.",
+    whatsappInstead: "Prefer WhatsApp? Send it there instead",
   },
   fallbackService: "Not sure yet",
-  messageIntro: "Hello Easywurld, I'd like to discuss a project.",
 };
 
 /* ------------------------------------------------------------- free review */
@@ -535,7 +523,7 @@ export const FREE_REVIEW_PAGE = {
       "Not a sales call. We won't phone you or ask you to book a meeting.",
       "No obligation. Most people read the review and fix the easy things themselves. That is a fine outcome.",
       "We don't fix it for free. The review tells you what to do. Building it is the paid work.",
-      "No list, no spam. We don't ask for your email and we won't add you to anything.",
+      "No list, no spam. We ask for an email so we can send the review to you. One follow-up, then we leave it.",
       "If your current person is doing a good job, we say so. We would rather keep our word than win a project.",
     ],
   },
@@ -561,6 +549,15 @@ export function renderPrerender() {
     .map(s => `        <h2>${s.title}</h2>\n        <p>${s.body}</p>`)
     .join("\n");
 
+  /* The answers are also here, in the crawler copy, because a scriptless
+     crawler that never runs the router still gets the studio's real answers
+     rather than a single homepage paragraph. */
+  const answerLines = ANSWERS.map(
+    a =>
+      `        <h2>${a.question}</h2>\n        <p>${a.short}</p>` +
+      `\n        <p><a href="/answers#${a.slug}">Read the full answer</a></p>`
+  ).join("\n");
+
   return `
       <header>
         <p>${BRAND.name} — ${BRAND.slogan}</p>
@@ -573,11 +570,15 @@ export function renderPrerender() {
 
 ${serviceLines}
 
+        <h2>Questions people ask us</h2>
+${answerLines}
+
         <h2>Contact ${BRAND.name}</h2>
         <address>
           ${BRAND.city}, ${BRAND.country}.
+          Email: <a href="${BRAND.emailHref}">${BRAND.email}</a>.
           WhatsApp and phone: <a href="${BRAND.whatsapp}">${BRAND.phoneDisplay}</a>.
         </address>
-        <p>Tell us what you are trying to solve. Your name, your business, what you need help with, and a link to your website or social page.</p>
+        <p>Tell us what you are trying to solve. Your name, email, a WhatsApp number if you want the faster reply, what you need help with, and a link to your website or social page.</p>
       </main>`;
 }

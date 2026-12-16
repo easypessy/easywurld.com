@@ -36,17 +36,24 @@ client/
   src/
     data/
       content.ts        ← every word on the site, and the crawler pre-render
+      answers.ts        ← /answers: question-first copy + FAQPage schema
+      leads.ts          ← every word shown in a lead form
       types.ts          Project / Category / Status
       index.ts          project collections + selectors
       clients.ts        real client work (empty until there is evidence)
       offers.ts         the nine ₦5,000 offers
       *.ts              one file per project category (49 projects)
+    lib/leadStore.ts    remembers a visitor already gave details
     pages/              one component per route
-    components/site/    Layout (header/footer/SEO), HomeHero, ProjectCard, Artwork
+    components/site/    Layout (header/footer/SEO/JSON-LD), LeadForm, LeadCapture,
+                        HomeHero, ProjectCard, Artwork
     components/ErrorBoundary.tsx
     contexts/ThemeContext.tsx
-api/enquiry.ts          optional enquiry capture (see the file)
+api/lead.ts             every form on the site posts here
+api/enquiry.ts          legacy brief endpoint (keep for old cached pages)
+api/_lib/leads.ts       validation, honeypot, throttling, forwarding
 scripts/build-sitemap.mjs
+docs/                   leads setup, SEO/AEO checklist, video cadence
 ```
 
 ### Editing copy
@@ -79,9 +86,45 @@ Project` or `Sample Project`. Only 49 concept/sample builds exist.
   the client's agreement. `client/src/data/projects.test.ts` fails if a project
   is marked as client work while the site still claims otherwise.
 
+## Where enquiries go
+
+Every form asks for a **name, an email and (optionally) a WhatsApp number**.
+Four places use it: the slide-in card (25s / 50% scroll / exit intent, never on a
+page that already has a form), the contact brief, the free-review form and the
+footer sign-up.
+
+They all post to `/api/lead`, which validates the lead and forwards it to a
+Google Apps Script web app. That script writes a row to the **Easywurld Leads**
+sheet and emails `info@easywurld.com.ng` with the visitor as reply-to.
+
+Setup and troubleshooting: **[docs/leads-sheet-webhook.md](docs/leads-sheet-webhook.md)**.
+Without `LEADS_WEBHOOK_URL` set, forms still work — the endpoint just answers
+`{ stored: false }` and the WhatsApp hand-off carries the message instead.
+
+Two rules the code enforces: consent is an explicit tick (no pre-ticked box),
+and a lead with no readable email is rejected rather than half-stored.
+
+## Being found
+
+`/answers` is the answer-engine page: 14 real questions, each with a
+self-contained short answer, plus `FAQPage` structured data generated from the
+same data file. `llms.txt`, an expanded JSON-LD `@graph`, per-route canonicals
+and breadcrumbs are in place. What only you can do — Search Console, sitemaps,
+Google Business Profile, Zoho SPF/DKIM/DMARC — is listed in
+**[docs/seo-aeo.md](docs/seo-aeo.md)**.
+
 ## Deployment
 
 Production is Vercel, building from `main`:
+
+Environment variables (see `.env.example`):
+
+| Name                | Where  | What                                         |
+| ------------------- | ------ | -------------------------------------------- |
+| `VITE_SITE_URL`     | build  | public origin for canonicals/sitemap/JSON-LD |
+| `VITE_ANALYTICS`    | build  | `false` drops Vercel Analytics               |
+| `LEADS_WEBHOOK_URL` | server | Apps Script `/exec` URL for lead capture     |
+| `LEADS_WEBHOOK_KEY` | server | must match `SCRIPT_KEY` in that script       |
 
 - build command `npm run build`, output `dist/public`
 - framework `vite`
@@ -91,7 +134,9 @@ before you merge.
 
 ### Custom domain
 
-The site is served from `https://easywurld.com.ng`. Canonical, Open Graph,
+The site is served from `https://easywurld.com.ng`, and the public address is
+`info@easywurld.com.ng` (Zoho Mail; `BRAND.email` in `content.ts` is the only
+copy of it). Canonical, Open Graph,
 `robots.txt`, `sitemap.xml` and every demo backlink use that origin. To move to
 a different domain:
 
