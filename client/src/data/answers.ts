@@ -69,10 +69,10 @@ export const ANSWERS: Answer[] = [
     slug: "what-are-the-5000-guides",
     question: "What are the ₦5,000 guides?",
     short:
-      "They are short playbooks you run yourself: scripts, templates and a checklist for one job, such as turning WhatsApp messages into orders. Each costs ₦5,000 and the files are yours to keep. Treat them as a side shelf, not the main work. The main work is the website and the systems behind it.",
+      "A guide is a file you buy for ₦5,000. Each one covers a single job, such as answering WhatsApp messages faster. You get the words to send, the templates and a checklist. Then you do the work yourself. There is no call and no setup from us.",
     detail: [
-      "The guides exist because not everyone can pay for a full project yet. If ₦5,000 gets you a script that earns its cost back, that is a fair trade, and you can come back for the bigger job later.",
-      "Every guide has a page listing exactly what is inside, what it will not do, and who it is for. If a guide would not help your business, we would rather tell you than sell it.",
+      "It is for the owner who wants to fix one thing this week without paying for a project. If you would rather someone build it for you, that is a website job, not a guide.",
+      "Every guide has a page listing what is inside, what it will not do, and who it is for. You can read that page before you pay anything.",
     ],
     links: [
       { label: "See the nine guides", href: "/offers" },

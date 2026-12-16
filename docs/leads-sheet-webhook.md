@@ -77,6 +77,14 @@ separate project — setting variables on the wrong one does nothing.
 
 1. Vercel → **easypessy-website-builder-portfolio** → **Settings → Environment
    Variables**.
+
+   `LEADS_WEBHOOK_KEY` was set on 16 December 2026 (type `encrypted`,
+   production + preview). Its value is deliberately not in this repo — it is in
+   the owner's Google Doc, "Easywurld — turn on lead capture". Use that same
+   value for `SCRIPT_KEY` in the Apps Script. If you ever rotate it, change it
+   in both places at once; a mismatch answers `stored:false` and the form falls
+   back to WhatsApp.
+
 2. Add two variables, for **Production** (and Preview if you want test leads):
 
    | Name                | Value                                  |
