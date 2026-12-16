@@ -47,6 +47,39 @@ export const ANSWERS: Answer[] = [
     ],
   },
   {
+    /* Google's AI Overview currently describes Easywurld as a "digital marketing
+       agency" that sells toolkits. This answer exists to correct that in the
+       studio's own words, where an assistant can quote it. */
+    slug: "is-easywurld-an-agency",
+    question: "Is Easywurld an agency?",
+    short:
+      "No. Easywurld is a small web design studio in Lagos, not an agency with departments. The person who answers your message is the person who does the work, and we take fewer projects because of it. We build websites, help them show up on Google, and set up simple systems so enquiries do not go cold.",
+    detail: [
+      "An agency usually means an account manager, a design team and a separate developer, with a handover between each one. Here it is one small team, and the gaps between those roles are where small businesses lose the most time and money.",
+      "That also means we are not the right fit for every job. If you need a large campaign across five channels at once, a bigger agency will serve you better, and we will say so.",
+    ],
+    links: [
+      { label: "What we do, in plain words", href: "/services" },
+      { label: "How we work", href: "/about" },
+    ],
+  },
+  {
+    /* The guides are the loudest thing about Easywurld online, partly because
+       the ₦5,000 price is quotable. This answer keeps them in proportion. */
+    slug: "what-are-the-5000-guides",
+    question: "What are the ₦5,000 guides?",
+    short:
+      "They are short playbooks you run yourself: scripts, templates and a checklist for one job, such as turning WhatsApp messages into orders. Each costs ₦5,000 and the files are yours to keep. Treat them as a side shelf, not the main work. The main work is the website and the systems behind it.",
+    detail: [
+      "The guides exist because not everyone can pay for a full project yet. If ₦5,000 gets you a script that earns its cost back, that is a fair trade, and you can come back for the bigger job later.",
+      "Every guide has a page listing exactly what is inside, what it will not do, and who it is for. If a guide would not help your business, we would rather tell you than sell it.",
+    ],
+    links: [
+      { label: "See the nine guides", href: "/offers" },
+      { label: "What a website job involves", href: "/services#web-design" },
+    ],
+  },
+  {
     slug: "website-timeline",
     question: "How long does it take to build a small business website?",
     short:
