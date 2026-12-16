@@ -125,6 +125,15 @@ the homepage rows, `servicesJsonLd()` and the `OfferCatalog` in
 `client/index.html` — so a person, Google and an AI assistant are told the same
 thing.
 
+## Selling and following up
+
+**[docs/email-playbook.md](docs/email-playbook.md)** holds the two email
+sequences and the rules behind them: the reply and two follow-ups for someone
+who filled a form, and the two-email limit for a business found cold. It also
+holds the Zoho volume limits, the tracker columns and the daily thirty minutes.
+The consent on the forms covers the enquiry only — leads are not a newsletter
+list.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a
