@@ -8,3 +8,6 @@ node_modules
 client/public/demo
 client/public/offers
 client/public/shots
+
+# Training playbooks and teaching samples.
+training
