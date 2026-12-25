@@ -1,12 +1,12 @@
 // Generated from the Easywurld ₦5,000 Offer Launch Kit. Every offer listed here has a finished set of files.
-// Values are Easywurld estimates of replacement cost (hours x RATE), not previous selling prices.
+// Hours are Easywurld estimates of the work in each file. ₦5,000 is the only price the site shows.
+import type { Category } from "./types";
 
 export type OfferDeliverable = {
   name: string;
   fmt: string;
   desc: string;
   hours: number;
-  value: number;
 };
 export type Offer = {
   n: number;
@@ -27,13 +27,11 @@ export type Offer = {
   faqs: { q: string; a: string }[];
   deliverables: OfferDeliverable[];
   hours: number;
-  value: number;
-  related: { service: string; label: string };
+  /** The service that does this pack's job for the buyer. */
+  related: { service: Category; label: string };
 };
 
 export const OFFER_PRICE = 5000;
-export const RATE = 5000;
-export const TOTAL_VALUE = 297500;
 
 export const OFFERS: Offer[] = [
   {
@@ -95,7 +93,7 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "What if I need more help?",
-        a: "Easywurld also builds business systems and websites as paid projects. Message us on WhatsApp for a range. That is separate from this ₦5,000 resource.",
+        a: "Easywurld also builds business systems and websites as paid projects. Message us on WhatsApp and tell us the job. That is separate from this ₦5,000 resource.",
       },
     ],
     deliverables: [
@@ -104,32 +102,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "The five-stage enquiry-to-order flow, response-time rules, how to write a price reply, the 1-3-7 follow-up rhythm, WhatsApp Business setup, a worked example and a weekly review routine.",
         hours: 2.5,
-        value: 12500,
       },
       {
         name: "36-Script Message Library",
         fmt: "Editable DOCX",
         desc: "Ready-to-paste scripts for greetings, price questions, quotes, delivery, payment, follow-ups, objections, complaints, reviews and re-engagement, each with a note on when to use it.",
         hours: 2.5,
-        value: 12500,
       },
       {
         name: "Lead & Follow-Up Tracker",
         fmt: "XLSX spreadsheet",
         desc: "A lead log with status dropdowns, automatic follow-up due flags, a quick-replies sheet and a weekly review dashboard that counts your results.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "7-Day Setup Checklist",
         fmt: "PDF + editable DOCX",
         desc: "A day-by-day checklist to get the whole system running in a week without overwhelm.",
         hours: 0.5,
-        value: 2500,
       },
     ],
     hours: 7.0,
-    value: 35000,
     related: {
       service: "Business Systems",
       label: "Business systems",
@@ -203,32 +196,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "The three visitor questions, the ten-second test, a proven section order, how to write the first screen, calls to action, page titles and a before/after example.",
         hours: 2.5,
-        value: 12500,
       },
       {
         name: "Homepage Copy Templates",
         fmt: "Editable DOCX",
         desc: "Fill-in templates for hero headlines, subheadings, service blurbs, trust section, FAQ, about and contact sections, plus 12 call-to-action options.",
         hours: 2.0,
-        value: 10000,
       },
       {
         name: "Homepage Content Planner",
         fmt: "XLSX spreadsheet",
         desc: "A section-by-section planner with purpose, headline, copy, proof, image notes, status and automatic word counts.",
         hours: 1.0,
-        value: 5000,
       },
       {
         name: "20-Point Homepage Audit Scorecard",
         fmt: "PDF + editable DOCX",
         desc: "A scored checklist to audit any homepage, yours or a competitor’s, in about 20 minutes.",
         hours: 1.0,
-        value: 5000,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Copywriting",
       label: "Website copy",
@@ -302,32 +290,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "The four-pillar system, weekly batching routine, how to build carousels and short videos with free tools, repurposing, platform notes and the monthly review.",
         hours: 2.0,
-        value: 10000,
       },
       {
         name: "60-Idea Post Bank",
         fmt: "Editable DOCX",
         desc: "Sixty prompts across Teach, Show, Trust and Sell that work for service and product businesses, with a suggested format for each.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "30-Day Content Calendar",
         fmt: "XLSX spreadsheet",
         desc: "Auto-dated 30-day planner with pillar, format, platform, hook, caption, CTA and status columns, plus pillar-balance and monthly review sheets.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Hooks and Caption Swipe File",
         fmt: "Editable DOCX",
         desc: "Twenty-five hook formulas, eight caption frameworks with examples and 15 calls to action.",
         hours: 1.5,
-        value: 7500,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Social Media",
       label: "Social media management",
@@ -401,32 +384,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "When a landing page makes sense, the nine-section structure, how to write each section, handling objections, mobile and accessibility basics, and how to publish.",
         hours: 2.0,
-        value: 10000,
       },
       {
         name: "Landing Page Copy Template with Worked Example",
         fmt: "Editable DOCX",
         desc: "Fill-in prompts for every section, plus a complete worked example for a fictional workshop.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Editable Landing Page Starter (HTML)",
         fmt: "HTML file, opens in any browser",
         desc: "A responsive, accessible single-file page with comments on every section, an FAQ, WhatsApp buttons and brand colours you can change in five lines.",
         hours: 2.5,
-        value: 12500,
       },
       {
         name: "Pre-Launch Checklist",
         fmt: "PDF + editable DOCX",
         desc: "Twenty checks to run before you share the page.",
         hours: 0.5,
-        value: 2500,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Landing Pages",
       label: "Landing pages",
@@ -500,32 +478,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "How local search works in plain words, profile setup, titles and descriptions, keywords, reviews, website basics, what not to do, and realistic expectations.",
         hours: 2.0,
-        value: 10000,
       },
       {
         name: "Keyword and Page Title Worksheet",
         fmt: "Editable DOCX",
         desc: "A keyword brainstorm, 20 seed formulas, title and description formulas with Lagos examples and a location-page template.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Google Business Profile Checklist and Review Scripts",
         fmt: "Editable DOCX",
         desc: "A complete profile setup checklist and 12 review-request and review-reply scripts.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "30-Day Local Visibility Tracker",
         fmt: "XLSX spreadsheet",
         desc: "A day-by-day task list with progress counts, a keyword log, a review tracker and a monthly summary.",
         hours: 1.5,
-        value: 7500,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Digital Marketing",
       label: "Local marketing strategy",
@@ -599,32 +572,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "Guided worksheets for customer, problem, alternatives, differences, positioning statement, three-pillar message, voice guide and elevator pitches, with a worked example.",
         hours: 2.5,
-        value: 12500,
       },
       {
         name: "Customer Interview Kit",
         fmt: "Editable DOCX",
         desc: "Fifteen interview questions, a script for running five short interviews and a notes table to find patterns.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Message Bank",
         fmt: "Editable DOCX",
         desc: "Templates for bios on Instagram, LinkedIn, WhatsApp and your website, plus 10-, 30- and 60-second pitches.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "One-Page Marketing Plan",
         fmt: "PDF + editable DOCX",
         desc: "A single page that holds your customer, message, channels, offers and 90-day priorities.",
         hours: 1.0,
-        value: 5000,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Digital Marketing",
       label: "Marketing strategy and messaging",
@@ -698,32 +666,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "The five-part prompt structure, how to give context, how to improve answers, safe-use rules, and what AI should never decide.",
         hours: 2.0,
-        value: 10000,
       },
       {
         name: "60-Prompt Library",
         fmt: "Editable DOCX",
         desc: "Sixty copy-paste prompts in seven categories: content, customer replies, sales, documents, website and SEO, planning, and team.",
         hours: 3.0,
-        value: 15000,
       },
       {
         name: "Enquiry Assistant Knowledge Sheet Template",
         fmt: "Editable DOCX",
         desc: "A template for FAQs, boundaries, handover rules, tone and a 15-question test script for a small AI enquiry assistant.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "AI Output Review and Safety Checklist",
         fmt: "PDF + editable DOCX",
         desc: "Twelve checks before you use any AI-written text, plus a never-paste list.",
         hours: 0.5,
-        value: 2500,
       },
     ],
     hours: 7.0,
-    value: 35000,
     related: {
       service: "Business Systems",
       label: "Business systems and AI assistants",
@@ -797,32 +760,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "How to structure documents for busy readers, the one-page rule, how to present pricing, how to follow up, and a pre-send checklist.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Proposal Template with Worked Example",
         fmt: "Editable DOCX",
         desc: "A full proposal structure with prompts for each section and a completed fictional example.",
         hours: 2.0,
-        value: 10000,
       },
       {
         name: "Report and Summary Templates",
         fmt: "Editable DOCX",
         desc: "A progress report, an executive summary and a one-page briefing, each with prompts and an example.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Quote and Invoice Workbook",
         fmt: "XLSX spreadsheet",
         desc: "A quote sheet, an invoice sheet and a client log, with automatic totals, an editable tax rate and print-ready layout.",
         hours: 1.5,
-        value: 7500,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Reports & Presentations",
       label: "Proposals, reports and presentations",
@@ -871,7 +829,7 @@ export const OFFERS: Offer[] = [
     faqs: [
       {
         q: "Does this include a website?",
-        a: "No. It helps you plan, brief, launch and maintain one. Easywurld builds sites as separate paid projects. Message us for a range.",
+        a: "No. It helps you plan, brief, launch and maintain one. Easywurld builds sites as separate paid projects. Message us and tell us the job.",
       },
       {
         q: "Which website builder do you recommend?",
@@ -896,32 +854,27 @@ export const OFFERS: Offer[] = [
         fmt: "PDF + editable DOCX",
         desc: "Planning, content, domain and hosting basics, ownership, platform options, launch, post-launch setup, monthly care and what to do when something breaks.",
         hours: 2.5,
-        value: 12500,
       },
       {
         name: "Website Planning Brief",
         fmt: "Editable DOCX",
         desc: "A fill-in brief covering goals, audience, pages, content, brand, features and budget, ready to give to a designer.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Launch, Care and Accounts Workbook",
         fmt: "XLSX spreadsheet",
         desc: "A launch-day tracker, a monthly care log and an account inventory with renewal dates and automatic days-remaining counts.",
         hours: 1.5,
-        value: 7500,
       },
       {
         name: "Hiring a Web Designer: Questions and Red Flags",
         fmt: "PDF + editable DOCX",
         desc: "Twenty-five questions to ask, red flags to watch for, and a table to compare up to three quotes.",
         hours: 1.0,
-        value: 5000,
       },
     ],
     hours: 6.5,
-    value: 32500,
     related: {
       service: "Web Design",
       label: "Web design",

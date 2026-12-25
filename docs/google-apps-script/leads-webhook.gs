@@ -1,23 +1,28 @@
 /**
  * Easywurld — lead intake web app for Google Sheets.
  *
- * Paste this into the Apps Script project attached to the "Easywurld Leads"
- * spreadsheet (Extensions → Apps Script), set the three constants below, then
- * deploy as a web app. Full walkthrough: docs/leads-sheet-webhook.md
+ * Paste this into a new Apps Script project (https://script.new), set
+ * SCRIPT_KEY below, then deploy it as a web app.
+ * Full walkthrough: docs/leads-sheet-webhook.md
  *
- * What it does, in order:
+ * To check it, press Run on testLead: it adds one test row and sends one email.
+ *
+ * What it does with each form, in order:
  *   1. rejects anything without the shared secret
  *   2. drops honeypot submissions and near-duplicate repeats
  *   3. appends one row to the Leads tab (18 columns, same order as the sheet)
  *   4. emails a notification, with a reply-to that goes to the visitor
  *
- * It stores nothing except in the sheet it is attached to.
+ * It stores nothing except in that one sheet.
  */
 
 /* ------------------------------------------------------------------ config */
 
 /** Long random string. Must match LEADS_WEBHOOK_KEY in Vercel. */
 const SCRIPT_KEY = "REPLACE_WITH_A_LONG_RANDOM_STRING";
+
+/** The "Easywurld Leads" sheet: the long code in the sheet's address. */
+const SHEET_ID = "1CeLEus0MOG052Te_HA6LBkzD1L0TNjvNYhSHm2D-7OY";
 
 /** Where the "someone just enquired" email goes. */
 const NOTIFY_EMAIL = "info@easywurld.com.ng";
@@ -27,6 +32,39 @@ const SHEET_NAME = "Leads";
 
 /** A second tab, optional. Used only to log errors so they are visible. */
 const LOG_SHEET = "Notes";
+
+/* -------------------------------------------------------------------- test */
+
+/** Run this one from the editor, once, before you deploy. It goes the same way
+ *  as a real form, so if a "Test Lead" row appears, the rest works too. It is
+ *  the first function here because the editor selects that one by itself. */
+function testLead() {
+  // Google lets people leave a permission box unticked, and then the row is
+  // saved but no email goes out. If one is missing, this makes Google ask again.
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+
+  var answer = doPost({
+    postData: {
+      contents: JSON.stringify({
+        secret: SCRIPT_KEY,
+        id: "test",
+        name: "Test Lead",
+        email: NOTIFY_EMAIL,
+        whatsapp: "08030000000",
+        message: "This is a test. It works. You can delete this row.",
+        source: "setup test",
+        interest: "project",
+        consent: true,
+        page: "/test-" + new Date().getTime(),
+      }),
+    },
+  }).getContent();
+
+  if (JSON.parse(answer).stored !== true) {
+    throw new Error("The test row was not saved: " + answer);
+  }
+  console.log("It works. Look for Test Lead in your Easywurld Leads sheet.");
+}
 
 /* --------------------------------------------------------------- handlers */
 
@@ -49,14 +87,14 @@ function doPost(e) {
     if (body.company)
       return out({ ok: true, stored: false, reason: "honeypot" });
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName(SHEET_NAME);
+    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error("No tab named " + SHEET_NAME);
 
     var name = clean(body.name);
     var email = clean(body.email).toLowerCase();
     var whatsapp = clean(body.whatsapp);
     var page = clean(body.page);
+    var message = clean(body.message);
 
     if (!name || (!email && !whatsapp)) {
       return out({
@@ -69,9 +107,10 @@ function doPost(e) {
     lock.waitLock(20000);
 
     try {
-      // 3. Dedupe: same person, same page, inside ten minutes is a double tap
-      // (mobile double submit, retry, or someone pressing the button twice).
-      if (isDuplicate(sheet, email, page)) {
+      // 3. Dedupe: same person, same page, same words, inside ten minutes is a
+      // double tap (mobile double submit, retry, or someone pressing the button
+      // twice). Anything new they write is kept.
+      if (isDuplicate(sheet, email, page, message)) {
         return out({ ok: true, stored: false, reason: "duplicate" });
       }
 
@@ -84,21 +123,21 @@ function doPost(e) {
 
       sheet.appendRow([
         stamp, // A Timestamp
-        clean(body.id), // B Lead ID
-        name, // C Name
-        email, // D Email
-        whatsapp, // E WhatsApp (as typed)
-        clean(body.business), // F Business
-        clean(body.need), // G Needs help with
-        clean(body.message), // H Message
-        clean(body.source), // I Where from
-        clean(body.interest), // J Interest
+        asText(body.id), // B Lead ID
+        asText(name), // C Name
+        asText(email), // D Email
+        asText(whatsapp), // E WhatsApp (as typed)
+        asText(body.business), // F Business
+        asText(body.need), // G Needs help with
+        asText(message), // H Message
+        asText(body.source), // I Where from
+        asText(body.interest), // J Interest
         body.consent ? "Yes" : "No", // K Consent
-        page, // L Page
-        clean(body.referrer), // M Referrer
-        clean(body.utm && body.utm.source), // N UTM source
-        clean(body.utm && body.utm.medium), // O UTM medium
-        clean(body.utm && body.utm.campaign), // P UTM campaign
+        asText(page), // L Page
+        asText(body.referrer), // M Referrer
+        asText(body.utm && body.utm.source), // N UTM source
+        asText(body.utm && body.utm.medium), // O UTM medium
+        asText(body.utm && body.utm.campaign), // P UTM campaign
         "New", // Q Status
         "", // R Notes
       ]);
@@ -138,7 +177,15 @@ function clean(value) {
     .slice(0, 3000);
 }
 
-function isDuplicate(sheet, email, page) {
+/** Anyone can type anything into a public form. The leading quote mark makes
+ *  Sheets keep it as plain text: 08030000000 does not lose its first zero, and
+ *  a "name" that starts with = cannot run as a formula in your sheet. */
+function asText(value) {
+  var text = clean(value);
+  return text ? "'" + text : "";
+}
+
+function isDuplicate(sheet, email, page, message) {
   var last = sheet.getLastRow();
   if (last < 2) return false;
   var from = Math.max(2, last - 40);
@@ -148,22 +195,32 @@ function isDuplicate(sheet, email, page) {
   for (var i = 0; i < rows.length; i++) {
     var stamp = rows[i][0];
     var rowEmail = String(rows[i][3] || "").toLowerCase();
+    var rowMessage = String(rows[i][7] || "");
     var rowPage = String(rows[i][11] || "");
-    var when = stamp instanceof Date ? stamp.getTime() : Date.parse(stamp);
-    if (isNaN(when)) continue;
-    if (when >= cutoff && rowEmail === email && rowPage === page) return true;
+    // Usually a date. If the sheet hands it back as text, it is Lagos time,
+    // whatever time zone this script is set to.
+    var when =
+      stamp instanceof Date
+        ? stamp.getTime()
+        : Date.parse(String(stamp).replace(" ", "T") + "+01:00");
+    if (isNaN(when) || when < cutoff) continue;
+    if (rowEmail === email && rowPage === page && rowMessage === message) {
+      return true;
+    }
   }
   return false;
 }
 
 function notify(body, name, email, whatsapp) {
   // name/email/whatsapp are already cleaned by the caller.
+  var digits = clean(body.whatsappIntl).replace(/\D/g, "");
   var lines = [
     "New enquiry from easywurld.com.ng",
     "",
     "Name:       " + name,
     "Email:      " + (email || "—"),
     "WhatsApp:   " + (whatsapp || "—"),
+    "Chat:       " + (digits ? "https://wa.me/" + digits : "—"),
     "Business:   " + (clean(body.business) || "—"),
     "Needs:      " + (clean(body.need) || "—"),
     "Where from: " + (clean(body.source) || "—"),
@@ -192,7 +249,7 @@ function notify(body, name, email, whatsapp) {
 
 function log(message) {
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LOG_SHEET);
+    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(LOG_SHEET);
     if (sheet) sheet.appendRow([new Date(), message]);
   } catch (e) {
     console.error(message);

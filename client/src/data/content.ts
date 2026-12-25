@@ -20,7 +20,6 @@ import { ANSWERS } from "./answers";
 export const BRAND = {
   name: "Easywurld",
   slogan: "Simplify. Optimize. Grow.",
-  tagline: "Independent digital studio · Lagos, Nigeria",
   phoneDisplay: "0905 069 0837",
   phoneIntl: "+2349050690837",
   whatsapp: "https://wa.me/2349050690837",
@@ -48,17 +47,34 @@ export const DESCRIPTION =
 
 /* ------------------------------------------------------------------- home */
 
+const HERO_TITLE_LINES = ["We create", "visibility for", "Lagos businesses."];
+const HERO_LEAD_LINES = [
+  "We help customers find you.",
+  "Start with one service or get all seven.",
+];
+
 export const HOME_HERO = {
-  eyebrow: BRAND.tagline,
-  title: BRAND.slogan,
-  lead:
-    "We build websites for small businesses in Lagos. We help people find you on Google and " +
-    "write the words. We set up simple systems so no message is lost.",
-  primary: "Start a project",
-  secondary: "Explore our work",
-  services: "Our services",
-  lighthouseUrl: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(SITE_URL)}`,
-  lighthouseNote: "Results are measured live — no sample scores.",
+  /** One entry per line on a wide screen; a phone wraps them again to fit.
+   *  The type size (.home-hero in index.css) is worked out from the longest
+   *  line, so look at both when these words change. */
+  titleLines: HERO_TITLE_LINES,
+  title: HERO_TITLE_LINES.join(" "),
+  /** "Visibility" does not tell a stranger what we do, so this list has to.
+   *  Everyday names, main service first, one for every Category. */
+  doesLabel: "What we do",
+  does: [
+    { name: "Websites", category: "Web Design" },
+    { name: "Sales pages", category: "Landing Pages" },
+    { name: "Writing", category: "Copywriting" },
+    { name: "Social media posts", category: "Social Media" },
+    { name: "Marketing plans", category: "Digital Marketing" },
+    { name: "WhatsApp replies", category: "Business Systems" },
+    { name: "Reports and slides", category: "Reports & Presentations" },
+  ] satisfies { name: string; category: Category }[],
+  /** What visibility is for, then: one business can get everything here. */
+  leadLines: HERO_LEAD_LINES,
+  lead: HERO_LEAD_LINES.join(" "),
+  primary: "Message us on WhatsApp",
 };
 
 /** Title tag and meta description for the homepage. Kept here so the static
@@ -472,7 +488,7 @@ export const SERVICES_PAGE = {
       },
       {
         q: "How much does a website cost?",
-        a: "A small business site usually starts at a few hundred thousand naira. A shop with payments and a dashboard costs more. You get a price in writing before any work starts.",
+        a: "It depends on the job, so we ask before we give a price. Tell us what you need on WhatsApp. You get a price in writing before any work starts.",
       },
       {
         q: "Can I start with just one page?",
@@ -488,7 +504,7 @@ export const SERVICES_PAGE = {
       },
       {
         q: "How do I start?",
-        a: "Send a WhatsApp message saying what you sell and what is not working. You get an answer the same day, and a price range before anything else.",
+        a: "Send a WhatsApp message saying what you sell and what is not working. You get an answer the same day. The price comes after we know the job.",
       },
     ],
   },
@@ -497,7 +513,7 @@ export const SERVICES_PAGE = {
     title: "What it costs",
     paragraphs: [
       "We do not put one price on this page. A one-page site and a seven-page site are not the same job. You get a number in writing before work starts. It says what is included, and what is not.",
-      "Send a short message on WhatsApp about the problem. You get a price range the same day. If it is not a job we should take, we will say so.",
+      "Send a short message on WhatsApp about the problem. We ask a few questions, then give you a price. If it is not a job we should take, we will say so.",
     ],
     cta: "Ask for a price",
   },
@@ -781,7 +797,7 @@ export function renderPrerender() {
       <main>
         <h1>${HOME_HERO.title}</h1>
         <p>${HOME_HERO.lead}</p>
-        <p><a href="/projects">Explore our work</a> · <a href="${BRAND.whatsapp}">Start a project on WhatsApp</a></p>
+        <p><a href="/projects">Explore our work</a> · <a href="${BRAND.whatsapp}">${HOME_HERO.primary}</a></p>
 
 ${serviceLines}
 

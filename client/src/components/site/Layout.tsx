@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Mail, Menu, X } from "lucide-react";
 import { BRAND, SITE_URL } from "@/data/content";
@@ -327,8 +327,10 @@ function Footer() {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [loc] = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  /* At once, not smoothly: if the next page arrives while the old one is still
+     gliding up, the browser lands in the wrong place. */
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [loc]);
   return (
     <>

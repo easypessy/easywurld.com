@@ -2,7 +2,8 @@ import { Link, useParams } from "wouter";
 import { useEffect } from "react";
 import NotFound from "@/pages/NotFound";
 import { Seo, Reveal } from "@/components/site/Layout";
-import { OFFERS, OFFER_PRICE, RATE, naira, offerBySlug } from "@/data/offers";
+import { svcSlug } from "@/data/content";
+import { OFFERS, OFFER_PRICE, naira, offerBySlug } from "@/data/offers";
 import { FaqList, HowItWorks, waLink } from "@/pages/Offers";
 
 export default function OfferDetail() {
@@ -161,22 +162,25 @@ export default function OfferDetail() {
         </div>
       </section>
 
-      <section style={{ background: "var(--beige)" }} aria-labelledby="of-val">
+      <section
+        style={{ background: "var(--beige)" }}
+        aria-labelledby="of-hours"
+      >
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">Value breakdown</p>
-            <h2 id="of-val" style={{ maxWidth: "22ch" }}>
-              What is inside, and what it might cost separately.
+            <p className="eyebrow">The work inside</p>
+            <h2 id="of-hours" style={{ maxWidth: "22ch" }}>
+              What is inside, and the hours behind it.
             </h2>
             <div
               className="of-tablewrap"
               role="region"
-              aria-label="Estimated replacement cost by file"
+              aria-label="Estimated hours by file"
               tabIndex={0}
             >
               <table className="of-table">
                 <caption className="sr-only">
-                  Estimated replacement cost by file for {o.name}
+                  Estimated hours of work by file for {o.name}
                 </caption>
                 <thead>
                   <tr>
@@ -184,9 +188,6 @@ export default function OfferDetail() {
                     <th scope="col">Format</th>
                     <th scope="col" className="r">
                       Estimated hours
-                    </th>
-                    <th scope="col" className="r">
-                      Estimated replacement cost
                     </th>
                   </tr>
                 </thead>
@@ -196,21 +197,19 @@ export default function OfferDetail() {
                       <th scope="row">{d.name}</th>
                       <td>{d.fmt}</td>
                       <td className="r">{d.hours} h</td>
-                      <td className="r">{naira(d.value)}</td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
                   <tr>
                     <th scope="row" colSpan={2}>
-                      Estimated replacement cost
+                      Total
                     </th>
                     <td className="r">{o.hours} h</td>
-                    <td className="r">{naira(o.value)}</td>
                   </tr>
                   <tr className="of-yours">
-                    <th scope="row" colSpan={3}>
-                      Your price
+                    <th scope="row" colSpan={2}>
+                      Price
                     </th>
                     <td className="r">{naira(OFFER_PRICE)}</td>
                   </tr>
@@ -219,9 +218,7 @@ export default function OfferDetail() {
             </div>
             <p className="of-small">
               Estimate: the hours an independent professional might need to
-              research, write and format each item, at {naira(RATE)} an hour. It
-              is what it might cost to commission these files separately. It is
-              not a previous selling price and not a discount.
+              research, write and format each item.
             </p>
           </Reveal>
         </div>
@@ -237,7 +234,10 @@ export default function OfferDetail() {
             <HowItWorks keyword={o.keyword} />
             <p>
               Related service: if you would rather we do the work for you,{" "}
-              <Link href="/services" className="textlink">
+              <Link
+                href={`/services#${svcSlug(o.related.service)}`}
+                className="textlink"
+              >
                 see our services ({o.related.label})
               </Link>
               .

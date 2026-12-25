@@ -60,7 +60,15 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Fonts are self-hosted from /fonts (see index.css). No third-party request
-         blocks first paint. -->
+         blocks first paint. Lora is preloaded because the homepage headline fills
+         the first screen: it should arrive in Lora, not swap into it. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/Lora-latin.woff2"
+      crossorigin
+    />
     <link
       rel="preload"
       as="image"
@@ -81,13 +89,12 @@
             "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
             "@id": "https://easywurld.com.ng/#business",
             "name": "Easywurld",
-            "alternateName": "Easywurld Digital Studio",
+            "alternateName": ["Easywurld Digital Studio", "Easyworld"],
             "description": "We build websites for small businesses in Lagos. We help people find you on Google and write the words. We also set up simple systems so no message is lost. Simplify. Optimize. Grow.",
             "slogan": "Simplify. Optimize. Grow.",
             "url": "https://easywurld.com.ng/",
             "email": "info@easywurld.com.ng",
             "telephone": "+2349050690837",
-            "priceRange": "$$",
             "currenciesAccepted": "NGN",
             "paymentAccepted": "Bank transfer, Cash",
             "openingHours": "Mo-Sa 09:00-18:00",

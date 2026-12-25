@@ -6,13 +6,19 @@
  * a page that throws, a form that loses a field, an email address that stops
  * appearing, and the JSON-LD blocks that search engines read.
  */
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { renderToString } from "react-dom/server";
-import { Router, type RouterProps } from "wouter";
+import { Route, Router, type RouterProps } from "wouter";
 import { describe, expect, it } from "vitest";
 import Layout from "@/components/site/Layout";
+import About from "./About";
 import Answers from "./Answers";
 import Contact from "./Contact";
 import FreeReview from "./FreeReview";
+import Home from "./Home";
+import OfferDetail from "./OfferDetail";
+import Offers from "./Offers";
 import Privacy from "./Privacy";
 import Services from "./Services";
 
@@ -39,6 +45,35 @@ const render = (path: string, page: React.ReactNode) => {
 };
 
 describe("pages render", () => {
+  it("opens the homepage with a headline, what we do, and one button", async () => {
+    const { BRAND, HOME_HERO, svcSlug } = await import("@/data/content");
+    const { CATEGORIES } = await import("@/data/types");
+    const html = decode(render("/", <Home />));
+    const start = html.indexOf('class="home-hero"');
+    const hero = html.slice(start, html.indexOf("</section>", start));
+    const text = hero.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    expect(text).toContain(HOME_HERO.title);
+    expect(text).toContain(HOME_HERO.lead);
+
+    // Visitors kept asking what Easywurld does. The headline is a promise, so
+    // the first screen also names every service, and each name leads to it.
+    expect(HOME_HERO.does.map(d => d.category).sort()).toEqual(
+      [...CATEGORIES].sort()
+    );
+    for (const { name, category } of HOME_HERO.does) {
+      expect(hero).toContain(
+        `href="/services#${svcSlug(category)}">${name}</a>`
+      );
+    }
+
+    // It also says one business can buy everything, so the number must be true.
+    expect(HOME_HERO.lead).toContain("all seven");
+    expect(CATEGORIES).toHaveLength(7);
+
+    expect(hero.match(/class="btn/g)).toHaveLength(1);
+    expect(hero).toContain(`href="${BRAND.whatsapp}"`);
+  });
+
   it("renders the answers page with every question", async () => {
     const { ANSWERS } = await import("@/data/answers");
     const html = decode(render("/answers", <Answers />));
@@ -67,6 +102,63 @@ describe("pages render", () => {
     }
 
     for (const f of SERVICES_PAGE.faq.items) expect(html).toContain(f.q);
+  });
+
+  it("links every pack to the service that does the same job", async () => {
+    const { svcSlug } = await import("@/data/content");
+    const { OFFERS } = await import("@/data/offers");
+    for (const o of OFFERS) {
+      const html = render(
+        `/offers/${o.slug}`,
+        <Route path="/offers/:slug" component={OfferDetail} />
+      );
+      expect(html, o.slug).toContain(
+        `href="/services#${svcSlug(o.related.service)}"`
+      );
+    }
+  });
+
+  /* The owner's rule: ₦5,000 is the only price we show. For anything else,
+     people tell us the job first, so not even a range belongs on the site. */
+  it("shows no price except ₦5,000", async () => {
+    const { OFFERS } = await import("@/data/offers");
+    const otherPrices = (text: string) =>
+      (
+        text.match(/₦\s?\d[\d,.]*[\dkm]|\b(hundred thousand|millions?)\b/gi) ??
+        []
+      ).filter(price => price !== "₦5,000");
+
+    const pages: [string, React.ReactNode][] = [
+      ["/", <Home />],
+      ["/services", <Services />],
+      ["/offers", <Offers />],
+      ["/answers", <Answers />],
+      ["/about", <About />],
+      ["/contact", <Contact />],
+      ["/free-review", <FreeReview />],
+      ...OFFERS.map((o): [string, React.ReactNode] => [
+        `/offers/${o.slug}`,
+        <Route path="/offers/:slug" component={OfferDetail} />,
+      ]),
+    ];
+    for (const [url, page] of pages) {
+      const text = decode(render(url, page))
+        // Prices drawn inside a sample project belong to the sample.
+        .replace(/<svg[\s\S]*?<\/svg>/g, " ")
+        .replace(/<[^>]+>/g, " ");
+      expect(otherPrices(text), url).toEqual([]);
+    }
+
+    const client = path.resolve(import.meta.dirname, "..", "..");
+    for (const file of [
+      "index.html",
+      "public/llms.txt",
+      "public/chat/easywurld-chat.js",
+    ]) {
+      const text = readFileSync(path.join(client, file), "utf8");
+      expect(otherPrices(text), file).toEqual([]);
+      expect(text, file).not.toContain("priceRange");
+    }
   });
 
   it("renders the contact page with name, email and WhatsApp fields", () => {

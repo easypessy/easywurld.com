@@ -1,216 +1,43 @@
-import { useEffect, useRef, type PointerEvent } from "react";
 import { Link } from "wouter";
-import { ArrowUpRight } from "lucide-react";
-import { BRAND, HOME_HERO } from "@/data/content";
+import { BRAND, HOME_HERO, svcSlug } from "@/data/content";
 
-/** Homepage-only hero. CSS owns the motion; the artwork is purely decorative. */
+/** Homepage hero: a headline that fills the first screen, a short list of what
+ *  we do in the space it leaves, one plain line and one button. */
 export default function HomeHero() {
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const motionAllowedRef = useRef(true);
-  const frameRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const scene = sceneRef.current;
-    if (!scene) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateDepth = () => {
-      frameRef.current = null;
-      const element = sceneRef.current;
-      if (!element) return;
-
-      if (reducedMotion.matches) {
-        element.style.setProperty("--scene-depth-y", "0px");
-        return;
-      }
-
-      const bounds = element.getBoundingClientRect();
-      const travel = window.innerHeight + bounds.height;
-      const progress = Math.max(
-        0,
-        Math.min(1, (window.innerHeight - bounds.top) / travel)
-      );
-      element.style.setProperty(
-        "--scene-depth-y",
-        `${(12 - progress * 24).toFixed(1)}px`
-      );
-    };
-    const scheduleDepth = () => {
-      if (frameRef.current === null)
-        frameRef.current = window.requestAnimationFrame(updateDepth);
-    };
-    const syncMotionPreference = () => {
-      motionAllowedRef.current = !reducedMotion.matches;
-      if (reducedMotion.matches) {
-        scene.style.setProperty("--scene-rotate-x", "0deg");
-        scene.style.setProperty("--scene-rotate-y", "0deg");
-      }
-      scheduleDepth();
-    };
-
-    motionAllowedRef.current = !reducedMotion.matches;
-    scheduleDepth();
-    window.addEventListener("scroll", scheduleDepth, { passive: true });
-    window.addEventListener("resize", scheduleDepth, { passive: true });
-    reducedMotion.addEventListener("change", syncMotionPreference);
-
-    return () => {
-      window.removeEventListener("scroll", scheduleDepth);
-      window.removeEventListener("resize", scheduleDepth);
-      reducedMotion.removeEventListener("change", syncMotionPreference);
-      if (frameRef.current !== null)
-        window.cancelAnimationFrame(frameRef.current);
-    };
-  }, []);
-
-  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (
-      !motionAllowedRef.current ||
-      (event.pointerType !== "mouse" && event.pointerType !== "pen")
-    )
-      return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty(
-      "--scene-rotate-x",
-      `${(-y * 6).toFixed(2)}deg`
-    );
-    event.currentTarget.style.setProperty(
-      "--scene-rotate-y",
-      `${(x * 8).toFixed(2)}deg`
-    );
-  }
-
-  function resetPointer(event: PointerEvent<HTMLDivElement>) {
-    event.currentTarget.style.setProperty("--scene-rotate-x", "0deg");
-    event.currentTarget.style.setProperty("--scene-rotate-y", "0deg");
-  }
-
   return (
     <section className="home-hero">
-      <div className="wrap home-hero-grid">
-        <div className="home-hero-copy">
-          <p className="eyebrow">{HOME_HERO.eyebrow}</p>
+      <div className="home-hero-in">
+        <h1 className="home-hero-title">
+          {HOME_HERO.titleLines.map(line => (
+            <span key={line}>{`${line} `}</span>
+          ))}
+        </h1>
 
-          <h1 className="home-hero-title">{HOME_HERO.title}</h1>
+        <nav className="home-hero-does" aria-labelledby="hero-does">
+          <p id="hero-does">{HOME_HERO.doesLabel}</p>
+          <ul>
+            {HOME_HERO.does.map(({ name, category }) => (
+              <li key={category}>
+                <Link href={`/services#${svcSlug(category)}`}>{name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <p className="lead home-hero-lead">{HOME_HERO.lead}</p>
-
-          <div className="home-hero-actions">
-            <a
-              href={BRAND.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-solid"
-            >
-              {HOME_HERO.primary} <ArrowUpRight size={17} />
-            </a>
-            <Link href="/projects" className="btn btn-ghost">
-              {HOME_HERO.secondary}
-            </Link>
-            <Link href="/services" className="home-services-link">
-              {HOME_HERO.services} <ArrowUpRight size={15} />
-            </Link>
-          </div>
-
-          <div className="lh-row home-lh-row">
-            <span className="lh-chip">
-              <b>LIVE TEST</b>Lighthouse · Mobile &amp; desktop
-            </span>
-            <a
-              className="lh-link"
-              href={HOME_HERO.lighthouseUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Run a site check <ArrowUpRight size={14} />
-            </a>
-            <span className="home-lh-note">{HOME_HERO.lighthouseNote}</span>
-          </div>
-        </div>
-
-        <div
-          ref={sceneRef}
-          className="hero-scene"
-          aria-hidden="true"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={resetPointer}
-          onPointerCancel={resetPointer}
-        >
-          <div className="hero-scene-tilt">
-            <div className="hero-scene-glow" />
-            <div className="hero-orbit hero-orbit-outer" />
-            <div className="hero-orbit hero-orbit-inner" />
-
-            <svg
-              className="hero-circuit-art"
-              viewBox="0 0 520 520"
-              focusable="false"
-            >
-              <path
-                className="hero-circuit-path hero-circuit-path-one"
-                d="M75 335h80l38-38v-71l48-48h69"
-              />
-              <path
-                className="hero-circuit-path hero-circuit-path-two"
-                d="M345 145h54v68l-42 42v90h75"
-              />
-              <path
-                className="hero-circuit-path hero-circuit-path-three"
-                d="M121 386h70l53 53h107"
-              />
-              <circle
-                className="hero-circuit-node node-one"
-                cx="310"
-                cy="178"
-                r="7"
-              />
-              <circle
-                className="hero-circuit-node node-two"
-                cx="357"
-                cy="255"
-                r="6"
-              />
-              <circle
-                className="hero-circuit-node node-three"
-                cx="351"
-                cy="439"
-                r="5"
-              />
-              <circle
-                className="hero-circuit-node node-four"
-                cx="75"
-                cy="335"
-                r="5"
-              />
-            </svg>
-
-            <div className="hero-float-card hero-card-strategy">
-              <span className="hero-card-index">01</span>
-              <span>
-                <b>Strategy</b>
-                <small>Understand</small>
-              </span>
-            </div>
-            <div className="hero-float-card hero-card-design">
-              <span className="hero-card-index">02</span>
-              <span>
-                <b>Design & words</b>
-                <small>Simplify</small>
-              </span>
-            </div>
-            <div className="hero-float-card hero-card-systems">
-              <span className="hero-card-index">03</span>
-              <span>
-                <b>Systems</b>
-                <small>Optimize</small>
-              </span>
-            </div>
-          </div>
-          <p className="hero-scene-caption">
-            A clear path from idea to next step
+        <div className="home-hero-foot">
+          <p className="home-hero-lead">
+            {HOME_HERO.leadLines.map(line => (
+              <span key={line}>{`${line} `}</span>
+            ))}
           </p>
+          <a
+            href={BRAND.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-solid"
+          >
+            {HOME_HERO.primary}
+          </a>
         </div>
       </div>
     </section>

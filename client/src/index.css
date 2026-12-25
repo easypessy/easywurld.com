@@ -352,420 +352,196 @@ section {
   display: contents;
 }
 
-/* Homepage-only hero and its Easywurld brand lockup. */
+/* ---------- homepage hero ----------
+   The headline is the page. A short list of what we do sits in the space it
+   leaves, then one plain line and one button.
+   The type is sized from the screen in both directions. It is as wide as it
+   can be, but never so tall that the button leaves the first screen. */
 .home-hero {
+  --vh: 1vh;
+  --col: 90vw;
+  --pad: clamp(16px, 3.8 * var(--vh), 52px);
+  --gap: clamp(14px, 3 * var(--vh), 44px);
+  --row: clamp(26px, 3.9 * var(--vh), 34px); /* one line of the list */
+  --lead: clamp(0.97rem, min(4.9vw, 3.4 * var(--vh)), 1.6rem);
+  --wide-em: 5.05; /* "businesses.", the longest line on a phone, plus a hair */
+  --tall-em: 4.07; /* four lines, plus the tail of a "g" */
+  /* All that is not the headline: 163px of header and button, the list, the
+     lead (two lines) and the spaces between them. */
+  --rest: calc(
+    163px + 2 * var(--pad) + 2 * var(--gap) + 4 * var(--row) + 2.8 * var(--lead)
+  );
+  --room: calc(100 * var(--vh) - var(--rest));
+  /* The last pair is the headline on three lines. On a short phone that comes
+     out bigger than four, and it keeps the button on the first screen. */
+  --size: max(
+    2rem,
+    min(var(--col) / var(--wide-em), var(--room) / var(--tall-em)),
+    min(var(--col) / 7.75, var(--room) / 3.09)
+  );
+  display: flex;
+  min-height: calc(100 * var(--vh) - 77px);
+  padding-block: var(--pad);
+}
+@supports (height: 1svh) {
+  .home-hero {
+    --vh: 1svh;
+  }
+}
+/* Unlike 90vw, this leaves out the scrollbar on Windows. */
+@supports (width: 1cqi) {
+  .home-hero {
+    --col: 100cqi;
+  }
+}
+.home-hero-in {
+  container-type: inline-size;
   position: relative;
-  overflow: hidden;
-  padding-block: clamp(34px, 4.5vw, 68px) clamp(42px, 5.5vw, 82px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-inline: 5vw;
 }
-.home-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
-  gap: clamp(30px, 5vw, 68px);
-  align-items: center;
-}
-.home-hero-copy {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-}
-/* The hero headline replaces the old EASYWURLD wordmark lockup. */
 .home-hero-title {
+  margin: 0;
+  padding-bottom: 0.15em;
   color: var(--green-deep);
-  max-width: 17ch;
-  margin: 0 0 20px;
+  font-size: var(--size);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  overflow-wrap: break-word;
+}
+/* The label is the first of eight cells, so a phone gets four even rows. */
+.home-hero-does {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--ink);
+  font-family: var(--fh);
+  font-size: clamp(0.92rem, 4.5vw, 1.4rem);
+  font-weight: 500;
+  line-height: calc(var(--row) - 1px);
+}
+.home-hero-does p,
+.home-hero-does li {
+  border-top: 1px solid color-mix(in srgb, var(--green-deep) 26%, transparent);
+}
+.home-hero-does p {
+  margin: 0;
+  font-family: var(--fb);
+  font-size: 0.8em;
+  font-weight: 400;
+}
+.home-hero-does ul {
+  display: contents;
+  list-style: none;
+}
+.home-hero-does a {
+  display: block;
+}
+.home-hero-does a:hover {
+  color: var(--accent);
+}
+.home-hero-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
 }
 .home-hero-lead {
-  max-width: 48ch;
-  margin-bottom: 24px;
-}
-.home-hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.home-services-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--green-deep);
-  font-size: var(--t-sm);
-  font-weight: 600;
-  border-bottom: 1px solid currentColor;
-  padding-inline: 4px;
-}
-.home-services-link:hover {
-  color: var(--accent);
-}
-.home-lh-row {
-  margin-top: 24px;
-  gap: 10px 12px;
-}
-.home-lh-note {
-  color: var(--muted);
-  font-size: var(--t-xs);
-}
-
-/* Layered SVG + real brand mark create depth without a canvas or extra library. */
-.hero-scene {
-  --scene-rotate-x: 0deg;
-  --scene-rotate-y: 0deg;
-  --scene-depth-y: 0px;
-  position: relative;
-  width: min(100%, 560px);
-  aspect-ratio: 1;
-  min-width: 0;
-  margin-inline: auto;
-  perspective: 1100px;
-  isolation: isolate;
-  touch-action: pan-y;
-}
-.hero-scene::before {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  z-index: -1;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.64) 0%,
-    rgba(251, 231, 197, 0.18) 55%,
-    transparent 72%
-  );
-}
-.hero-scene::after {
-  content: "";
-  position: absolute;
-  inset: 3%;
-  border: 1px solid rgba(39, 71, 58, 0.08);
-  border-radius: 50%;
-  transform: rotate(-19deg) scaleY(0.78);
-  z-index: -1;
-}
-.hero-scene-tilt {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: translateY(var(--scene-depth-y)) rotateX(var(--scene-rotate-x))
-    rotateY(var(--scene-rotate-y));
-  transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.hero-scene-glow {
-  position: absolute;
-  inset: 23%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.8),
-    rgba(251, 231, 197, 0.18) 69%,
-    transparent 72%
-  );
-  transform: translateZ(-26px);
-}
-.hero-orbit {
-  position: absolute;
-  inset: 9%;
-  border: 1px solid rgba(39, 71, 58, 0.15);
-  border-radius: 50%;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-.hero-orbit-outer {
-  border-top-color: rgba(158, 78, 44, 0.55);
-  border-left-color: rgba(39, 71, 58, 0.08);
-  transform: rotateX(64deg) rotateZ(-18deg);
-  animation: orbit-outer 52s linear infinite;
-}
-.hero-orbit-inner {
-  inset: 20%;
-  border-color: rgba(39, 71, 58, 0.11);
-  transform: rotateX(68deg) rotateZ(26deg) scaleY(0.82);
-  animation: orbit-inner 38s linear infinite reverse;
-}
-.hero-circuit-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.hero-circuit-path {
-  fill: none;
-  stroke: var(--green-2);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 3 9;
-  opacity: 0.4;
-  animation: circuit-flow 24s linear infinite;
-}
-.hero-circuit-path-two {
-  animation-duration: 30s;
-  animation-direction: reverse;
-  opacity: 0.28;
-}
-.hero-circuit-path-three {
-  animation-duration: 34s;
-  opacity: 0.23;
-}
-.hero-circuit-node {
-  fill: var(--accent);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: node-breathe 5s ease-in-out infinite;
-}
-.node-two {
-  animation-delay: 0.8s;
-}
-.node-three {
-  animation-delay: 1.6s;
-}
-.node-four {
-  animation-delay: 2.4s;
-}
-@keyframes circuit-flow {
-  to {
-    stroke-dashoffset: -72;
-  }
-}
-@keyframes node-breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-@keyframes orbit-outer {
-  to {
-    transform: rotateX(64deg) rotateZ(342deg);
-  }
-}
-@keyframes orbit-inner {
-  to {
-    transform: rotateX(68deg) rotateZ(-334deg) scaleY(0.82);
-  }
-}
-.hero-float-card {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 158px;
-  padding: 12px 14px;
-  border: 1px solid rgba(39, 71, 58, 0.12);
-  border-radius: 3px;
-  background: rgba(251, 249, 244, 0.92);
-  color: var(--green-deep);
-  box-shadow: 0 14px 28px rgba(39, 71, 58, 0.09);
-  backdrop-filter: blur(8px);
-  transform-style: preserve-3d;
-}
-.hero-card-strategy {
-  transform: translateZ(70px);
-  animation: card-float-a 7s ease-in-out infinite;
-}
-.hero-card-design {
-  transform: translateZ(92px);
-  animation: card-float-b 8s ease-in-out infinite 0.8s;
-}
-.hero-card-systems {
-  transform: translateZ(58px);
-  animation: card-float-c 9s ease-in-out infinite 1.2s;
-}
-@keyframes card-float-a {
-  0%,
-  100% {
-    translate: 0 0 0;
-  }
-  50% {
-    translate: 0 -7px 0;
-  }
-}
-@keyframes card-float-b {
-  0%,
-  100% {
-    translate: 0 0 0;
-  }
-  50% {
-    translate: 0 8px 0;
-  }
-}
-@keyframes card-float-c {
-  0%,
-  100% {
-    translate: 0 0 0;
-  }
-  50% {
-    translate: 0 -6px 0;
-  }
-}
-.hero-float-card b {
-  display: block;
-  font-family: var(--fh);
-  font-size: 0.98rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
-.hero-float-card small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-family: var(--fm);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.hero-card-index {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border: 1px solid rgba(39, 71, 58, 0.18);
-  border-radius: 50%;
-  color: var(--accent);
-  font-family: var(--fm);
-  font-size: 0.62rem;
-}
-.hero-card-strategy {
-  top: 13%;
-  left: 2%;
-}
-.hero-card-design {
-  top: 43%;
-  right: 0;
-}
-.hero-card-systems {
-  bottom: 13%;
-  left: 8%;
-}
-.hero-scene-caption {
-  position: absolute;
-  right: 7%;
-  bottom: 1%;
   margin: 0;
-  color: var(--muted);
-  font-family: var(--fm);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--ink);
+  font-size: var(--lead);
+  line-height: 1.4;
 }
-@media (max-width: 980px) {
-  .home-hero-grid {
-    grid-template-columns: minmax(0, 1.06fr) minmax(290px, 0.94fr);
-    gap: 24px;
-  }
+.home-hero-lead span {
+  display: block;
 }
-@media (max-width: 760px) {
-  .home-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .home-hero-copy {
-    max-width: 680px;
-  }
-  .hero-scene {
-    width: min(100%, 470px);
-    margin-top: 2px;
-  }
-  .home-lh-row {
-    max-width: 60ch;
-  }
+.home-hero .btn {
+  flex: none;
+  padding: 16px 26px;
+  font-size: var(--t-base);
 }
-@media (max-width: 520px) {
+/* Wider than tall: three lines. The first two are short, so the list goes
+   beside them. The lead and the button share the bottom, and the space on the
+   right of those belongs to the chat button. */
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) {
   .home-hero {
-    padding-top: 28px;
+    --pad: clamp(16px, 4.4 * var(--vh), 52px);
+    --gap: clamp(14px, 4 * var(--vh), 44px);
+    --row: clamp(24px, var(--size) * 0.24, 42px);
+    --lead: clamp(1rem, min(2.1vw, 3.9 * var(--vh)), 1.6rem);
+    --wide-em: 7.75; /* "Lagos businesses." */
+    --tall-em: 3.09;
+    --foot: max(62px, 2.8 * var(--lead));
+    --rest: calc(81px + 2 * var(--pad) + var(--gap) + var(--foot));
   }
-  .home-hero-title {
-    max-width: 100%;
+  .home-hero-title span {
+    display: block;
   }
-  .hero-scene {
-    width: min(100%, 390px);
-  }
-  .hero-float-card {
-    min-width: 128px;
-    padding: 9px 10px;
-    gap: 7px;
-  }
-  .hero-float-card b {
-    font-size: 0.82rem;
-  }
-  .hero-float-card small {
-    font-size: 0.53rem;
-  }
-  .hero-card-index {
-    width: 23px;
-    height: 23px;
-    font-size: 0.56rem;
-  }
-  .hero-card-strategy {
-    top: 15%;
-    left: 0;
-  }
-  .hero-card-design {
-    top: 44%;
+  .home-hero-does {
+    position: absolute;
+    top: calc(var(--size) * 0.08);
     right: 0;
+    width: calc(var(--size) * 2.12);
+    grid-template-columns: auto;
+    font-size: clamp(0.94rem, var(--size) * 0.155, 1.75rem);
   }
-  .hero-card-systems {
-    bottom: 13%;
-    left: 3%;
+  .home-hero-does p {
+    border: 0;
+    font-size: 0.72em;
   }
-  .hero-scene-caption {
-    right: 2%;
-    bottom: 0;
-    font-size: 0.52rem;
+  .home-hero-foot {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+    padding-right: 100px;
   }
-  .home-lh-row .lh-chip {
-    padding: 7px 9px;
+}
+/* Half a laptop screen: smaller type leaves less room beside it, so the list
+   drops its label and the button its spare padding. */
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) and (max-width: 799px) {
+  .home-hero-does {
+    top: 0;
+  }
+  .home-hero-does p {
+    display: none;
+  }
+  .home-hero-foot {
+    gap: 20px;
+  }
+  .home-hero .btn {
+    padding-inline: 16px;
+  }
+}
+/* A phone on its side: two lines and no list, which leaves room for the lead.
+   The same services are the next thing on the page. */
+@media (min-width: 640px) and (max-height: 480px) {
+  .home-hero {
+    --wide-em: 9.25; /* "for Lagos businesses." */
+    --tall-em: 2.11;
+  }
+  .home-hero-title span {
+    display: inline;
+  }
+  .home-hero-does {
+    display: none;
+  }
+}
+/* On a phone the chat button sits right beside this one. Leave it room. */
+@media (max-width: 480px) {
+  .home-hero .btn {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 350px) {
+  .home-hero .btn {
+    padding-inline: 12px;
+    font-size: 0.94rem;
   }
 }
 
-/* A real Lighthouse test link, without made-up performance scores. */
-.lh-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.lh-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  font-family: var(--fm);
-  font-size: var(--t-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  padding: 8px 12px;
-  background: var(--white);
-}
-.lh-chip b {
-  color: var(--green-deep);
-  font-size: var(--t-sm);
-}
-.lh-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--fm);
-  font-size: var(--t-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
-}
-.lh-link:hover {
-  color: var(--accent);
-}
 .hdr nav {
   display: flex;
   align-items: center;
@@ -809,6 +585,9 @@ section {
     padding: 11px 0;
     font-size: var(--t-md);
     font-family: var(--fh);
+  }
+  .hdr nav a.btn {
+    padding-inline: 22px;
   }
   .burger {
     display: block;
@@ -1153,16 +932,26 @@ section {
    form and the footer sign-up. Shared rules so they cannot look like four
    different sites. */
 .lead-card {
+  --vh: 1vh;
   position: fixed;
   z-index: 90;
   left: 20px;
   bottom: 20px;
   width: min(372px, calc(100vw - 40px));
+  /* It can be taller than the screen, which used to cut off the close button. */
+  max-height: calc(100 * var(--vh) - 40px);
+  overflow-y: auto;
   background: var(--white);
   border: 1px solid var(--line);
   box-shadow: 0 18px 50px rgb(20 23 15 / 16%);
   padding: 24px 22px 14px;
   animation: lead-in 0.32s var(--ease) both;
+}
+/* The height that is left when a phone shows its browser bars. */
+@supports (height: 1svh) {
+  .lead-card {
+    --vh: 1svh;
+  }
 }
 .lead-card:focus-visible {
   outline: 2px solid var(--green);
@@ -1190,8 +979,7 @@ section {
     right: 12px;
     bottom: 84px;
     width: auto;
-    max-height: calc(100vh - 110px);
-    overflow-y: auto;
+    max-height: calc(100 * var(--vh) - 110px);
   }
 }
 .lead-card-close {
@@ -1227,6 +1015,29 @@ section {
 .lead-form-footer .btn {
   width: 100%;
   justify-content: center;
+}
+/* Small screens: tight enough that the send button shows without scrolling. */
+@media (max-width: 640px), (max-height: 700px) {
+  .lead-card {
+    padding: 14px 18px 8px;
+  }
+  .lead-card-title {
+    font-size: 1.15rem;
+    margin: 6px 0;
+    padding-right: 0;
+  }
+  .lead-card-body {
+    margin-bottom: 10px;
+  }
+  .lead-card .field {
+    margin-bottom: 8px;
+  }
+  .lead-card .field input {
+    padding-block: 9px;
+  }
+  .lead-card .consent {
+    margin: 8px 0 10px;
+  }
 }
 .lead-card-later {
   display: block;
@@ -1267,6 +1078,12 @@ section {
   align-items: flex-start;
   background: var(--beige);
   padding: 20px;
+}
+/* In the pop-up it needs no box of its own, only room for the close button. */
+.lead-card .lead-done {
+  padding: 10px 26px 10px 0;
+  border: 0;
+  background: none;
 }
 .lead-done-mark {
   display: grid;
@@ -1464,19 +1281,6 @@ section {
   .reveal {
     opacity: 1;
     transform: none;
-  }
-  .hero-scene-tilt {
-    transform: none !important;
-    transition: none !important;
-  }
-  .hero-orbit,
-  .hero-circuit-path,
-  .hero-circuit-node,
-  .hero-float-card {
-    animation: none !important;
-  }
-  .hero-float-card {
-    transform: none !important;
   }
 }
 
@@ -1834,7 +1638,6 @@ img {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--t-sm);
-  min-width: 560px;
 }
 .of-table th,
 .of-table td {
@@ -1860,7 +1663,16 @@ img {
 }
 .of-table .r {
   text-align: right;
+}
+.of-table td.r {
   white-space: nowrap;
+}
+/* Tighter on a phone, so the price is on screen without swiping. */
+@media (max-width: 480px) {
+  .of-table th,
+  .of-table td {
+    padding-inline: 8px;
+  }
 }
 .of-table tfoot th,
 .of-table tfoot td {

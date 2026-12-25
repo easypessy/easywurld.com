@@ -66,7 +66,7 @@
       q: "How much does it cost?",
       a: [
         "It depends on the job. A one-page site and a seven-page site with content and search work are not the same job, and we would rather give you a real number than a guess.",
-        "Tell us what your business does and what you need, and we will send a range and what it covers.",
+        "Tell us what your business does and what you need. Once we know the job, we send a price and what it covers.",
       ],
       next: ["form", "time", "wa"],
     },

@@ -20,14 +20,19 @@ by link, or export it into anything public — it holds personal data.
 > **Check first, in ten seconds:** open
 > <https://easywurld.com.ng/api/lead> in a browser.
 > `"configured": false` means this page has not been done yet — the site is
-> live, but nothing is being written to the sheet, and every form is falling
-> back to WhatsApp. `"configured": true` means the two variables below are in
-> place.
+> live, but nothing is being written to the sheet, the pop-up stays away, and
+> every other form is falling back to WhatsApp. `"configured": true` means the
+> two variables below are in place, and the pop-up is on.
 
-### 1. Add the script to the sheet
+### 1. Get the script ready
 
-1. Open the sheet above.
-2. **Extensions → Apps Script.** A new tab opens.
+The owner's Drive already has it, with the key filled in: the Apps Script file
+**"Easywurld form script"**. Open that and go to point 7. The Drive also has these
+steps with pictures, for someone new to Google scripts: **"Link your website form
+to your Google Sheet"**. The rest is for setting it up again from nothing.
+
+1. Sign in to the Google account that owns the sheet.
+2. Open <https://script.new>. A new project opens.
 3. Delete the sample code, then paste the whole of
    [`docs/google-apps-script/leads-webhook.gs`](google-apps-script/leads-webhook.gs).
 4. Find this line near the top and replace the placeholder with a long random
@@ -39,13 +44,17 @@ by link, or export it into anything public — it holds personal data.
 
    Keep a copy — the same string goes into Vercel in step 3.
 
-5. Check the other two constants: `NOTIFY_EMAIL` should be
-   `info@easywurld.com.ng`, `SHEET_NAME` should be `Leads`.
-6. **Save** (⌘/Ctrl + S). Name the project `Easywurld leads`.
-7. **Test it before deploying.** In the function dropdown at the top, choose
-   `testLead` and press **Run**. Approve the permissions prompt. Within a few
-   seconds you should have a new row in the **Leads** tab and an email at
-   `info@easywurld.com.ng`. Delete the test row. If that works, the rest will.
+5. Check the other constants: `SHEET_ID` is the long code in the sheet's
+   address, `NOTIFY_EMAIL` should be `info@easywurld.com.ng`, `SHEET_NAME`
+   should be `Leads`.
+6. **Save** (⌘/Ctrl + S). Name the project `Easywurld form script`.
+7. **Test it before deploying.** The function dropdown at the top should say
+   `testLead`. Press **Run** and approve the permissions prompt: your account →
+   **Advanced** → **Go to Easywurld form script (unsafe)** → tick every box →
+   **Continue**. Google shows that warning for any script you run yourself.
+   Within a few seconds you should have a new row in the **Leads** tab and an
+   email at `info@easywurld.com.ng`. Delete the test row. If that works, the
+   rest will.
 
 ### 2. Deploy it as a web app
 
@@ -53,7 +62,7 @@ by link, or export it into anything public — it holds personal data.
 2. Click the gear, choose **Web app**.
 3. Fill it in exactly:
    - **Description:** `leads v1`
-   - **Execute as:** `Me (info@easywurld.com.ng)`
+   - **Execute as:** `Me`
    - **Who has access:** `Anyone`
 4. **Deploy**, then **Authorise access** and approve the Google prompts
    (the script needs to write to the sheet and send mail as you).
@@ -114,9 +123,8 @@ curl -sS -X POST 'https://easywurld.com.ng/api/lead' \
 ```
 
 You want `{"ok":true,"stored":true,...}`. If you get `"stored":false` with a
-`reason`, the browser was about to fall back to WhatsApp — check
-<https://easywurld.com.ng/api/lead> for `configured`, then re-check the two
-variables and redeploy.
+`reason`, the browser was about to fall back to WhatsApp. The table under
+"If something breaks" says what each reason means.
 
 Then check:
 
@@ -139,8 +147,8 @@ Delete the test row afterwards (right-click → Delete row).
 | WhatsApp                   | visitor    | optional, stored as typed                          |
 | Business                   | visitor    | optional                                           |
 | Needs help with            | visitor    | e.g. `Web Design`                                  |
-| Message                    | visitor    | optional, up to 3,000 characters                   |
-| Where from                 | the site   | which form: `exit card`, `contact page`, `footer`… |
+| Message                    | visitor    | optional; a website link they gave comes last      |
+| Where from                 | the site   | which form: `pop-up`, `contact page`, or `footer`… |
 | Interest                   | the site   | `project`, `review` or `newsletter`                |
 | Consent                    | the site   | `Yes` only when the box was ticked                 |
 | Page                       | the site   | path plus query string                             |
@@ -156,11 +164,14 @@ wins, and a by-source breakdown.
 
 ## What a visitor sees before this is set up
 
-The form does not claim success. It answers `stored: false`, shows **"One tap
-and it's with us"**, and opens WhatsApp with their name, email, number and
+The pop-up does not open at all: it asks for details only when something keeps
+them. It starts by itself once `configured` is `true`.
+
+The other forms do not claim success. They answer `stored: false`, show **"One tap
+and it's with us"**, and open WhatsApp with their name, email, number and
 message already written — so an enquiry is never lost, even with the sheet
 unwired. Once `configured` is `true`, the same form shows the green "Got it"
-confirmation instead.
+confirmation instead, but only after the script confirms the row was written.
 
 ## Day-to-day
 
@@ -175,14 +186,15 @@ confirmation instead.
 
 ## If something breaks
 
-| Symptom                             | Likely cause                                                                                                                                   |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `{"ok":true,"stored":false}`        | `LEADS_WEBHOOK_URL` is not set on the deployment. Set it, redeploy.                                                                            |
-| Lead appears in the sheet, no email | `MailApp` daily quota, or `NOTIFY_EMAIL` is wrong. The row still saved.                                                                        |
-| Nothing at all, no error            | The form was never submitted, or the browser blocked it. Check the sheet.                                                                      |
-| Error logged in the Notes tab       | The message says which check failed — usually the tab name or the secret.                                                                      |
-| Only the first test ever stored     | You edited the script and forgot **Deploy → Manage deployments → Edit → New version**. Apps Script keeps serving the old version until you do. |
-| Duplicate rows                      | The ten-minute dedupe only matches the same email on the same page. Two forms on one page count as the same page — that is intended.           |
+| Symptom                                                | Likely cause                                                                                                                                                                             |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"reason":"not-configured"`, or the pop-up never opens | `LEADS_WEBHOOK_URL` is not set on the deployment. Set it, redeploy. For the pop-up, also try a private window: it stays away for 45 days after someone closes it or sends their details. |
+| `"reason":"webhook-error"`                             | The script was not reached or refused. `SCRIPT_KEY` and `LEADS_WEBHOOK_KEY` differ, access is not "Anyone", or the address does not end in `/exec`.                                      |
+| Lead appears in the sheet, no email                    | `MailApp` daily quota, or `NOTIFY_EMAIL` is wrong. The row still saved.                                                                                                                  |
+| Nothing at all, no error                               | The form was never submitted, or the browser blocked it. Check the sheet.                                                                                                                |
+| Error logged in the Notes tab                          | The message says which check failed — usually the tab name.                                                                                                                              |
+| Only the first test ever stored                        | You edited the script and forgot **Deploy → Manage deployments → Edit → New version**. Apps Script keeps serving the old version until you do.                                           |
+| Duplicate rows                                         | The ten-minute dedupe only matches the same email, the same page and the same words. If the person wrote something new, both rows are kept, and that is intended.                        |
 
 To watch for errors, open the Apps Script editor and look at **Executions**.
 Every run is listed there with its input and output.

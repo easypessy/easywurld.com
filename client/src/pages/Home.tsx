@@ -4,7 +4,6 @@ import { projects, CATEGORIES, countFor } from "@/data";
 import {
   BRAND,
   HOME_CTA,
-  HOME_HERO,
   HOME_PROBLEMS,
   HOME_SEO,
   HOME_PROCESS,
@@ -25,7 +24,7 @@ export default function Home() {
     <>
       <Seo title={HOME_SEO.title} description={HOME_SEO.description} path="/" />
 
-      {/* HOMEPAGE HERO — headline plus the dimensional Easywurld brand scene */}
+      {/* HERO — the headline fills the first screen */}
       <HomeHero />
 
       <div className="marquee" aria-hidden="true">
@@ -330,7 +329,7 @@ export default function Home() {
           </div>
           <p style={{ marginTop: 22 }}>
             <Link href="/answers" className="textlink">
-              All {ANSWERS.length} answers, including pricing and timelines →
+              See all {ANSWERS.length} answers →
             </Link>
           </p>
         </div>

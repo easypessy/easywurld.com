@@ -75,6 +75,7 @@ const snippets = (): Snippet[] => {
 
   add("DESCRIPTION", DESCRIPTION);
   add("HOME_HERO.lead", HOME_HERO.lead);
+  HOME_HERO.does.forEach((d, i) => add(`HOME_HERO.does[${i}]`, d.name));
   HOME_SERVICES.items.forEach((s, i) => {
     add(`HOME_SERVICES[${i}].title`, s.title);
     add(`HOME_SERVICES[${i}].body`, s.body);
