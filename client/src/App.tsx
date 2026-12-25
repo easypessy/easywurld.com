@@ -1,5 +1,5 @@
-import { Suspense, lazy } from "react";
-import { Redirect, Route, Switch } from "wouter";
+import { Suspense, lazy, useEffect } from "react";
+import { Redirect, Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Layout from "./components/site/Layout";
@@ -19,6 +19,18 @@ const FreeReview = lazy(() => import("./pages/FreeReview"));
 const Answers = lazy(() => import("./pages/Answers"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+/** Layout opens every page at the top. A link like /services#copywriting should
+ *  open at that service instead. This sits inside <Suspense> so that it runs
+ *  once the page has loaded and the section exists. */
+function ScrollToSection() {
+  const [loc] = useLocation();
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, [loc]);
+  return null;
+}
 
 function Router() {
   return (
@@ -44,6 +56,7 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route component={NotFound} />
       </Switch>
+      <ScrollToSection />
     </Suspense>
   );
 }

@@ -7,7 +7,8 @@
  *
  * Rules that keep this honest (see README's honesty rules):
  *  - no client, result, ranking or statistic is claimed
- *  - no price is invented; published prices are the ₦5,000 offers only
+ *  - ₦5,000 is the only price we show, not even a range for anything else;
+ *    people tell us the job first
  *  - every "we" statement describes how the studio actually works
  */
 
@@ -36,7 +37,7 @@ export const ANSWERS: Answer[] = [
     slug: "website-cost-lagos",
     question: "How much does a website cost in Lagos?",
     short:
-      "In Lagos, a small business website usually runs from a few hundred thousand naira for a clear five-page site to several million for a store with payments and dashboards. The price moves with the number of pages, who writes the words, and whether you need bookings or payments. We quote after a fifteen-minute call, never before.",
+      "It depends on the job, so we ask what you need before we give a price. The price moves with the number of pages, who writes the words, and whether you need bookings or payments. Message us on WhatsApp first. We quote after a fifteen-minute call, never before, and you get it in writing.",
     detail: [
       "Anyone who quotes you a number before understanding your business is guessing. What actually changes the price: the number of pages, whether you supply words and photos, whether people need to book or pay on the site, and how many rounds of changes there are.",
       "We publish fixed prices for the small, self-guided products (₦5,000 each) so you can check how we think before you spend more. For websites, you get a written scope and a price before anything starts.",
@@ -235,6 +236,23 @@ export const ANSWERS: Answer[] = [
       "If your site is genuinely fine, we say so. That is a result too.",
     ],
     links: [{ label: "Get the free review", href: "/free-review" }],
+  },
+  {
+    /* People hear the name as the two English words "easy world" and search
+       for that. This answer teaches Google (and the person) the one-letter
+       difference, in the studio's own words, without renaming the business. */
+    slug: "searched-easyworld",
+    question: "I searched for “Easyworld”. Is that Easywurld?",
+    short:
+      "Yes, you probably found us. Our name is spelled Easywurld, with a u after the w: E-A-S-Y-W-U-R-L-D. If the result you opened is easywurld.com.ng, that is this studio. “Easyworld”, without the u, is the common misspelling people type after hearing the name.",
+    detail: [
+      "Easywurld sounds like the two English words “easy world”, but the second word is spelled w-u-r-l-d. That one letter is why people miss us in search and type the wrong address.",
+      "Other businesses elsewhere use similar names, so check the address before you message: ours ends in easywurld.com.ng. Save it with the u, or start from the contact page and we will reply on WhatsApp or email.",
+    ],
+    links: [
+      { label: "See what we do", href: "/services" },
+      { label: "Get in touch", href: "/contact" },
+    ],
   },
   {
     slug: "what-data-you-keep",

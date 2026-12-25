@@ -10,7 +10,9 @@
  * Remove this file only once `/api/enquiry` has shown no traffic for a month.
  */
 
-import { forward, type CleanLead } from "./_lib/leads";
+/* The ".js" is needed on Vercel, where every file runs on its own. Without it
+   the function crashes on start, and only there. */
+import { forward, type CleanLead } from "./_lib/leads.js";
 
 type Req = {
   method?: string;

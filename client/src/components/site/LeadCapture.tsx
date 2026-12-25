@@ -14,6 +14,8 @@ import {
  * turning the site into a pop-up.
  *
  * Rules it follows:
+ *  - never before the sheet is linked (docs/leads-sheet-webhook.md): it must
+ *    not ask for details that nothing keeps. Once linked, it starts by itself
  *  - never on a page that already has a form (contact, free review, privacy)
  *  - never within 45 days of the visitor dismissing it or giving details
  *  - appears on 25s on the page, 50% scroll, or exit intent — whichever first
@@ -23,19 +25,26 @@ import {
 
 const SKIP = ["/contact", "/free-review", "/privacy"];
 
+const sheetLinked = () =>
+  fetch("/api/lead")
+    .then(res => res.json())
+    .then(answer => answer.configured === true)
+    .catch(() => false);
+
 export default function LeadCapture() {
   const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
   const [loc] = useLocation();
   const cardRef = useRef<HTMLDivElement>(null);
   const shown = useRef(false);
 
   const eligible = !SKIP.some(p => loc.startsWith(p));
 
-  const show = useCallback(() => {
+  const show = useCallback(async () => {
     if (shown.current) return;
     if (hasGivenDetails() || captureDismissed()) return;
     shown.current = true;
-    setOpen(true);
+    if (await sheetLinked()) setOpen(true);
   }, []);
 
   const close = useCallback(() => {
@@ -50,6 +59,9 @@ export default function LeadCapture() {
     const timer = window.setTimeout(show, 25_000);
 
     const onScroll = () => {
+      // A link to one section lands part-way down. That is not half a page
+      // read, and the card would cover what they came to see.
+      if (window.location.hash) return;
       const scrollable = document.body.scrollHeight - window.innerHeight;
       if (scrollable > 0 && window.scrollY / scrollable >= 0.5) show();
     };
@@ -84,8 +96,8 @@ export default function LeadCapture() {
       ref={cardRef}
       className="lead-card"
       role="dialog"
-      aria-labelledby="lead-card-title"
-      aria-describedby="lead-card-body"
+      aria-label={LEAD_COPY.card.title}
+      aria-describedby={sent ? undefined : "lead-card-body"}
       tabIndex={-1}
     >
       <button
@@ -97,25 +109,31 @@ export default function LeadCapture() {
         <X size={18} />
       </button>
 
-      <p className="kicker">{LEAD_COPY.card.kicker}</p>
-      <h2 id="lead-card-title" className="lead-card-title">
-        {LEAD_COPY.card.title}
-      </h2>
-      <p id="lead-card-body" className="lead-card-body">
-        {LEAD_COPY.card.body}
-      </p>
+      {!sent && (
+        <>
+          <p className="kicker">{LEAD_COPY.card.kicker}</p>
+          <h2 className="lead-card-title">{LEAD_COPY.card.title}</h2>
+          <p id="lead-card-body" className="lead-card-body">
+            {LEAD_COPY.card.body}
+          </p>
+        </>
+      )}
 
+      {/* The card stays open after sending. The form then says "Got it", or
+          shows the WhatsApp button when the sheet did not take it. */}
       <LeadForm
-        source="exit card"
+        source="pop-up"
         interest="review"
         variant="card"
         submitLabel={LEAD_COPY.card.submit}
-        onSaved={() => setOpen(false)}
+        onSaved={() => setSent(true)}
       />
 
-      <button type="button" className="lead-card-later" onClick={close}>
-        {LEAD_COPY.card.later}
-      </button>
+      {!sent && (
+        <button type="button" className="lead-card-later" onClick={close}>
+          {LEAD_COPY.card.later}
+        </button>
+      )}
     </div>
   );
 }

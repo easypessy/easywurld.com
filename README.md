@@ -99,7 +99,8 @@ sheet and emails `info@easywurld.com.ng` with the visitor as reply-to.
 
 Setup and troubleshooting: **[docs/leads-sheet-webhook.md](docs/leads-sheet-webhook.md)**.
 Without `LEADS_WEBHOOK_URL` set, forms still work — the endpoint just answers
-`{ stored: false }` and the WhatsApp hand-off carries the message instead.
+`{ stored: false }` and the WhatsApp hand-off carries the message instead. The
+slide-in card does not open until it is set.
 
 Two rules the code enforces: consent is an explicit tick (no pre-ticked box),
 and a lead with no readable email is rejected rather than half-stored.
@@ -123,7 +124,8 @@ current copy averages about 12 words a sentence and reads at roughly a
 The same seven names are used in four places on purpose — the page headings,
 the homepage rows, `servicesJsonLd()` and the `OfferCatalog` in
 `client/index.html` — so a person, Google and an AI assistant are told the same
-thing.
+thing. The list in the homepage hero is the one exception: it has a word or two
+for each service ("Websites", "WhatsApp replies") and links to the same section.
 
 ## Selling and following up
 

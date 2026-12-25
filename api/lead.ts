@@ -18,6 +18,8 @@
  * endpoint answers 200 with { stored: false }.
  */
 
+/* The ".js" is needed on Vercel, where every file runs on its own. Without it
+   the function crashes on start, and only there. */
 import {
   clientKey,
   forward,
@@ -25,7 +27,7 @@ import {
   validateLead,
   webhookConfigured,
   type LeadInput,
-} from "./_lib/leads";
+} from "./_lib/leads.js";
 
 type Req = {
   method?: string;

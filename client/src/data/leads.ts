@@ -9,8 +9,8 @@
 export const LEAD_COPY = {
   card: {
     kicker: "Free, and useful either way",
-    title: "Get the three-point website check.",
-    body: "Send your link and we reply on WhatsApp within a day: what is costing you enquiries, what to fix first, and what to leave alone. No call, no deck, no charge.",
+    title: "Get the three\u2011point website check.",
+    body: "We look at your website and reply within a day: what costs you enquiries, what to fix first, and what to leave alone.",
     submit: "Send me the check",
     later: "Not now",
     privacy:

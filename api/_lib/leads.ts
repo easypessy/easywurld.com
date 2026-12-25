@@ -43,7 +43,7 @@ export const KINDS = [
   "project",
   "review",
   "newsletter",
-  "exit card",
+  "pop-up",
   "footer",
   "contact",
   "free review",
@@ -110,6 +110,9 @@ export function validateLead(body: LeadInput, now = new Date()): Validation {
 
   const utmIn = (body.utm ?? {}) as Record<string, unknown>;
 
+  // The sheet has no column for a link, so it goes with the message.
+  const link = clean(body.link, 300);
+
   return {
     ok: true,
     lead: {
@@ -123,7 +126,12 @@ export function validateLead(body: LeadInput, now = new Date()): Validation {
       whatsappIntl,
       business: clean(body.business, 160),
       need: clean(body.need ?? body.service, 160),
-      message: clean(body.message ?? body.problem, 3000),
+      message: [
+        clean(body.message ?? body.problem, 2600),
+        link && `Link: ${link}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
       source: clean(body.source, 60) || "unknown",
       interest: clean(body.interest, 40) || "project",
       consent,
@@ -166,6 +174,15 @@ export type WebhookResult = {
 export const webhookConfigured = () =>
   Boolean(process.env.LEADS_WEBHOOK_URL ?? process.env.ENQUIRY_WEBHOOK_URL);
 
+/** Did the script really write the row? Google answers 200 even when the
+ *  script refused, or when it sent a sign-in page instead, so the status alone
+ *  proves nothing. A "duplicate" is a double tap: the first one is saved. */
+async function saved(res: Response): Promise<boolean> {
+  if (!res.ok) return false;
+  const answer = (await res.json()) as { stored?: boolean; reason?: string };
+  return answer.stored === true || answer.reason === "duplicate";
+}
+
 export async function forward(lead: CleanLead): Promise<WebhookResult> {
   const url = process.env.LEADS_WEBHOOK_URL ?? process.env.ENQUIRY_WEBHOOK_URL;
   if (!url) return { stored: false, reason: "not-configured" };
@@ -183,12 +200,14 @@ export async function forward(lead: CleanLead): Promise<WebhookResult> {
         secret: process.env.LEADS_WEBHOOK_KEY ?? "",
         ...lead,
       }),
+      // Nobody should stare at "Sending…" because Google is slow.
+      signal: AbortSignal.timeout(20_000),
     });
-    if (!res.ok) throw new Error(`webhook responded ${res.status}`);
-    return { stored: true };
+    if (await saved(res)) return { stored: true };
   } catch {
-    return { stored: false, reason: "webhook-error" };
+    /* Not JSON, no answer, or no connection: not saved. */
   }
+  return { stored: false, reason: "webhook-error" };
 }
 
 /** Read the client address Vercel puts on the request, for the throttle key. */

@@ -10,11 +10,13 @@ const good: LeadInput = {
   name: "Chidera Okonkwo",
   email: "Chidera@Example.com ",
   whatsapp: "0803 000 0000",
-  source: "exit card",
+  source: "pop-up",
   interest: "review",
   consent: true,
   elapsed: 12_000,
 };
+
+const answerJsonLdText = () => JSON.stringify(answersJsonLd().mainEntity);
 
 describe("answers page", () => {
   it("has no duplicate anchors", () => {
@@ -43,6 +45,15 @@ describe("answers page", () => {
       expect(entity.name.endsWith("?")).toBe(true);
       expect(entity.acceptedAnswer.text.length).toBeGreaterThan(80);
     }
+  });
+
+  it("catches the common misspelling people search for", () => {
+    const answer = ANSWERS.find(a => a.slug === "searched-easyworld");
+    expect(answer, "searched-easyworld answer exists").toBeDefined();
+    expect(answer?.question).toContain("Easyworld");
+    expect(answer?.short).toContain("Easywurld");
+    expect(answer?.short).toContain("easywurld.com.ng");
+    expect(answerJsonLdText()).toContain("Easyworld");
   });
 
   it("has a title and description that fit a search result", () => {

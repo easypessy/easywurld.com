@@ -18,6 +18,7 @@ const LASTMOD = new Date().toISOString().slice(0, 10);
 
 const DATA_DIR = path.join(ROOT, "client", "src", "data");
 const SKIP = new Set([
+  "answers.ts",
   "index.ts",
   "types.ts",
   "content.ts",

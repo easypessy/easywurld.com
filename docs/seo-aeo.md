@@ -154,6 +154,44 @@ sources it reads, and you wait. Expect days to weeks, not hours — and expect t
 ₦5,000 guides to keep appearing in it for a while, because a quotable price
 travels further than a description of work.
 
+## When people search “Easyworld” (the wrong spelling)
+
+Many people hear the name as the English words “easy world” and search for
+`easyworld`. There is no button that makes a site appear for a misspelling on
+request, and nobody can promise it: “easy world” is also a common English
+phrase other businesses use. What we can do is teach Google, clearly and in
+one place, that the misspelling and the correct name are the same business.
+
+Already in the code:
+
+- `/answers#searched-easyworld` — a short quoted answer: “Easyworld”, without
+  the u, is the common misspelling; if the result is `easywurld.com.ng`, it
+  is this studio. It flows into the FAQPage markup and the crawler copy.
+- The `Organization` schema in `client/index.html` lists `Easyworld` as an
+  alternate name alongside the correct name.
+- `llms.txt` states the spelling and the misspelling for AI assistants.
+
+What helps from outside the site:
+
+1. **Keep the name spelled Easywurld everywhere.** Profiles, directories and
+   social pages should use the correct name. Do not rename a Google Business
+   Profile to “Easyworld” to catch the misspelling — Google requires the real
+   business name and can suspend a profile that keyword-stuffs it.
+2. **Add the spelling sentence where there is room**, for example WhatsApp
+   Business or a Facebook About section: “Easywurld is spelled with a u.
+   Searches for Easyworld without the u mean us when the result is
+   easywurld.com.ng.”
+3. **After publishing, ask Google to re-read the pages.** Search Console →
+   URL Inspection → `https://easywurld.com.ng/answers#searched-easyworld` and
+   the homepage → Request indexing. Then search `easyworld` and
+   `easyworld Lagos` in a private window after a few days. Movement takes
+   days to weeks, and a generic phrase may still return other businesses.
+4. **Typed addresses are a separate problem.** The fixes above help Google
+   search. They do not help someone who types `easyworld.com.ng` into the
+   address bar. Only owning that domain and redirecting it to the main site
+   fixes that. Check the .com.ng price first; it is optional, and one domain
+   is enough — do not buy a list of variants.
+
 ## The monthly twenty minutes
 
 1. Search Console → **Performance** → note any query on page 2 (positions 11–20).
@@ -170,7 +208,7 @@ In order, and slowly:
 1. Search Console starts showing impressions for words you did not target
    (weeks 2–6).
 2. Those words drift from page 3 to page 2 to page 1 (months 2–4).
-3. The Leads sheet starts filling from `exit card` and `free review page`
+3. The Leads sheet starts filling from `pop-up` and `free review page`
    (months 1–3, once traffic exists).
 4. ChatGPT/Perplexity mention Easywurld when you ask about web design in Lagos.
    Test it monthly by asking the same three questions and saving the answers.

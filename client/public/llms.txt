@@ -8,6 +8,9 @@
 ## What the business is
 
 - Name: Easywurld
+- Spelling: Easywurld, with a u after the w. "Easyworld" (without the u) is a
+  common misspelling of Easywurld; when the result is easywurld.com.ng, it
+  refers to this business.
 - What it is: a small web design studio in Lagos. Not an agency with departments.
 - Location: Lagos, Nigeria (serves businesses anywhere; most work happens by WhatsApp, email and call)
 - Email: info@easywurld.com.ng
@@ -65,9 +68,9 @@ says so instead of inventing one.
 
 ## Key questions, short answers
 
-- How much does a website cost in Lagos? A clear five-page site typically runs
-  from a few hundred thousand naira; stores with payments and dashboards run
-  into the millions. Easywurld quotes after a short call, never before.
+- How much does a website cost in Lagos? It depends on the job: the number of
+  pages, who writes the words, and whether it takes bookings or payments.
+  Easywurld asks what you need first and quotes after a short call, in writing.
 - How long does a website take? Two to four weeks for a five to seven page site
   once photos, prices and decisions arrive in week one. Landing pages take days.
 - Do I need a website if I sell on Instagram? Only if strangers check you before
@@ -97,6 +100,9 @@ says so instead of inventing one.
   within 24 hours. No sales call, no sequence.
 - Is Easywurld an agency? No. It is a small web design studio in Lagos. The
   person who answers your message does the work.
+- I searched for "Easyworld" — is that Easywurld? Yes, if the result is
+  easywurld.com.ng. The correct spelling has a u after the w: Easywurld.
+  https://easywurld.com.ng/answers#searched-easyworld
 - What are the ₦5,000 guides? Short playbooks you run yourself. A side shelf,
   not the main work. https://easywurld.com.ng/offers
 - What happens to my details? Name, email and optional WhatsApp number are kept

@@ -2,14 +2,7 @@ import { Link } from "wouter";
 import { useEffect } from "react";
 import { Seo, Reveal } from "@/components/site/Layout";
 import { BRAND } from "@/data/content";
-import {
-  OFFERS,
-  OFFER_PRICE,
-  RATE,
-  TOTAL_VALUE,
-  naira,
-  type Offer,
-} from "@/data/offers";
+import { OFFERS, OFFER_PRICE, naira, type Offer } from "@/data/offers";
 
 export const waLink = (o?: Offer) =>
   o
@@ -35,10 +28,6 @@ const GENERAL_FAQ = [
   {
     q: "Is anything guaranteed?",
     a: "No. These resources give you a clear process and working files. Results depend on your business and on how consistently you use them. We do not promise sales, followers, rankings or traffic.",
-  },
-  {
-    q: "What is the \u201cestimated replacement cost\u201d?",
-    a: `It is our own estimate of what it might cost to commission each file separately: the hours a professional might need, at ${naira(RATE)} an hour. It is not a price Easywurld ever charged, and it is not a discount claim. You pay ${naira(OFFER_PRICE)}.`,
   },
   {
     q: "Do the offers include consulting, custom work or support?",
@@ -227,42 +216,27 @@ export default function Offers() {
         </div>
       </section>
 
-      <section aria-labelledby="of-val-h">
+      <section aria-labelledby="of-hours-h">
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">Where the value figure comes from</p>
-            <h2 id="of-val-h" style={{ maxWidth: "22ch" }}>
-              An estimate, shown in full.
+            <p className="eyebrow">The work inside</p>
+            <h2 id="of-hours-h" style={{ maxWidth: "22ch" }}>
+              The hours behind each offer.
             </h2>
             <p className="lead" style={{ maxWidth: "62ch", marginTop: 14 }}>
               For every file we estimated the hours an independent professional
-              might need to research, write, design and format it, then priced
-              those hours at a conservative {naira(RATE)} an hour. The total
-              across all nine offers is <strong>{naira(TOTAL_VALUE)}</strong>.
-              It is an <em>estimated replacement cost</em>: what it might cost
-              to commission everything separately. It is not a price we charged
-              before, and it is not a discount. Every offer is{" "}
-              {naira(OFFER_PRICE)}. Each offer page shows the file-by-file
-              breakdown.
+              might need to research, write, design and format it. Each offer
+              page shows them file by file. Every offer is {naira(OFFER_PRICE)}.
             </p>
-            <div className="note" style={{ marginTop: 20, maxWidth: "68ch" }}>
-              <p>
-                <strong>Read this figure as an estimate, not a price.</strong>{" "}
-                {naira(TOTAL_VALUE)} is what it might cost to commission all
-                nine sets of files separately, at {naira(RATE)} an hour.
-                Easywurld has never charged it, and it is not a discount off a
-                higher price.
-              </p>
-            </div>
             <div
               className="of-tablewrap"
               role="region"
-              aria-label="Estimated replacement cost by offer"
+              aria-label="Estimated hours by offer"
               tabIndex={0}
             >
               <table className="of-table">
                 <caption className="sr-only">
-                  Estimated replacement cost compared with the price, by offer
+                  Estimated hours of work and the price, by offer
                 </caption>
                 <thead>
                   <tr>
@@ -271,10 +245,7 @@ export default function Offers() {
                       Estimated hours
                     </th>
                     <th scope="col" className="r">
-                      Estimated replacement cost
-                    </th>
-                    <th scope="col" className="r">
-                      Your price
+                      Price
                     </th>
                   </tr>
                 </thead>
@@ -285,7 +256,6 @@ export default function Offers() {
                         <Link href={`/offers/${o.slug}`}>{o.name}</Link>
                       </th>
                       <td className="r">{o.hours} h</td>
-                      <td className="r">{naira(o.value)}</td>
                       <td className="r">{naira(OFFER_PRICE)}</td>
                     </tr>
                   ))}
