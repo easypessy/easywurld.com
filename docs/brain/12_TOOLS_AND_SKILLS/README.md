@@ -122,6 +122,39 @@ git clone --depth 1 https://github.com/alirezarezvani/claude-skills.git
 
 ---
 
+## 9. Third pass — the video toolkit, Ponytail and Graphite
+
+**Added 26 December 2026, at the owner's request, after the Dropbox video was read by another session.** Twelve repositories. **Text only** — three of them are 600 MB, 152 MB and 47 MB as full clones, so each was pulled with a sparse checkout of `*.md` and the licence. Nothing was executed.
+
+| # | Name in the video | Repo | Licence | Stars | What it is |
+|---|---|---|---|---|---|
+| 9 | HyperFrames | `heygen-com/hyperframes` | Apache-2.0 | ~114.4k | HTML in, video out. "Built for agents" |
+| 10 | FFmpeg Skill | `kajisho5/ffmpeg-skill` | MIT | ~18.8k | One command per edit, one encode, verifies the file it wrote |
+| 11 | Whisper | `openai/whisper` | MIT | ~115.8k | Speech recognition; word-level timestamps |
+| 12 | yt-dlp | `yt-dlp/yt-dlp` | Unlicense | ~218.6k | Downloader. **Own content only** |
+| 13 | Claude Shorts | `AgriciDaniel/claude-shorts` | MIT | ~995 | Long-form to vertical clips |
+| 14 | Ghost Editor | `kurbaitaev/ghost-editor` | MIT | ~1.6k | Raw talking-head phone footage to a 1080×1920 reel |
+| 15 | Motion Skills | `iart-ai/motion-skills` | MIT | ~3.8k | 56 motion-graphics skills for coding agents |
+| 16 | Awesome Claude Video Skills | `zhuyansen/awesome-claude-video-skills` | NOASSERTION | ~4.3k | A curated index. Reference only |
+| 17 | Three.js Skills | **UNRESOLVED** | — | — | No credible match. Best candidates are 0–36 stars |
+| 18 | MotionClone | `blixvip/MotionClone` | MIT | ~779 | Rebuild a reference video as an editable project |
+| 19 | **Ponytail** | `DietrichGebert/ponytail` | MIT | **~220.1k** | "Makes your agent think like the laziest senior dev" — anti-over-engineering |
+| 20 | **Graphite skill** | `JPDesignTech/graphite-skill` | Apache-2.0 | ~0 | Graphite stacked-PR workflows. **Exact name match, unproven quality — 20 KB** |
+
+**Marketing team, resolved as far as it can be:** `dgtldept/claude-marketing` — MIT, ~278 stars, **57 skills for marketing teams** plus agents and n8n workflows. The "56–57" count in the earlier report matches this repo. (`thatrebeccarae/claude-marketing` now redirects; the name on the packaging has moved.)
+
+**"Marketing counsel" / an Alex Hormozi council: still nothing, and a recommendation against it.** There is no open-source council of named creators, and a "brain" built from someone's public content is an unlicensed imitation of a person's voice. Use their published frameworks, with attribution and a licence check — which is what Course 10 M9 already requires. **This is recorded as a refusal, not a gap.**
+
+**Ponytail is the one that matters most, and it is not a video tool.** Its whole premise is subtraction: the laziest senior dev is the one who does not build the thing that was not asked for. That is the same instinct as §3's guardrails and page 8 of the v2 deck. 220k stars is not proof it works, but the premise is sound.
+
+**HyperFrames vs MotionClone:** both turn a reference into video, in opposite directions. HyperFrames writes HTML and renders it. MotionClone takes a video and rebuilds it as an editable project. The second is the one to be careful with — rebuilding someone else's clip is a copyright question before it is a design question.
+
+**Licence flags to keep in view:** yt-dlp is Unlicense (no restriction, but the *content* it fetches is not); the awesome list is NOASSERTION (unclear licence — read before reusing); Graphite skill is 20 KB from an account with no stars — treat as a code sample, not a product.
+
+**Site v2 deck:** `07_CASE_STUDIES/easywurld-site-v2-the-ledger.pdf` — eight pages, produced from this layer's design rules. On Drive for inspection **before** any site code or commit reaches GitHub.
+
+---
+
 ## 7. Next action
 
 The first real test of this layer is **TEST-003**: rebuild one Easywurld page using Web Interface Guidelines as the checklist and Playwright MCP as the verifier, then compare it against TEST-001's design PDF. Until that runs, this index is a shelf, not a workshop.

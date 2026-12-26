@@ -130,6 +130,22 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 (night) — Site v2 direction, and twelve more repositories
+
+**`07_CASE_STUDIES/easywurld-site-v2-the-ledger.pdf`** — 8 pages, 42 KB, vector. Direction "The Ledger". **Uploaded to Drive for inspection. Nothing pushed to GitHub.**
+
+- Pages: cover · eight look decisions with their sources · the type/colour/rhythm system with **contrast ratios computed at build time** (ink 17.36:1, muted 5.82:1, accent 8.54:1, white on accent 9.96:1) · desktop hero · desktop services and price · desktop contact · mobile · motion, states and refusals.
+- **No page copy, price or promise was invented for it.** Hero copy from the TEST-001 deck, price rule from ruling 15. Where a figure could not be stated, the page says so.
+- **`tools/render/render-v2.js`** — new standalone renderer, 8 pages, no browser required.
+- **Page 8 states four things still blocked:** the WhatsApp number, Lora + Inter (ruling 4), ink #14170F (brand file carries two blacks), and the second gate signer.
+
+**Twelve repositories added** (`12_TOOLS_AND_SKILLS/README.md` §9, register rows 25–37):
+- From the video: HyperFrames, FFmpeg Skill, Whisper, yt-dlp, Claude Shorts, Ghost Editor, Motion Skills, Awesome Claude Video Skills, MotionClone. **Text only** — the full clones run to 603 MB, 152 MB and 47 MB.
+- **Ponytail** `DietrichGebert/ponytail` (~220.1k, MIT) — anti-over-engineering. **Graphite** `JPDesignTech/graphite-skill` (Apache-2.0, ~0 stars, 20 KB) — exact name match, quality unproven.
+- **Marketing team:** `dgtldept/claude-marketing` — 57 skills, MIT, ~278 stars.
+- **Three.js Skills:** no credible match; recorded as unresolved rather than guessed.
+- **"Marketing counsel" / Hormozi council: refused, not pending.** No such repository; a persona built from a named person's public content is an unlicensed imitation. Frameworks with attribution instead (Course 10 M9).
+
 ## 26 December 2026 (late) — alirezarezvani/claude-skills added; video not readable
 
 `12_TOOLS_AND_SKILLS/README.md` §8 added — **EW-TOOL-1226-A revision B**.

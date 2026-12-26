@@ -2,7 +2,7 @@ const fs=require('fs');
 const {createCanvas}=require('@napi-rs/canvas');
 (async()=>{
   const pdfjs=await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const data=new Uint8Array(fs.readFileSync('../../Easywurld-website-redesign-review.pdf'));
+  const data=new Uint8Array(fs.readFileSync('../../docs/brain/07_CASE_STUDIES/easywurld-site-v2-the-ledger.pdf'));
   const doc=await pdfjs.getDocument({data, useSystemFonts:false, isEvalSupported:false}).promise;
   console.log('pages',doc.numPages);
   for(let i=1;i<=doc.numPages;i++){

@@ -28,6 +28,19 @@
 | 22 | Skills for Designers and Engineers (Emil Kowalski) | Third-party, Emil Kowalski | GitHub, `tools/vendor/skills` | **MIT. Licence retained.** Motion and interaction skills incl. `learn-taste`, `remove-animations`, `fix-layout-shift`. Restraint discipline for Course 12. | Animation and interaction quality |
 | 23 | Marketing Skills (Claude Code plugin) | Third-party, marcosmodly | GitHub, `tools/vendor/marketing-skill` | **MIT. Licence retained. `media/` pruned (107 MB), no text lost.** Draft volume and research structure only — every output verified before use (Course 11 M4, Course 10 M11). | Draft and research support |
 | 24 | Claude Code Skills & Plugins (435 claimed / 502 on disk) | Third-party, Alireza Rezvani | GitHub, `tools/vendor/claude-skills` | **MIT. Licence retained.** Engineering, product, marketing, compliance, finance, C-suite, video skills. Ships `VERIFIED.md`: **152 of 389 skills tested actually load** on plain-language prompts. The unverified 237 are where a confident wrong answer hides. Inventory, not strategy. | Across the routing map; `video-beat-board` for EW-VID-1226-A |
+| 25 | HyperFrames | Third-party, HeyGen | GitHub, `tools/vendor/hyperframes` (text only) | **Apache-2.0.** HTML-to-video for agents. Full clone is 603 MB; markdown only kept. Not run. | Video production |
+| 26 | FFmpeg Skill | Third-party, kajisho5 | `tools/vendor/ffmpeg-skill` (text only) | **MIT.** One-command edits, verifies its own output. 152 MB as a full clone. | Video production |
+| 27 | Whisper | Third-party, OpenAI | `tools/vendor/whisper` (text only) | **MIT.** Speech recognition, word-level timestamps. The path to per-word caption timing. | Captions and timing |
+| 28 | yt-dlp | Third-party, yt-dlp project | `tools/vendor/yt-dlp` (text only) | **Unlicense.** The tool is unrestricted; the footage is not. **Own content only.** | Archive own material |
+| 29 | Claude Shorts | Third-party, AgriciDaniel | `tools/vendor/claude-shorts` | **MIT.** Long-form to vertical clips. | Repurposing |
+| 30 | Ghost Editor | Third-party, kurbaitaev | `tools/vendor/ghost-editor` (text only) | **MIT.** Talking-head footage to a 1080x1920 reel. | Talking-head posts |
+| 31 | Motion Skills | Third-party, iart-ai | `tools/vendor/motion-skills` | **MIT.** 56 motion-graphics skills. Restraint still governed by Course 12. | Motion graphics |
+| 32 | Awesome Claude Video Skills | Third-party, zhuyansen | `tools/vendor/awesome-claude-video-skills` | **NOASSERTION — licence unclear. Read before reuse.** Reference only. | Index |
+| 33 | Three.js Skills | NOT FOUND | — | No credible match; candidates 0-36 stars. **Not guessed.** | — |
+| 34 | MotionClone | Third-party, blixvip | `tools/vendor/MotionClone` | **MIT.** Rebuilds a reference clip as an editable project. **Copyright question before a design question.** | Motion reference |
+| 35 | Ponytail | Third-party, Dietrich Gebert | `tools/vendor/ponytail` | **MIT, ~220.1k stars.** Anti-over-engineering. Subtraction as a working method. | Restraint, across all routes |
+| 36 | Graphite skill | Third-party, JPDesignTech | `tools/vendor/graphite-skill` | **Apache-2.0, ~0 stars, 20 KB. Exact name match, unproven.** Code sample, not a product. | Development workflow |
+| 37 | claude-marketing (57 skills) | Third-party, dgtldept | `tools/vendor/claude-marketing` | **MIT, ~278 stars.** The marketing-team library. Every output verified before use. | Marketing drafts |
 
 ## Rules
 
