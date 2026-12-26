@@ -130,6 +130,23 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 — Academy complete: Courses 07, 10, 11, Core B, routing map, first test
+
+**The 14-course structure is now fully written** — 2 core files plus 14 courses, **186 modules**.
+
+- `course-07-reports.md` (EW-C07-1226-A) — **13 modules**. One number per report, sample sizes, honest charts, cause vs coincidence, bad news, the log-versus-dashboard split, and the report that recommends stopping its own service.
+- `course-10-copyright-compliance.md` (EW-C10-1226-A) — **12 modules**. Idea versus expression, ownership, licences, client-supplied assets, testimonials, case studies, generated material, music and consent, screenshots, attribution, ARCON claims, and the six-gate pre-publication check.
+- `course-11-production-quality-control.md` (EW-C11-1226-A) — **12 modules**. Input sheet, format choice, assisted drafting limits, the four-source rule, the quality ladder, verification, brand pass, publication gate, the failure log, and **M10: building something professional from almost no information**.
+- `core-b-frameworks.md` (EW-COREB-1226-A) — the single frameworks reference, every entry carrying the condition under which it fails.
+- `service-routing-map.md` (EW-ROUTE-1226-A) — **the classification system the owner asked for.** A service pulls every course that owns a decision it cannot make alone. 14 routes, the express path for thin briefs, and five mandatory gates.
+- `07_CASE_STUDIES/test-001-easywurld-web-design.md` — **first live run of the system**, on Easywurld's own web design page. Route 4.1 plus the express path, from a two-sentence brief.
+
+**Test-001 result: blocked at gate 5, correctly.** The page is complete and specific, but three promises it makes — client-held logins, a weekly written update, and a price range in the first reply — are not yet confirmed by the owner, and the WhatsApp number is unverified. The system caught what a fast build would have shipped.
+
+**Legal position held:** Course 10 names the Copyright Act 2022 as existing and asserts **no section, case or interpretation**. Every legal point is marked UNVERIFIED until a Nigerian lawyer confirms it in writing.
+
+**Still open:** fees, revisions, brand email, brand name, payment route, ARCON, the five discipline names, the ink colour, and Lora/Inter confirmation. No price in the Offers Master was touched.
+
 ## 26 December 2026 — Owner Decisions rev B (second review)
 
 `10_RESEARCH_AND_UPDATES/owner-decisions-26dec.md` rewritten as **rev B**. The second review of the same day wins where it differs; rulings 11–18 added.
