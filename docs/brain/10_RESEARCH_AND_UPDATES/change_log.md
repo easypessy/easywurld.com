@@ -1,0 +1,159 @@
+# Change Log
+
+Newest first. One entry per change, with the reason.
+
+## 26 December 2026 — Course 01 written; Customer Pain Intelligence Engine built
+
+- **Course 01 — Marketing Strategy**, 14 modules. EW-C01-1226-A. Published — `1vHWHHeDjMqODCWeXSwyYzZxpNltJQFoexQLduJ993BI`.
+  - M12 adopts the **Intelligence Loop** (LISTEN → DIAGNOSE → DECIDE → CREATE → CHECK → DISTRIBUTE → LEARN) from the Merged Curriculum Map as the standard cycle for every service.
+  - M14: only three reasons to change a strategy — evidence changed, assumption wrong, capacity overestimated. A competitor's move, a trend, a quiet month are not reasons.
+  - Three refusals at the top: no invented market data, no goal without a number and a date, no strategy that requires the business to become someone else.
+- **Customer Pain Intelligence Engine** built: `06_WORKFLOWS_AND_SOPS/customer-pain-intelligence-engine.md`. EW-PAIN-1226-A. Published to Core — `1aP7t6SMz7C5aUWKm-Erc5NYd_h1Qpp0OJtrUJcTy4Oc`.
+  - 32-field record schema, four evidence grades (OBSERVED / SOURCED / INFERRED / HYPOTHESIS), duplicate rules, append-only index, session report structure.
+  - **No session has been run and no index entries exist.** Stated in the document itself.
+  - Index template created: `07_CASE_STUDIES/pain-index-template.csv`, 32 columns verified against the schema.
+
+## 26 December 2026 — Course 06 extended to 20 modules (rev C)
+
+- **Course 06** went from 13 to **20 modules**. EW-C06-1226-C. Published — `16OZpozfAXV_GwgRLCl1aTHEmu5CNHhZ0ePn4h7ggrHc`.
+- Added M14–M20, covering ground the Academy's copywriting module lists but the first pass did not:
+  - **M14 Frameworks** — all eight (AIDA, PAS, BAB, FAB, 4Ps, QUEST, StoryBrand, JTBD) in a table with the condition under which each *fails*. The Academy's own requirement: understand when a framework is useful rather than forcing every piece into one.
+  - **M15 Sales pages** — length equals objection count. Long copy is not padded copy.
+  - **M16 Lead magnets** — must be complete and useful without a purchase.
+  - **M17 Email** — one follow-up, carried over as a stop rule.
+  - **M18 Objection copy** — answers placed one block *before* the doubt, which makes the FAQ redundant.
+  - **M19 The editing ladder** — structure, paragraph, sentence, word, mechanics. Proofreading is the last rung and never the first.
+  - **M20 Voice across clients** — five clients need five voice sheets, or they all sound like Easywurld.
+- Course test extended to nineteen requirements.
+
+## 26 December 2026 — Course 05 written
+
+- **Course 05 — Social Media Marketing**, 13 modules. EW-C05-1226-A. Published to Service modules.
+  - **M4 is the cadence ruling in its permanent home**: Easywurld's own pages may run 12 a day; client accounts 3–5 maximum; first post of the day is Easywurld's own. Course 09 M12 points here.
+  - **M7** answers complaints in public and never deletes a fair one. **M10** forbids holding a client's password, publishing a customer's private message, or using client work in a portfolio without permission.
+  - **M5** refuses to fix platform specifications: they must be checked on the platform, on the day, and are marked unverified until they are.
+  - Four refusals stated in the opening: bought followers, engagement pods, invented reach statistics, and any claim to know how the algorithm works.
+
+## 26 December 2026 — Courses 13 and 14 written
+
+- **Course 13 — Search Visibility and Answer Engines**, 12 modules. EW-C13-1226-A. Published — `1x0oaKENB6VdwNM5g8Rdw7nFuYrnbMhN8_EAB9IUIJxo`.
+  - M1 separates *invisible* from *unpersuasive* before any work is sold — the most common misfire in this service.
+  - M6 fails any bought review or incentive. M9 fails any bought link.
+  - M12 refuses the ranking guarantee in the scope note itself.
+  - No keyword volume, ranking or traffic figure is quoted: none has been checked for Lagos.
+- **Course 14 — Sales and Conversion Conversations**, 13 modules. EW-C14-1226-A. Published — `1Mb44LSSnFEkAts_xXjqWTCmThpfvGzKMDoGPhysyjYQ`.
+  - M1 requires naming what the buyer does *not* need.
+  - M6: reduce scope, never price. M9: no price cut without a matching scope cut. M10: one follow-up, ever. M11: no work before a written scope, price and start date.
+  - M5 carries the deposit conflict; the figure is not stated.
+
+## 26 December 2026 — Course 02 written; Core Web Vitals researched
+
+- **Course 02 — Web Design and Digital Presence** written, 13 modules. EW-C02-1226-A. Published to Service modules — `10PaFKcvjvnjDuWWXy8GqqvnpfJc2pBV1gYqjjwH1D64`.
+  - **M8 is SEO**, moved into Course 02 by the Owner Decisions and expanded with the answer-engine layer.
+  - **M10 carries researched figures.** Verified 26 Dec 2026 against Google Search Central and web.dev: **LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1**, measured at the 75th percentile on CrUX field data over a rolling 28-day window, mobile and desktop separately. Thresholds unchanged since March 2024 — several 2026 blogs claim otherwise and are wrong. INP replaced FID in March 2024; Chrome 151 (28 July 2026) added soft-navigation measurement for single-page sites. Supporting: FCP ≤ 1.8 s, TTFB ≤ 0.8 s.
+  - **M12 draws the scope line**: domain in the client's name, hosting and maintenance excluded unless priced, backups named. Core A §7 applied.
+- Research recorded in `source_register.md` row 16.
+
+## 26 December 2026 — Course 09 completed; Course 12 written
+
+- **Course 09** completed: M2–M7 and M9–M13 written, so all 13 modules exist. EW-C09-1226-B. No fixed length or slide count anywhere; 1080×1350, 1080×1920 and 9:16 retained as dimensions. Published to Service modules — `1OHhPycu3nVa6piKZh-zDDUfn-fWrX3eUxkgOB7P2nX4`. Supersedes the partial EW-C09-1226-A.
+  - M12 carries the owner's cadence ruling: Easywurld's own pages may run 12 a day; **client accounts 3–5 a day at most**; first post of each day is Easywurld's own page.
+  - M13 carries the five-line pre-flight: facts, permission, brand (including the no-"AI" rule), technical, message.
+- **Course 12 — Design Principles** written, 12 modules. EW-C12-1226-A. Published to Service modules.
+  - Ink colour discrepancy flagged: Brand Profile `#111111`, site `#14170f`.
+  - Fonts recorded as pending owner confirmation: Lora headings, Inter body.
+
+## 26 December 2026 — Published to Drive (6 documents)
+
+Owner instruction: *"publish but change the figures that i asked and then u publish it."*
+
+| Document | Folder | ID |
+|---|---|---|
+| AMENDMENT — Video Length and Slide Count | Core | `1yVjU_h5kw7j_dmngtLFsT2hchCTRzuBNShgKGe-DZs4` |
+| COURSE 08 Paid Advertising (offer on hold) | Service modules | `1Ryg8bqMGqvkQDDDyizsoOFyJ6hDpvy6HkuXk1N0eQvQ` |
+| COURSE 09 Carousel and Video (partial, M1 + M8) | Service modules | `16A_vhYdZ9vfoYpXESs5R31-hp5MDuVD0tKg8Wbgo34g` |
+| OUTLINE — Merged v2 **REV B**, 14 courses | Core | `1Gi03dlV1n0ZKhZ-81se9BcgELryG-1W7i9WI3kPPIbE` |
+| COURSE 06 Copywriting **rev B** | Service modules | `1FDvRgkfxnJpd4nSlOsLc9IoBUpMVTXJ51c-U7N5IMzQ` |
+| COURSE 03 Landing Pages **rev B** | Service modules | `1pzQOZCo5Pe_a4eCsWEHaF6jdskdxo4Fyo3GAQeJg` |
+
+**Owner rulings this turn:** Courses 13 (search visibility) and 14 (sales) **kept** — the outline stays at 14 courses + 2 core files. Payment route, ads fee and hourly rate left open at the owner's request.
+
+**Superseded in Drive (left in place, not trashed):** the earlier EW-C06-1226-A and EW-C03-1226-A copies, and OUTLINE EW-OUT-1226-A.
+
+## 26 December 2026 — Owner rulings applied; Course 08 and Course 09 written
+
+- **Course 08 — Paid Advertising** written (13 modules). **Offer marked ON HOLD** pending ARCON registration; the course continues. ARCON requirements marked unverified; no fee or penalty quoted.
+- **Course 09 — Carousel and Video Production** created as a **partial** file: M1 and M8 written to the new rule that **length and slide count are set by content and format**. All fixed figures withdrawn.
+- **Course 06** — M13 Addendum B status changed to *approved subject to pending edits*; cake material removed (Easywurld does not sell cakes); deposit conflict and pending-owner items recorded; "six slides" removed from M9 sources; link to Course 12 added.
+- **Course 03** — ARCON hold, deposit conflict and pending-owner items recorded; link to Course 12 added.
+- **Core A** — Appendix 1 marked EXCLUDED per ruling 10. Only sections 1–9 are used.
+- **Source register** — elephchild course reclassified as *learning source only*; three new sources added, including ARCON as UNVERIFIED.
+- **Merged outline** — revision block added: Course 12 is Design principles, Course 13 withdrawn (SEO inside Course 02 M8), Course 14 folded, paid-ads offer on hold. **Net: 12 courses + 2 core files.**
+- **Owner decisions record** created: `10_RESEARCH_AND_UPDATES/owner-decisions-26dec.md`.
+- **Nothing published.** No Drive write, no GitHub push, no site change, no price changed, no file moved, renamed, trashed or merged, per the owner's instruction.
+
+## 26 December 2026 — Course 03 written in full and published
+
+- `02_ACADEMY_CURRICULUM/course-03-landing-pages.md`: 13 modules, EW-C03-1226-A.
+- Published to Drive, **Service modules** — `199Fw2Ki5L5uLeXtTg4Sa5ROZcpTKnxri8ZiSLrwRhzA`
+  **Why:** second course in the approved build order (Phase 2). GitHub remains unavailable at the owner's instruction; Drive is the publish target.
+- 21 questions put to the owner in writing, covering money, cake-order terms, brand rulings, curriculum rulings and pace. Course 03 M11 and M12 cannot be completed without answers 1–4.
+
+## 26 December 2026 — Course 06 written in full; four documents published to Drive
+
+- `02_ACADEMY_CURRICULUM/course-06-copywriting.md` written: 13 modules in the full format, with assessment questions, competency tests, Lagos notes and source notes. Deliverable: EW-C06-1226-A.
+- Published to Drive, Easywurld Brain:
+  - Course 06 → **Service modules** — `1fuIZQDtSA4tXcXR8ckI0YELq_Uvawl9etUTH1k9fQEg`
+  - Core A Identity → **Core** — `1d4LykPBaHfvIlV7ET_4C4xiOy0QeLCKARUsmGw5HdiQ`
+  - Merged Outline v2 → **Core** — `1atO7D5EwSyUMqTDhzW9JkjfQaVroeIr9Moh6LXK_uXw`
+  - Solution as Proof → **Core** — `1XR1M3HtjTkzRJ71h6ki7jIy08sstt86QRTCOTx2H9pE`
+  **Why:** owner lifted the Drive restriction ("you have both"). Run as new files; nothing existing was moved, renamed, trashed or merged.
+- GitHub mirror **still not created**: repo creation returns `403 Resource not accessible by integration`. The private repo must be created by the owner first.
+
+## 26 December 2026 — Repository created
+
+- Created private repository `easywurld-ai-academy`.
+  **Why:** `easypessy/easywurld.com` is public. Strategy, pricing and course material must not sit in a public repo. Owner ruling: *"put in the both but it should be a private github repo."*
+
+## 26 December 2026 — Core A filed
+
+- `01_BUSINESS_KNOWLEDGE/identity_and_standards.md` added: the owner's Business Identity and Operating Foundation v1.0, complete, with reconciliation notes and a record of the paste damage.
+  **Why:** it is the reference every course and every public deliverable depends on.
+
+## 26 December 2026 — Pricing pointer
+
+- `01_BUSINESS_KNOWLEDGE/pricing_and_offers.md` created as a pointer, containing no figures.
+  **Why:** owner ruling, *"yes, a pointer."* Prices must have one home — the Offers Master.
+
+## 26 December 2026 — Workflow: Solution as Proof
+
+- `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
+  **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
+
+## 26 December 2026 — Pain Intelligence, session 01
+
+- `07_CASE_STUDIES/pain-index-2026-12-26.csv` created — **14 records**, 32 fields each, every field populated (`Not available` where the source gave nothing).
+- `07_CASE_STUDIES/pain-session-01-lagos-services.md` created — session report, answers the six questions, ends with WHAT CUSTOMERS ARE TELLING US THAT BUSINESSES ARE NOT LISTENING TO.
+  **Why:** first live run of EW-PAIN-1226-A. Index was empty; it is no longer empty.
+- **Grades:** OBSERVED 6, SOURCED 4, INFERRED 3, HYPOTHESIS 1.
+- **Recorded limit, not a claim of success:** the Lagos-side evidence is mostly vendor-authored. Seven of eight Nigerian sources are agencies writing content marketing aimed at the clients they want. No Lagos business owner is quoted directly. This is written into §1 and §11 of the report and into field 31 of the affected records. Primary Lagos evidence needs the owner's own access.
+- **Socialander:** no negative cluster found. Two soft signals only (one five-star review qualifying copywriting; Clutch's sector-knowledge note). Recorded as a question to ask, not a fact to use.
+
+## 26 December 2026 — Merged outline
+
+- `02_ACADEMY_CURRICULUM/merged-outline-v2.md` added (EW-OUT-1226-A).
+  **Why:** reconciles the 20-module Academy proposal with the 11 approved courses. Result: 14 courses, 2 core files, Stage 1–4 for content, L1–L4 for gates.
+
+---
+
+## Decisions awaiting the owner
+
+| # | Decision | Blocks |
+|---|---|---|
+| 1 | Approve 14 courses + 2 core files | Everything downstream |
+| 2 | Approve Stage 1–4 / L1–L4 split | Course cross-references |
+| 3 | Approve A3 items 11–14 (assessment, competency, rubric, reading) | Every module written to the format |
+| 4 | Drive half of "both" — writing to the Brain folder was forbidden earlier and still is | Publishing this repo to Drive |
+| 5 | Does Core A supersede the Brand Profile? (my reading: no — different layers) | Which file wins on tone |
+| 6 | The five unnamed specialist disciplines — are they the roles in Appendix 1? | Merged outline §8 |
+| 7 | Module 19's missing text | Course 04's Stage 4 content |

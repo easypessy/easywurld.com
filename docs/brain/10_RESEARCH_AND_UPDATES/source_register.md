@@ -1,0 +1,30 @@
+# Source Register
+
+**Status:** DRAFT. One row per source. Anything not cleared here cannot be quoted, only learned from.
+
+| # | Source | Type | Where held | Licence / use status | Used for |
+|---|---|---|---|---|---|
+| 1 | Full Curriculum Outline and Build Prompt (v1) | Owner's document | Drive, Brain/Index | Owner's own. Approved. | Course structure, A3 module format |
+| 2 | Addendum A — Buyer Psychology | Owner's document | Drive, Brain/Index | Owner's own. Approved. | Awareness levels, disclosure test, banned tactics |
+| 3 | Skill Ladders: Basic to Expert (v1) | Owner's document | Drive, Brain/Index | Owner's own. Approved. | L1–L4 gates |
+| 4 | Brand Profile (v1) | Owner's document | Drive, Brain/Profiles | Owner's own. Approved. | Promise, banned words, colours, fonts |
+| 5 | AI Routing Index v2 (EW-IDX-1226-A) | Owner's document | Drive, Brain/Index | Owner's own. Approved. | Task routing, carousel and video specs |
+| 6 | Addendum B — Storytelling, Engagement and Design | Owner's document | Drive | **DRAFT, not approved.** Owner may accept or reject. | Course 06 M13, Course 05 M12, design principles |
+| 7 | COURSE — 06 Copywriting playbook (for the assistant) | Owner's document | Drive | Owner's own. | Course 06 steps and checks |
+| 8 | Library 06 Copywriting | Owner's research notes | Drive | Owner's own. Frameworks attributed to Schwartz, Dry, Ogilvy, Sugarman. | Course 06 frameworks |
+| 9 | Bought course — attention and storytelling series (elephchild@gmail.com) | **Purchased from another owner** | Drive, bought-course folder | **LEARNING SOURCE ONLY.** Not copied, not quoted, not loaded as source text. Any idea taken from it is rewritten in Easywurld's own words and cited as the owner's own study note, pending a licence check. Owner ruling, 26 Dec 2026. | Study notes only |
+| 10 | Sugarman, *Adweek Copywriting Handbook* | Third-party book | Drive, Copywriting Books | **PRINCIPLE-ONLY. Cite the source behind an idea; never reproduce text.** | Slippery slide, seeds of curiosity |
+| 11 | Day 1 — Grassroot Copywriting (PDF) | Owner's file | Drive | Unverified ownership. **Do not quote until confirmed.** | Unread |
+| 12 | Easywurld Business Identity and Operating Foundation (v1.0) | Owner's document | This repo, `01_BUSINESS_KNOWLEDGE/` | Owner's own. **Sections 1–9 only**; garbled text excluded by owner ruling. | Core A |
+| 13 | Owner Decisions — Pricing Research, Capacity and 21 Answers (v1 draft) | Owner's document | Drive `1vtaTQf6yl3RZHVNP084HCAkS5oG5h80oH0fcJFNpP5g` | Owner's own. Contains recommendations, not all of them approved. | Prices, capacity, cake withdrawal, quote rule |
+| 14 | Merged Curriculum Map (v1 draft) | Owner's document | Drive `1m-qdf1E_jIWZyAIayuCNLTG-lNLKGgJISfgrcAh13FI` | Owner's own. DRAFT. | Module mapping, framework and psychology libraries |
+| 15 | ARCON advertising requirements | Regulator | Not fetched | **UNVERIFIED.** Must be confirmed from ARCON's own current documentation before any client advertising work. No fee or penalty figure is quoted anywhere. | Course 08 M12 only |
+| 16 | Core Web Vitals thresholds | Google Search Central / web.dev | Checked 26 Dec 2026 | **VERIFIED.** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, at the 75th percentile of CrUX field data; unchanged since March 2024. Chrome 151 (28 Jul 2026) added soft-navigation measurement. | Course 02 M10 |
+| 17 | WCAG 2.1 level AA | W3C public standard | Checked 26 Dec 2026 | **VERIFIED.** 4.5:1 contrast for normal text, 3:1 for large text. | Course 02 M11, Course 12 M2 |
+
+## Rules
+
+1. A source marked **principle-only** may teach a way of thinking. It may not supply sentences, slides or video frames.
+2. Any source whose ownership is unverified is marked as such and quoted by nobody until the owner confirms it.
+3. Every framework in `05_FRAMEWORK_LIBRARY/` carries the name of whoever is behind it. No orphan ideas.
+4. New sources are added here before they are used, not after.
