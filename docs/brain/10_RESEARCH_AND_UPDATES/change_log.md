@@ -130,6 +130,18 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 — Course 04 written; Pain session 02
+
+- `02_ACADEMY_CURRICULUM/course-04-systems-support.md` created (EW-C04-1226-A) — **13 modules**. Course count now **11 of 14**; modules **149**.
+  **Why:** the last unbuilt service that the pain records point at. Teaches the enquiry path (seven stages), the five-part system definition, SOPs, saved replies, the automation boundary with its four refusals, tool selection, records, handover, measurement, failure modes, and the fixed-scope audit. **States no fees and no tool prices.**
+- `07_CASE_STUDIES/pain-index-2026-12-26.csv` — **appended 12 records**, PAIN-015 to 026. Index now **26 records**, 32 fields each, **15 Nigerian**.
+- `07_CASE_STUDIES/pain-session-02-nigeria-primary-evidence.md` created.
+  **Why:** session 01's stated gap was that no Lagos business owner was quoted directly. Four Nairaland threads and one Punch court report closed part of it.
+- **Grades now:** OBSERVED 14, INFERRED 6, SOURCED 5, HYPOTHESIS 1.
+- **Names withheld deliberately.** Three Nigerian threads name individuals and one names a business. Those names are not reproduced — allegations in public disputes, often one-sided. Pattern recorded, person not.
+- **PAIN-018 is an arraignment report where the defendant pleaded not guilty.** Recorded as an allegation, never as a conviction.
+- **Nigerian evidence is 2014–2023**, and all of it is small-money freelance work. It supports what the fear is, not how often it happens. No rate may be quoted from it.
+
 ## 26 December 2026 — Pain Intelligence, session 01
 
 - `07_CASE_STUDIES/pain-index-2026-12-26.csv` created — **14 records**, 32 fields each, every field populated (`Not available` where the source gave nothing).
