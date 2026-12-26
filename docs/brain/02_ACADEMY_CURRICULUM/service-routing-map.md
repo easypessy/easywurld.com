@@ -214,6 +214,7 @@ The courses decide what is right; these decide how it gets built. Full detail, l
 | Web Interface Guidelines | The pre-gate checklist (keyboard, focus, motion, layout shift) | Be skipped because the page "looks fine" |
 | Emil Kowalski's skills | Motion restraint; `remove-animations` is a design decision | Add motion for its own sake |
 | Marketing Skills plugin | Draft volume, research structure (routes 4.4, 4.13) | Produce a fact, a testimonial or a result |
+| Claude Code Skills (502 skills) | Nearest-neighbour support across every route; `video-beat-board` for video production | Be treated as a strategy. 152 of 389 tested actually load |
 
 **The rule that governs the layer:** a tool may speed a step; it may never move a step, and it may never produce evidence.
 

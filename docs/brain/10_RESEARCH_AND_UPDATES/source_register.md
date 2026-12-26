@@ -27,6 +27,7 @@
 | 21 | Web Interface Guidelines | Third-party, Vercel Labs | GitHub, `tools/vendor/web-interface-guidelines` | **MIT. Licence retained.** Living interface checklist: keyboard, focus, motion, layout stability. Becomes the pre-gate checklist. | Course 02, 03, 12 checks |
 | 22 | Skills for Designers and Engineers (Emil Kowalski) | Third-party, Emil Kowalski | GitHub, `tools/vendor/skills` | **MIT. Licence retained.** Motion and interaction skills incl. `learn-taste`, `remove-animations`, `fix-layout-shift`. Restraint discipline for Course 12. | Animation and interaction quality |
 | 23 | Marketing Skills (Claude Code plugin) | Third-party, marcosmodly | GitHub, `tools/vendor/marketing-skill` | **MIT. Licence retained. `media/` pruned (107 MB), no text lost.** Draft volume and research structure only — every output verified before use (Course 11 M4, Course 10 M11). | Draft and research support |
+| 24 | Claude Code Skills & Plugins (435 claimed / 502 on disk) | Third-party, Alireza Rezvani | GitHub, `tools/vendor/claude-skills` | **MIT. Licence retained.** Engineering, product, marketing, compliance, finance, C-suite, video skills. Ships `VERIFIED.md`: **152 of 389 skills tested actually load** on plain-language prompts. The unverified 237 are where a confident wrong answer hides. Inventory, not strategy. | Across the routing map; `video-beat-board` for EW-VID-1226-A |
 
 ## Rules
 

@@ -2,7 +2,7 @@
 
 **Version:** EW-TOOL-1226-A
 **Date:** 26 December 2026
-**Status:** DRAFT — six repositories downloaded and verified, two never found
+**Status:** DRAFT — seven repositories downloaded and verified, one never found
 **What this folder is:** the tooling layer under the Academy. The courses decide *what* is right; these decide *how it gets built*.
 
 ---
@@ -19,8 +19,8 @@ The owner named a set of tools, skills and plugins, all said to be on GitHub. Si
 | 4 | Web design guidelines skill | **Web Interface Guidelines** — Vercel Labs' living list of interface decisions | `vercel-labs/web-interface-guidelines` | MIT | ~1.5k |
 | 5 | Emil Kolawski design skill | **Skills for Designers and Engineers** — by **Emil Kowalski** (the spelling in the request was close: Kolawski / Kowalski) | `emilkowalski/skills` | MIT | ~68.4k |
 | 6 | Marketing team Claude plugin | **Marketing Skills** — open-source marketing studio for Claude Code, 14 composable skills | `marcosmodly/marketing-skill` | MIT | ~173 |
-| 7 | "Marketing counsel" | **NOT FOUND.** Searched; only unrelated personal sites and 0-star repositories. | — | — | — |
-| 8 | — | A second candidate for a marketing plugin exists and was **not** downloaded: `alirezarezvani/claude-skills` (~31.7k, MIT, 410 skills). Large and general; ask before adding. | — | — | — |
+| 7 | "Marketing counsel" | **NOT FOUND.** Searched GitHub; also searched inside `alirezarezvani/claude-skills` (502 skills on disk). "Counsel" appears only as generic legal-counsel wording in procurement and contract skills. No product by that name. | — | — | — |
+| 8 | — | `alirezarezvani/claude-skills` — **added on request, 26 December 2026.** ~31.7k, MIT, 45 MB. See §8. | `alirezarezvani/claude-skills` | MIT | ~31.7k |
 
 **Per-repo star counts are as reported by the GitHub API on 26 December 2026 and change daily.** They are recorded to show scale, not quality. A high star count is not evidence that a tool works.
 
@@ -67,7 +67,7 @@ These tools are faster than the Academy's checks, not exempt from them.
 2. **No tool decides the strategy.** Audience, offer, position and stop rule come from Course 01. A component library cannot choose who the page is for.
 3. **Every tagline, claim or statistic that a tool writes is verified before publication** — Course 11 M7, seven checks, signed.
 4. **The six-gate check still gates everything** — Course 10 M12. A generated page that passes a linter has passed nothing.
-5. **Licence notices stay.** MIT and ISC require the copyright notice; Apache-2.0 additionally requires the NOTICE file. All five licence files are retained in `tools/vendor/*/LICENSE`.
+5. **Licence notices stay.** MIT and ISC require the copyright notice; Apache-2.0 additionally requires the NOTICE file. All seven licence files are retained in `tools/vendor/*/LICENSE`.
 6. **Nothing here is used to copy a competitor.** Course 10 M9: inspiration sets a standard, never a template.
 7. **The word "AI" still appears only in The Everyday AI Prompt Desk** (ruling 3). These tools are internal; they do not license the word onto a public page.
 
@@ -93,8 +93,9 @@ These tools are faster than the Academy's checks, not exempt from them.
 
 Downloaded as shallow clones, then pruned to keep the repository light:
 
-- `.git` directories removed from all six.
+- `.git` directories removed from all seven.
 - `marketing-skill/media/` removed (107 MB of demonstration media). **No text lost.**
+- `claude-skills/.git` removed (13 MB of history).
 
 Kept in full: every README, licence, skill definition, command, reference and source file.
 
@@ -106,15 +107,16 @@ git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
 git clone --depth 1 https://github.com/vercel-labs/web-interface-guidelines.git
 git clone --depth 1 https://github.com/emilkowalski/skills.git
 git clone --depth 1 https://github.com/marcosmodly/marketing-skill.git
+git clone --depth 1 https://github.com/alirezarezvani/claude-skills.git
 ```
 
 ---
 
 ## 6. Honest limits
 
-1. **None of these six has been run yet.** They are downloaded and read. Claiming they work before a single page has been built through them would be the same error the Academy forbids elsewhere.
+1. **None of these seven has been run yet.** They are downloaded and read. Claiming they work before a single page has been built through them would be the same error the Academy forbids elsewhere.
 2. **Star counts are not quality.** The marketing plugin has 173 stars and the UI skill reports ~172.9k. Both may be excellent; neither number says so.
-3. **Two names in the request did not resolve.** "Marketing counsel" has no repository that matches. If the owner has a link, it can be added in a minute.
+3. **One name in the request did not resolve.** "Marketing counsel" has no repository that matches, in GitHub search or inside the 502-skill library. If the owner has a link, it can be added in a minute.
 4. **MCP servers need a client that speaks MCP.** Playwright MCP and Magic MCP are servers, not websites; they do nothing until an MCP-capable client is configured.
 5. **Tool drift.** These repositories change weekly. Every version claim in this file is dated 26 December 2026 and will be wrong eventually.
 
@@ -123,3 +125,29 @@ git clone --depth 1 https://github.com/marcosmodly/marketing-skill.git
 ## 7. Next action
 
 The first real test of this layer is **TEST-003**: rebuild one Easywurld page using Web Interface Guidelines as the checklist and Playwright MCP as the verifier, then compare it against TEST-001's design PDF. Until that runs, this index is a shelf, not a workshop.
+
+**One item is still open on the owner's side:** the Dropbox video `17caeca578f618744e1ddc644cfb31a9.mp4` (5.7 MB, 26 Dec 23:00:54) has been **confirmed but not read**. The skill it names is unknown, so nothing from it has been added. A one-line note of the name closes it.
+
+**And the video.** EW-VID-1226-A is a script with no shots. With `video-beat-board` available, the next step is not a camera — it is a beat board: eight beats, timed, showing what each one needs. That can be produced here as a document. **What still cannot be produced here: the recorded video itself.** No camera, no footage, no video renderer, and no way to read a finished video file's contents (no player, no transcription, and the sandbox cannot pull bytes from Dropbox).
+
+---
+
+## 8. Second pass — `alirezarezvani/claude-skills`
+
+**Added 26 December 2026 at the owner's request. MIT, © 2025 Alireza Rezvani. ~31.7k stars. 45 MB after pruning.**
+
+**Scale, stated carefully:** the README claims **435 skills, 137 agents and 7 personas across 12 agents**; counting `SKILL.md` files on disk gives **502**. Those two numbers disagree, so both are recorded and neither is treated as fact. What is measurable is the file count.
+
+**Why this one is different from the other six — it audits itself.** The repo ships `VERIFIED.md`, generated from a test harness that checks whether a skill actually *loads* when a person asks for help in plain words, then checks that it stays quiet on a related-but-different prompt. Headline result: **152 of 389 tested skills loaded on every positive prompt and stayed silent on the unrelated one.** The rest did not pass.
+
+That is the most useful thing in the entire tooling set: a library that publishes its own failure rate. It is the same standard Easywurld applies to claims — measure, publish, do not round up. **The unverified majority (389 − 152 = 237) is exactly where a confident wrong answer hides.**
+
+**Coverage:** engineering, product, marketing, compliance, finance, C-suite, business operations, project management, research ops, video.
+
+**The video skills matter for EW-VID-1226-A.** `video/skills/` holds `video-beat-board`, `video-animatic`, `video-director` and `video-conform`. A beat board is how a 50-second script becomes shots; an animatic is how timing gets tested before anything is filmed. This is the missing step between the script that exists and the video that does not.
+
+**A name collision, recorded so nobody merges them by accident:** this repo contains its own `marketing-skill/` folder (52 `SKILL.md` files: "6 expert marketing skills" plus a `video-content-strategist`). It is **not** `marcosmodly/marketing-skill` from row 6. Two unrelated marketing plugins share a folder name.
+
+**Guardrails unchanged.** All seven rules in §3 apply, plus one:
+
+8. **502 skills is an inventory, not a strategy.** A library this size will always have something that sounds relevant. The routing map decides what runs; the library only supplies it.

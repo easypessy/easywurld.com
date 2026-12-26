@@ -130,6 +130,19 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 (late) — alirezarezvani/claude-skills added; video not readable
+
+`12_TOOLS_AND_SKILLS/README.md` §8 added — **EW-TOOL-1226-A revision B**.
+
+- `alirezarezvani/claude-skills` downloaded: **MIT, © 2025 Alireza Rezvani, ~31.7k stars, 45 MB, 502 `SKILL.md` files on disk** (its README claims 435 skills). Both numbers recorded; neither treated as fact.
+- **The find that matters:** the repo ships `VERIFIED.md` — a measured test of whether each skill actually loads on plain-language prompts. **152 of 389 tested skills passed.** The unverified 237 are flagged as risk, not as capability. This is the standard Easywurld already holds itself to, now published by a third party.
+- **Name collision recorded:** this repo contains its own `marketing-skill/` (52 files, "6 expert marketing skills"). It is *not* `marcosmodly/marketing-skill`. Do not merge.
+- **"Marketing counsel" — still NOT FOUND**, now also searched inside this 502-skill library. "Counsel" occurs only as generic legal-counsel wording.
+- **Video skills noted:** `video-beat-board`, `video-animatic`, `video-director`, `video-conform` — the missing step between EW-VID-1226-A's script and any shooting.
+- Source register row 24; routing map §7A row.
+
+**Video 17caeca578f618744e1ddc644cfb31a9.mp4 (Dropbox, 5.7 MB, 26 Dec 23:00:54) — NOT READ.** The file exists and is confirmed as the newest item in the account. Its contents were not read: no video player, no audio transcription, no frame extraction path into the workspace, and the sandbox cannot pull bytes from Dropbox. **The skill it is said to mention is therefore unknown and has not been added.** Awaiting the name.
+
 ## 26 December 2026 — Tooling layer added (six repositories)
 
 `12_TOOLS_AND_SKILLS/README.md` created — **EW-TOOL-1226-A**. Six repositories downloaded to `tools/vendor/`, licences retained, star counts dated.
