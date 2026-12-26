@@ -713,4 +713,4 @@ Nineteen requirements. All must be met.
 1. **The public word list.** This course uses "automation", "saved replies", "follow-up", "records". The word **AI** appears in public only in The Everyday AI Prompt Desk, per the standing ruling. Course 04 is internal; if any of it becomes a public page, that rule applies at the point of publication.
 2. **The automation offer is unpriced.** This course teaches the discipline, not the product. No claim may be made that Easywurld sells automation until the offer exists in the Offers Master.
 3. **Course 04 sits next to an unbuilt capability.** M6–M7 assume saved replies and messaging-app setup. Those are deliverable now; multi-step automation with monitoring needs an owner and a support arrangement that does not yet exist.
-4. **Fees, payment route, hourly rate and revisions remain open** and are not addressed here.
+4. **Fees, payment route and revisions remain open.** **The hourly rate is removed** (Owner Decisions ruling 15): **"price range shown; exact price by direct contact."** This course states no rate and no fee.

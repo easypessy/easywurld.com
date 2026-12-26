@@ -4,7 +4,7 @@
 **Version:** EW-C13-1226-A
 **Date:** 26 December 2026
 **Owner:** Shocker
-**Status:** DRAFT — twelve modules written, not approved
+**Status:** **APPROVED** by the owner on 26 December 2026 (Owner Decisions ruling 16) — twelve modules, open to further amendment
 **Depends on:** Core A · Course 02 (web design, M8 set-up) · Course 06 (copywriting) · Amendment — Video Length and Slide Count (no bearing, for house style)
 **Prerequisites:** Course 02 M8. This course is what happens *after* a site is built correctly.
 **Type:** Service, once prices are split. Until then it is ongoing work inside a web or social engagement.

@@ -130,6 +130,18 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 — Owner Decisions rev B (second review)
+
+`10_RESEARCH_AND_UPDATES/owner-decisions-26dec.md` rewritten as **rev B**. The second review of the same day wins where it differs; rulings 11–18 added.
+
+- **Approved:** A3 module items 11–14 (assessment, competency, rubric, reading) · the five specialist disciplines · **Addendum A** · **Addendum B** (no longer "conditional") · **Course 12** · **Course 13**.
+  - Course 12 and Course 13 headers changed from DRAFT to **APPROVED**, "open to further amendment".
+  - **The five discipline names are recorded nowhere in this repo** — the source names them in a header and never lists them. Approved as a category; names still unrecorded. No course may claim to cover "the five" by name until they are written down.
+- **The hourly rate is removed** from every document (rulings 15 and 17). Replaced everywhere with **"price range shown; exact price by direct contact."** The old on-enquiry formula — tools × months + hours × rate + buffer — is **withdrawn** because it depended on the rate. Files changed: Courses 02, 03, 04, 06, 14.
+- **Still open:** revisions policy, brand email, brand name.
+- **elephchild@gmail.com course: permission given.** Ruling 7 and source register row 9 rewritten: the material is **usable** — structure, approach, frameworks, explanations, rewritten in Easywurld's words. **One exclusion: his client stories may not be posted or republished**, not quoted or adapted, because that permission belongs to the people in them. Course 06 sources and merged-outline §10 updated to match.
+- **The Offers Master was not opened for editing.** No price changed. `01_BUSINESS_KNOWLEDGE/pricing_and_offers.md` remains a pointer and is untouched. No file moved, renamed, trashed or merged.
+
 ## 26 December 2026 — Course 04 written; Pain session 02
 
 - `02_ACADEMY_CURRICULUM/course-04-systems-support.md` created (EW-C04-1226-A) — **13 modules**. Course count now **11 of 14**; modules **149**.

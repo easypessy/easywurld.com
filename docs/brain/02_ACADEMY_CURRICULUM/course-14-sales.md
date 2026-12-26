@@ -150,7 +150,7 @@ Thirteen modules. The discipline is not persuasion — it is qualifying, diagnos
 
 **Purpose.** Name a number or a basis, and hold it.
 
-**Knowledge.** Three honest states: a fixed price, a starting price with what moves it, or a quote built from scope. What is not honest is silence dressed up as "every project is different" when a price list exists. The quote rule for on-enquiry work, from the Owner Decisions: tools × months + hours × rate + 30% buffer, margin on top.
+**Knowledge.** Three honest states: a fixed price, a starting price with what moves it, or a quote built from scope. What is not honest is silence dressed up as "every project is different" when a price list exists. The quote rule for on-enquiry work, from the Owner Decisions: **"price range shown; exact price by direct contact."** The earlier hours × rate formula is **withdrawn** — the hourly rate no longer exists (ruling 15).
 
 **Steps.**
 1. State the number or the basis.
@@ -444,5 +444,5 @@ Core A §5, §7, §8, §9 (owner's). Addendum A (owner's). Course 06 M10–M11 (
 
 1. **Deposit** — at least 30%, preferably 50% before work, against the 40/40/20 split in the Offers Master. M5 must not state a deposit until the owner resolves it.
 2. **Revisions** — pending owner. M9 trades revision count, so the default is unknown.
-3. **Client hourly rate** — pending owner. The quote rule cannot be applied without it.
+3. **The hourly rate is removed** (Owner Decisions ruling 15). The quote rule now reads **"price range shown; exact price by direct contact."** No rate is stated and none is calculated.
 4. No enquiry log exists yet, so M13 is taught and not demonstrated — **unverified**.

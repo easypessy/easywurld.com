@@ -4,7 +4,7 @@
 **Version:** EW-C12-1226-A
 **Date:** 26 December 2026
 **Owner:** Shocker
-**Status:** DRAFT — twelve modules written, not approved
+**Status:** **APPROVED** by the owner on 26 December 2026 (Owner Decisions ruling 16) — twelve modules, open to further amendment
 **Depends on:** Core A · Brand Profile · Addendum B Part 3 (design) · Course 06 (copy) · Course 09 (production)
 **Prerequisites:** None. This is the foundation course others cite.
 **Type:** Cross-cutting. Never sold alone — it is what makes Courses 02, 03, 05, 06 and 09 land.

@@ -478,4 +478,4 @@ Course 06 (owner's). Addendum A (owner's). Course 02 web design (owner's). Acade
 2. The five-second test needs five real readers — **unverified** until run.
 3. ARCON registration status affects what advertising claims a landing page may carry. Easywurld is **not registered** as of 26 Dec 2026, so paid-advertising claims stay off pages and the paid-ads offer stays on hold.
 4. **Deposit terms:** M11 must not state a deposit figure until the conflict between "at least 30%, preferably 50% before work starts" and the 40/40/20 split in the Offers Master is resolved. The Offers Master is unchanged.
-5. **Pending owner, do not guess:** the ads fee, revisions, the client hourly rate.
+5. **Open, do not guess:** the ads fee and revisions. **The hourly rate is removed** (Owner Decisions ruling 15): **"price range shown; exact price by direct contact."**

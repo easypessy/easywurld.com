@@ -168,7 +168,7 @@ Depth standard (unchanged): a module is complete only when a beginner can do the
 7. Status header on every file, as at the top of this one.
 8. Every psychological principle carries a definition, an application, its limits and its ethical check. The disclosure test in Addendum A gates all persuasion.
 9. Anything that cannot be checked is marked unverified, in the same sentence, every time.
-10. Source hygiene: a principle may be learned from any source; its text may not be copied. Licence check before reuse. The elephchild@gmail.com course material and the Sugarman book are principle-only sources.
+10. Source hygiene: a principle may be learned from any source; its text may not be copied. The elephchild@gmail.com course **may now be used — permission given by its owner, 26 Dec 2026 — except his client stories, which may not be quoted, adapted or republished** (Owner Decisions ruling 14). The Sugarman book remains principle-only.
 
 ---
 

@@ -464,7 +464,7 @@ Core A (owner's), Brand Profile, Offers Master, Course 12, Course 03, Course 06 
 ## Open
 
 1. **Fonts pending owner confirmation** — Lora headings, Inter body. The live site is Inter throughout.
-2. **Revisions and the client hourly rate are pending owner** — M13 must not quote either.
+2. **Revisions are open.** **The hourly rate is removed** (Owner Decisions ruling 15): where a price is needed it reads **"price range shown; exact price by direct contact."** M13 quotes no rate.
 3. **Hosting and maintenance costs are not in any file** — M12 states the rule but cannot state figures until the owner sets them.
 4. **Course 13 (search visibility) overlaps M8.** M8 is set-up inside a build; Course 13 is ongoing work sold separately. The split becomes urgent only when SEO is priced as its own service.
 5. The five-second and one-tap tests have not been run — **unverified**.

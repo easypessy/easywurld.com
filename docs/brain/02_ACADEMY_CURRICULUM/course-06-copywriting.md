@@ -723,13 +723,13 @@ Anything invented anywhere fails the whole test. That single rule matters more t
 
 ## Sources for this course
 
-Course 06 playbook and Library 06 (owner's). Addendum A and Addendum B (owner's drafts). Schwartz, Dry, Ogilvy, Cialdini, McKee, Miller — principles only, no text copied. The elephchild@gmail.com course and Sugarman's handbook: principle-only, licence review before any reuse. See `10_RESEARCH_AND_UPDATES/source_register.md`.
+Course 06 playbook and Library 06 (owner's). Addendum A and Addendum B (**approved**, Owner Decisions ruling 13). Schwartz, Dry, Ogilvy, Cialdini, McKee, Miller — principles only, no text copied. The elephchild@gmail.com course: **permission given by its owner; usable except his client stories, which may not be quoted, adapted or republished** (ruling 14). Sugarman's handbook: principle-only. See `10_RESEARCH_AND_UPDATES/source_register.md`.
 
 ## Open
 
 1. Business facts still missing: price or range, delivery areas and fee, notice periods, payment route, and what each service includes and excludes.
 2. **Cake material removed.** Easywurld does not sell cakes (Owner Decisions, 26 Dec 2026). Any cake reference in an earlier draft of this course is withdrawn.
 3. **Deposit:** at least 30%, preferably 50% before work starts. This **conflicts with the 40/40/20 split in the Offers Master**, which is unchanged. Flagged for the owner; M6 and M11 must not quote a deposit until the conflict is resolved.
-4. **Pending owner, do not guess:** revisions, the ads fee, the client hourly rate, the payment route.
-5. Addendum B: approved subject to the pending Part 2 edits. M13 depends on it — flagged, not final.
+4. **Open, do not guess:** revisions, the ads fee, the payment route. **The hourly rate is removed** (Owner Decisions ruling 15): **"price range shown; exact price by direct contact."**
+5. **Addendum A: approved. Addendum B: approved** (Owner Decisions ruling 13). This closes the earlier "conditional" status. The length rule from ruling 2 still governs the Part 2 text.
 6. The five-second test in M5 needs five real readers. Not yet run — **unverified**.
