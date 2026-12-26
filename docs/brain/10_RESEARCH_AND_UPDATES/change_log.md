@@ -130,6 +130,17 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 (shipped) — Site v2 "The Ledger" is live in the build
+
+Approved from the Drive PDF, then built. **`npm run build` clean · `tsc --noEmit` clean · 60/60 tests pass.**
+
+- **Palette replaced.** Paper `#FBFAF7`, one ink `#14170F`, one green `#1F4A3F`. **The terracotta accent is removed** — it was competing with the action. Contrast measured: ink 17.36:1, ink-2 10.86:1, muted 5.82:1, green 8.54:1, white on green 9.96:1.
+- **New hero** (`data-ledger`): asymmetric — type left, "The record" card right, answering Price / Start / Builder, with the seven services listed inside it. The old centred hero is superseded but its CSS is untouched, because other rules depend on it.
+- **New mark:** three rules and a full stop in a rounded square — a ledger line that ends. Vector (`mark-ledger.svg`, `mark-ledger-light.svg`), plus regenerated `icon-32/180/512.png` and a new `og.png` (1200×630) drawn from the same geometry.
+- **Foundation changes:** buttons no longer lift on hover (state changes colour, not position); focus ring is 2 px at 3 px offset; labels set in JetBrains Mono; every transition respects `prefers-reduced-motion`.
+- **Nothing was deleted.** The old logo PNGs and WebP marks stay on disk, used nowhere, so the change is reversible.
+- **Not done here:** nobody has looked at the rendered page. There is no browser in this environment — the verification is build, types, tests and a served-HTML check. **The visual verdict is the owner's.**
+
 ## 26 December 2026 (night) — Site v2 direction, and twelve more repositories
 
 **`07_CASE_STUDIES/easywurld-site-v2-the-ledger.pdf`** — 8 pages, 42 KB, vector. Direction "The Ledger". **Uploaded to Drive for inspection. Nothing pushed to GitHub.**

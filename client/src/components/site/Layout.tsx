@@ -165,18 +165,15 @@ function Header() {
     <header className="hdr">
       <div className="wrap hdr-in">
         <Link href="/" className="logo" aria-label="Easywurld — home">
-          <picture>
-            <source srcSet="/brand/mark-256.webp" type="image/webp" />
-            <img
-              src="/brand/mark.png"
-              alt=""
-              className="logo-mark"
-              width={44}
-              height={44}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+          <img
+            src="/brand/mark-ledger.svg"
+            alt=""
+            className="logo-mark"
+            width={40}
+            height={40}
+            fetchPriority="high"
+            decoding="async"
+          />
           <span>
             {BRAND.name.toUpperCase()}
             <small>{BRAND.slogan.toUpperCase()}</small>
@@ -222,18 +219,15 @@ function Footer() {
         <div className="ftr-grid">
           <div>
             <div className="logo" style={{ color: "var(--paper)" }}>
-              <picture>
-                <source srcSet="/brand/mark-light-128.webp" type="image/webp" />
-                <img
-                  src="/brand/mark-light.png"
-                  alt=""
-                  className="logo-mark"
-                  width={46}
-                  height={46}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <img
+                src="/brand/mark-ledger-light.svg"
+                alt=""
+                className="logo-mark"
+                width={42}
+                height={42}
+                loading="lazy"
+                decoding="async"
+              />
               <span>
                 {BRAND.name.toUpperCase()}
                 <small style={{ color: "#9FB3A6" }}>

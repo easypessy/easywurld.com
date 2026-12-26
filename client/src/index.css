@@ -89,22 +89,26 @@
    ============================================================ */
 
 :root {
-  /* surface */
-  --paper: #fbf9f4;
-  --cream: #fbe7c5; /* brand beige — main page background */
-  --beige: #f1ebdf;
-  --beige-2: #e7decb;
+  /* ---------- The Ledger: site v2 palette ----------
+     Paper, one ink, one green. The terracotta is gone on purpose: a second
+     accent competes with the only place a reader should look.
+     Contrast, measured on paper #fbfaf7 — ink 17.36:1, ink-2 10.86:1,
+     muted 5.82:1, green 8.54:1, white on green 9.96:1. All above AA. */
+  --paper: #ffffff;
+  --cream: #fbfaf7; /* page */
+  --beige: #edf1ee; /* the wash: ledger cards, quiet panels */
+  --beige-2: #e3e7e2;
   --white: #ffffff;
   /* ink */
   --ink: #14170f;
-  --ink-2: #3d4438;
-  --muted: #5f6659;
-  /* brand greens — the documented Easywurld palette */
-  --green: #144d3c;
-  --green-deep: #0a4937;
+  --ink-2: #33372f;
+  --muted: #66625a;
+  /* one green, three depths of it */
+  --green: #1f4a3f;
+  --green-deep: #16382f;
   --green-2: #35604c;
-  --accent: #9e4e2c; /* warm terracotta — 5.58:1 on paper, 4.94:1 on beige, AA */
-  --line: #dbd3c4;
+  --accent: #1f4a3f; /* was terracotta — now the same green, one accent only */
+  --line: #e3dfd6;
 
   --fh: "Lora", "Fraunces", Georgia, "Times New Roman", serif;
   --fb: "Inter", system-ui, -apple-system, sans-serif;
@@ -194,9 +198,9 @@ p {
 
 /* focus — visible, never removed */
 :focus-visible {
-  outline: 2.5px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 /* ---------- layout ---------- */
@@ -250,7 +254,7 @@ section {
   gap: 12px;
   padding: 14px 22px;
   border: 1px solid var(--ink);
-  border-radius: 2px;
+  border-radius: 3px;
   font-size: var(--t-sm);
   font-weight: 600;
   background: transparent;
@@ -261,7 +265,7 @@ section {
     transform 0.18s var(--ease);
 }
 .btn:hover {
-  transform: translateY(-2px);
+  background: var(--beige);
 }
 .btn-solid {
   background: var(--green);
@@ -269,8 +273,8 @@ section {
   color: var(--paper);
 }
 .btn-solid:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--green-deep);
+  border-color: var(--green-deep);
 }
 .btn-ghost:hover {
   background: var(--ink);
@@ -316,8 +320,8 @@ section {
 .logo {
   font-family: var(--fh);
   font-weight: 700;
-  font-size: 1.32rem;
-  letter-spacing: -0.03em;
+  font-size: 1.26rem;
+  letter-spacing: -0.028em;
   line-height: 1;
   color: var(--green-deep);
   display: inline-flex;
@@ -2106,5 +2110,171 @@ img {
   .svc-short,
   .svc-items {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   THE LEDGER — site v2 layer
+   Appended, so every page above inherits the new type and colour without a
+   rewrite. New surfaces only; the old rules stay where other pages use them.
+   ========================================================================== */
+
+/* labels read as data, not decoration */
+.eyebrow {
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* the running head: a number, then a hairline across the page */
+.sec-rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* ---------- hero, v2: asymmetric, with the ledger card ---------- */
+.home-hero[data-ledger] {
+  display: block;
+  min-height: 0;
+  padding-block: clamp(26px, 4.4vw, 56px) clamp(34px, 5.4vw, 76px);
+}
+.home-hero[data-ledger] .home-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 3.4vw, 48px);
+  margin-inline: 5vw;
+  align-content: start;
+}
+@media (min-width: 980px) {
+  .home-hero[data-ledger] .home-hero-in {
+    grid-template-columns: minmax(0, 1.52fr) minmax(290px, 0.88fr);
+    align-items: start;
+  }
+}
+.home-hero[data-ledger] .home-hero-title {
+  font-size: clamp(2.35rem, 6.1vw, 5.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--green-deep);
+  margin: 14px 0 0;
+}
+.hero-lead {
+  margin: 22px 0 0;
+  max-width: 36ch;
+  color: var(--ink-2);
+  font-size: clamp(1.02rem, 1.5vw, 1.32rem);
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+.hero-actions .btn {
+  padding: 16px 26px;
+  font-size: var(--t-base);
+}
+.hero-fine {
+  margin: clamp(22px, 3vw, 30px) 0 0;
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* the card: a top rule, a label, three rows — a record, not a widget */
+.ledger-card {
+  background: var(--beige);
+  border-top: 3px solid var(--green);
+  padding: 24px 24px 22px;
+}
+.ledger-card > .eyebrow {
+  margin: 0 0 4px;
+}
+.ledger-card dl {
+  margin: 10px 0 0;
+}
+.ledger-card dl > div {
+  padding: 15px 0;
+  border-top: 1px solid color-mix(in srgb, var(--green) 17%, transparent);
+}
+.ledger-card dl > div:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+.ledger-card dt {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 7px;
+}
+.ledger-card dd {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 30ch;
+}
+.ledger-does {
+  margin-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--green) 17%, transparent);
+  padding-top: 15px;
+}
+.ledger-does > p {
+  margin: 0;
+  font-family: var(--fb);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.ledger-does ul {
+  list-style: none;
+  margin: 9px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+}
+.ledger-does a {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color 0.12s var(--ease), border-color 0.12s var(--ease);
+}
+.ledger-does a:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* the marquee stays, but it stops shouting */
+.marquee {
+  opacity: 0.62;
+  font-family: var(--fm);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* motion: one reveal, 180ms, and it is gone if the reader asked for less */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .textlink,
+  .ledger-does a {
+    transition: none !important;
+  }
+  .home-hero[data-ledger] *,
+  .ledger-card * {
+    animation: none !important;
   }
 }
