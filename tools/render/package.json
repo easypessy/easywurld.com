@@ -1,0 +1,22 @@
+{
+  "name": "render",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/lora": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@sparticuz/chromium": "^131.0.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.6.82",
+    "puppeteer-core": "^23.11.1"
+  }
+}

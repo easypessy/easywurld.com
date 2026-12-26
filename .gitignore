@@ -101,3 +101,7 @@ temp/
 
 # Webdev artifacts
 .webdev/
+
+# design render scratch (regenerable)
+tools/render/node_modules
+tools/render/preview
