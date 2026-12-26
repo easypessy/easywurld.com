@@ -130,6 +130,20 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 — Tooling layer added (six repositories)
+
+`12_TOOLS_AND_SKILLS/README.md` created — **EW-TOOL-1226-A**. Six repositories downloaded to `tools/vendor/`, licences retained, star counts dated.
+
+- **Found and verified:** `microsoft/playwright-mcp` (Apache-2.0) · `21st-dev/magic-mcp` (ISC) · `nextlevelbuilder/ui-ux-pro-max-skill` (MIT) · `vercel-labs/web-interface-guidelines` (MIT) · `emilkowalski/skills` (MIT — the "Emil Kolawski design skill", spelling corrected to Kowalski) · `marcosmodly/marketing-skill` (MIT).
+- **Not found:** "marketing counsel" — no repository matches. Recorded as NOT FOUND rather than guessed.
+- **Not downloaded, offered:** `alirezarezvani/claude-skills` (~31.7k, MIT). Large and general; awaiting a decision.
+- **Guardrails written in:** no tool may produce evidence, decide strategy, or bypass the six gates. The word "AI" still appears only in The Everyday AI Prompt Desk (ruling 3); the set is called "the toolkit" in public.
+- **Pruned to keep the repo light:** `.git` from all six, and `marketing-skill/media/` (107 MB). No text lost. Restore commands in the index.
+- **Source register rows 18–23 added.** Routing map gained §7A — the tooling layer.
+- **Honest limit recorded:** none of the six has been run yet. Downloaded and read is not tested.
+
+`12_TOOLS_AND_SKILLS/video-01-six-tools.md` created — **EW-VID-1226-A**. 50-second vertical script, eight beats, shot list, captions, description, and the gate check that blocks it at verification until the WhatsApp number is confirmed. **Script only: no video can be rendered in this environment.**
+
 ## 26 December 2026 — Academy complete: Courses 07, 10, 11, Core B, routing map, first test
 
 **The 14-course structure is now fully written** — 2 core files plus 14 courses, **186 modules**.

@@ -105,3 +105,8 @@ temp/
 # design render scratch (regenerable)
 tools/render/node_modules
 tools/render/preview
+
+# Downloaded third-party tool sources and the packaged copy — see docs/brain/12_TOOLS_AND_SKILLS/README.md
+# Kept out of git: 43 MB, 1,200 files, restore commands in the index. Durable copy on Drive.
+tools/vendor/
+tools/*.tar.gz

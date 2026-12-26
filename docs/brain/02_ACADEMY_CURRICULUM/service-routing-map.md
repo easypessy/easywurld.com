@@ -202,6 +202,21 @@ This is the route for the normal Lagos brief: two sentences, a logo, a deadline.
 
 ---
 
+## 7A. The tooling layer — six tools under the routes
+
+The courses decide what is right; these decide how it gets built. Full detail, licences and guardrails: `12_TOOLS_AND_SKILLS/README.md`.
+
+| Tool | Where it plugs in | What it may never do |
+|---|---|---|
+| Playwright MCP | Course 11 M7 verification; every link opened, every number called | Replace the six-gate sign-off |
+| Magic MCP (21st.dev) | Component build speed (routes 4.1, 4.2) | Decide a style — Course 12 rules |
+| UI UX Pro Max | Thin-brief layout (Course 11 M10) | Choose the audience or the offer |
+| Web Interface Guidelines | The pre-gate checklist (keyboard, focus, motion, layout shift) | Be skipped because the page "looks fine" |
+| Emil Kowalski's skills | Motion restraint; `remove-animations` is a design decision | Add motion for its own sake |
+| Marketing Skills plugin | Draft volume, research structure (routes 4.4, 4.13) | Produce a fact, a testimonial or a result |
+
+**The rule that governs the layer:** a tool may speed a step; it may never move a step, and it may never produce evidence.
+
 ## 8. How the classification is extended
 
 A new service is added by answering four questions, in writing, before it is sold:

@@ -21,6 +21,12 @@
 | 15 | ARCON advertising requirements | Regulator | Not fetched | **UNVERIFIED.** Must be confirmed from ARCON's own current documentation before any client advertising work. No fee or penalty figure is quoted anywhere. | Course 08 M12 only |
 | 16 | Core Web Vitals thresholds | Google Search Central / web.dev | Checked 26 Dec 2026 | **VERIFIED.** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, at the 75th percentile of CrUX field data; unchanged since March 2024. Chrome 151 (28 Jul 2026) added soft-navigation measurement. | Course 02 M10 |
 | 17 | WCAG 2.1 level AA | W3C public standard | Checked 26 Dec 2026 | **VERIFIED.** 4.5:1 contrast for normal text, 3:1 for large text. | Course 02 M11, Course 12 M2 |
+| 18 | Playwright MCP (browser automation server) | Third-party, Microsoft | GitHub, downloaded to `tools/vendor/playwright-mcp` | **Apache-2.0. Notices retained.** Official Microsoft MCP server. Used to verify links and numbers before publication (Course 11 M7). | Verification and publication gate |
+| 19 | Magic MCP (21st.dev component server) | Third-party, 21st.dev | GitHub, `tools/vendor/magic-mcp` | **ISC. Licence retained.** Component generation. May speed a build; may not decide a style (Course 12). | UI components, fast |
+| 20 | UI UX Pro Max skill | Third-party, Next Level Builder | GitHub, `tools/vendor/ui-ux-pro-max-skill` | **MIT. Licence retained.** Design intelligence across stacks. Supports Course 11 M10 (thin brief). Cannot choose an audience. | Layout and design references |
+| 21 | Web Interface Guidelines | Third-party, Vercel Labs | GitHub, `tools/vendor/web-interface-guidelines` | **MIT. Licence retained.** Living interface checklist: keyboard, focus, motion, layout stability. Becomes the pre-gate checklist. | Course 02, 03, 12 checks |
+| 22 | Skills for Designers and Engineers (Emil Kowalski) | Third-party, Emil Kowalski | GitHub, `tools/vendor/skills` | **MIT. Licence retained.** Motion and interaction skills incl. `learn-taste`, `remove-animations`, `fix-layout-shift`. Restraint discipline for Course 12. | Animation and interaction quality |
+| 23 | Marketing Skills (Claude Code plugin) | Third-party, marcosmodly | GitHub, `tools/vendor/marketing-skill` | **MIT. Licence retained. `media/` pruned (107 MB), no text lost.** Draft volume and research structure only — every output verified before use (Course 11 M4, Course 10 M11). | Draft and research support |
 
 ## Rules
 
