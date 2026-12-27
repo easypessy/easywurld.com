@@ -217,7 +217,7 @@ function phoneShell(page, x, yTop, draw) {
     T(p, "What this is, and what it is not.", M, 118, { font: F.headSemi, size: 46 });
     const left = [
       ["What it is", "The look, the copy and the order of every page, at two widths. If a page here is wrong, say which number and I change it."],
-      ["What it is not", "Not a screenshot. Not a deployment. The layout sits on a branch; the server still runs revision one of Home. Nothing here is live until you name a date."],
+      ["What it is not", "Not a screenshot: it is a drawn specification of a build that now exists. That build went to main and to easywurld.com.ng on 27 December 2026, in commit d1c2110."],
       ["Why draw it", "You said the PDF is the only way you can preview. So the PDF is the deliverable, and the build follows it — not the other way round."],
     ];
     let y = 210;
@@ -240,7 +240,7 @@ function phoneShell(page, x, yTop, draw) {
       ry += 152;
     });
     rule(p, M, 690, PW - M * 2);
-    T(p, "Pages 3–14 are the pages, desktop and phone. Page 15 is the audit. Pages 16 and 17 are the two things added to make it stick. Page 18 is the motion. Page 19 is what you are approving.", M, 706, { size: 12, color: C.muted, maxW: 1120 });
+    T(p, "Pages 3–14 are the pages, desktop and phone. Page 15 is the audit. Pages 16 and 17 are the two things added to make it stick, 18 is the motion, 19 is all forty-nine projects named. Page 20 is what you are approving.", M, 706, { size: 12, color: C.muted, maxW: 1120 });
     pageFoot(p, "Easywurld · the whole site", 2);
   }
 
@@ -657,7 +657,7 @@ function phoneShell(page, x, yTop, draw) {
     const p = newPage(pdf);
     eyebrow(p, "TEST-003 · the gate", M, 92);
     T(p, "What the audit found.", M, 118, { font: F.headSemi, size: 46 });
-    T(p, "Run against the live build on 26 December 2026. Eleven automated checks, ten routes, eight assets. What needed a browser is listed as unverified, not passed.", M, 186, { size: 14, color: C.muted, maxW: 1100, lh: 22 });
+    T(p, "Run on 27 December 2026 against the build that shipped in commit d1c2110. Eleven automated checks, ten routes, eight assets. What needed a browser is listed as unverified, not passed.", M, 186, { size: 14, color: C.muted, maxW: 1100, lh: 22 });
 
     const results = [
       ["Focus is never removed", "2 px ring, 3 px offset"],
@@ -846,7 +846,80 @@ function phoneShell(page, x, yTop, draw) {
     pageFoot(p, "Easywurld · the motion", 18);
   }
 
-  /* ---------------------------- 19 Decisions ---------------------------- */
+  /* ---------------------------- 19 The portfolio ---------------------------- */
+  {
+    const p = newPage(pdf, C.paper);
+    eyebrow(p, "The portfolio · all forty-nine", M, 92);
+    T(p, "Forty-nine examples. Every one opens.", M, 118, { font: F.headSemi, size: 40 });
+    T(p, "Seven categories, seven examples each. Every name below is a page of its own — /projects/<slug> — with the problem, the choice we made, what we built and what we would change, plus a link through to the working build. All forty-nine are in the sitemap, and a test opens every one of them in turn before this ships.", M, 176, { size: 12.5, color: C.muted, maxW: 1150, lh: 19 });
+
+    const rows = [
+      [1, "Northline Atelier", "Web"],
+      [2, "Morrow House", "Web"],
+      [3, "Cedar & Co. Advisory", "Web"],
+      [4, "Fieldstone Build", "Web"],
+      [5, "Luma Skin Studio", "Web"],
+      [6, "Open Door Learning", "Web"],
+      [7, "Harbour & Home", "Web"],
+      [8, "The Sunday Table", "Landing"],
+      [9, "Quiet Hours", "Landing"],
+      [10, "Atlas CRM", "Landing"],
+      [11, "Brightline Course Launch", "Landing"],
+      [12, "Homebase Workshop", "Landing"],
+      [13, "Aster Property", "Landing"],
+      [14, "First Step Finance", "Landing"],
+      [15, "After-hours Reception", "Systems"],
+      [16, "Market Lane Assistant", "Systems"],
+      [17, "EstateFlow Lead Desk", "Systems"],
+      [18, "BookFlow Appointments", "Systems"],
+      [19, "VendorReply", "Systems"],
+      [20, "Carepath Internal Desk", "Systems"],
+      [21, "Follow-up Loop", "Systems"],
+      [22, "Sol Club", "Social"],
+      [23, "Pulse Method", "Social"],
+      [24, "Morrow House Social", "Social"],
+      [25, "Oakline Properties", "Social"],
+      [26, "Little Lantern", "Social"],
+      [27, "Studio Common", "Social"],
+      [28, "Good Harvest", "Social"],
+      [29, "Local First", "Marketing"],
+      [30, "Aster Launch Campaign", "Marketing"],
+      [31, "Mina Audience Map", "Marketing"],
+      [32, "Civic Clarity", "Marketing"],
+      [33, "Table Season", "Marketing"],
+      [34, "Good Form Funnel", "Marketing"],
+      [35, "Open Door Enrolment", "Marketing"],
+      [36, "The Clear Homepage", "Copy"],
+      [37, "Morrow Menu Voice", "Copy"],
+      [38, "Northline Product Edit", "Copy"],
+      [39, "Carepath Service Pages", "Copy"],
+      [40, "Brightline Email Series", "Copy"],
+      [41, "Buildwise About", "Copy"],
+      [42, "Quiet Hours FAQ", "Copy"],
+      [43, "Field Notes Report", "Reports"],
+      [44, "Civic Proposal", "Reports"],
+      [45, "Open Door Enrolment Deck", "Reports"],
+      [46, "Aster Market Brief", "Reports"],
+      [47, "Good Harvest Season Plan", "Reports"],
+      [48, "Northline Lookbook", "Reports"],
+      [49, "Buildwise Project Report", "Reports"]
+    ];
+    const colx = [96, 528, 960];
+    rows.forEach(([n, title, cat], i) => {
+      const c = Math.floor(i / 17);
+      const y = 258 + (i % 17) * 33;
+      rule(p, colx[c], y, 384);
+      T(p, String(n).padStart(2, "0"), colx[c], y + 8, { font: F.bodySemi, size: 7.5, color: C.green });
+      T(p, title, colx[c] + 24, y + 5, { font: F.bodySemi, size: 8.5, maxW: 250 });
+      T(p, cat, colx[c] + 292, y + 7, { size: 7.5, color: C.faint });
+    });
+
+    rule(p, M, 836, PW - M * 2);
+    T(p, "Web design 7 · Landing pages 7 · Business systems 7 · Social media 7 · Digital marketing 7 · Copywriting 7 · Reports & decks 7 — 49 in all, 49 live builds, 49 entries in the sitemap.", M, 850, { size: 10.5, color: C.muted, maxW: 1150 });
+    pageFoot(p, "Easywurld · the portfolio", 19);
+  }
+
+  /* ---------------------------- 20 Decisions ---------------------------- */
   {
     const p = newPage(pdf);
     eyebrow(p, "Decisions", M, 92);
@@ -867,12 +940,11 @@ function phoneShell(page, x, yTop, draw) {
 
     rule(p, M, 428, PW - M * 2);
     T(p, "Closed since the last revision", M, 444, { font: F.bodySemi, size: 13, color: C.green });
-    T(p, "The WhatsApp number. Confirmed: 0905 069 0837 is the line that answers, so every button on the site now leads somewhere real.", M + 300, 444, { size: 12.5, color: C.ink2, maxW: 800, lh: 19 });
+    T(p, "The WhatsApp number: 0905 069 0837 is the line that answers, so every button leads somewhere real. And the go-live date: the site was merged and deployed to easywurld.com.ng on 27 December 2026, commit d1c2110.", M + 300, 444, { size: 12.5, color: C.ink2, maxW: 800, lh: 19 });
 
     rule(p, M, 486, PW - M * 2);
     T(p, "Still blocked — this document cannot decide these", M, 502, { font: F.bodySemi, size: 14, color: C.reject });
     const blocked = [
-      ["The go-live date", "The layout is on the branch, not on the server. Nothing deploys until you name a date."],
       ["Client-held logins", "Promised in copy on Services. The promise is only keepable if handover is done in the client's name."],
       ["The second gate signer", "One person can sign a page off. That is not a gate, it is a habit."],
     ];
@@ -884,9 +956,9 @@ function phoneShell(page, x, yTop, draw) {
     });
 
     rule(p, M, 792, PW - M * 2);
-    T(p, "Nothing here is live. The brand colour, logo and fonts were not touched. The ₦ sign now has its own one-glyph font, because the typefaces had none and the price was printing without it.", M, 808, { size: 12, color: C.muted, maxW: 1180, lh: 18 });
-    T(p, "Say which page numbers are wrong. I rebuild those before anything is deployed.", M, 850, { size: 13, color: C.ink, maxW: 1180 });
-    pageFoot(p, "Easywurld · decisions", 19);
+    T(p, "This is live now: easywurld.com.ng, 49 project pages, 9 offers, 67 sitemap entries. The brand colour, logo and fonts were not touched. The ₦ sign has its own one-glyph font, because the typefaces had none and the price had been printing without it.", M, 808, { size: 12, color: C.muted, maxW: 1180, lh: 18 });
+    T(p, "If a page is wrong, say which number and I rebuild it. Shipping does not make a page right; it only makes it yours.", M, 850, { size: 13, color: C.ink, maxW: 1180 });
+    pageFoot(p, "Easywurld · decisions", 20);
   }
 
   const bytes = await pdf.save();

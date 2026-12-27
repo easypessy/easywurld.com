@@ -130,6 +130,20 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 27 December 2026 — shipped to easywurld.com.ng
+
+**Owner: "I approved everything … move the portfolio … all the 49 … each of them should be able to open like the old one … send it to the main site."**
+
+**Deployed.** Pull request #25 merged to `main` (merge commit `d1c2110`); Vercel built it as `dpl_Ctu1nkEP5eZ1em2hDFugWjfzJSg7`, state READY, promoted to production. Production aliases: **easywurld.com.ng**, www.easywurld.com.ng. Build: 381 kB JS, 122 kB gzipped.
+
+**The portfolio is whole.** 49 projects, 7 in each of the 7 categories, every one with a live build link and a screenshot. New test `client/src/pages/portfolio.test.tsx` renders **all 49 case-study routes**, one at a time, and asserts each returns its own title, its challenge text, its live-build link and the honest line — plus that the index links all 49 slugs and a bad slug lands on not-found rather than a blank page. Sitemap: 9 static + 9 offers + 49 projects = 67 URLs.
+
+**Could not verify from this sandbox:** outbound requests to easywurld.com.ng and the Vercel alias are blocked here, so the proof of a live site is Vercel's own deployment state (READY, PROMOTED, alias assigned), not a fetch of the page. The first thing to do on a phone is open the site and press one project card.
+
+**Still open, and only the owner can close them:** client-held logins (promised in the Services copy — the promise is only keepable if handover is done in the client's name), and a second person who can sign a page off.
+
+**Verified:** `tsc` clean · **76/76 tests** · build clean · **TEST-003 11/11** · sitemap 67 · deck 20 pages.
+
 ## 27 December 2026 — motion, and the marquee that should never have been there
 
 **Owner: "add some animation also."** Done, and it turned up an old lie in the process.
