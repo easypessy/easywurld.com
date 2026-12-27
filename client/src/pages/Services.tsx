@@ -9,6 +9,8 @@ import {
   svcSlug,
 } from "@/data/content";
 import { Seo, Reveal, JsonLd, breadcrumbs } from "@/components/site/Layout";
+import HonestLine from "@/components/site/HonestLine";
+import Docket from "@/components/site/Docket";
 
 const { seo, eyebrow, title, lead, inShort, detail, faq, pricing } =
   SERVICES_PAGE;
@@ -38,6 +40,7 @@ export default function Services() {
           <Reveal>
             <p className="eyebrow">{eyebrow}</p>
             <h1 style={{ maxWidth: "18ch" }}>{title}</h1>
+            <HonestLine>If you do not need us yet, we will say so.</HonestLine>
             <p className="lead" style={{ maxWidth: "54ch", marginTop: 18 }}>
               {lead}
             </p>
@@ -229,6 +232,18 @@ export default function Services() {
               {pricing.cta}
             </a>
           </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Docket
+            no="02"
+            line="Seven services, written the same way: what it is, whether it is for you, what you get."
+            held="All seven, each with its own block and the questions people ask."
+            next="Tell us the job in one message. If we are wrong for it, the reply says so."
+            terms="Websites: a written scope and a price before anything starts · No hourly rate · No retainer you cannot leave"
+          />
         </div>
       </section>
     </>

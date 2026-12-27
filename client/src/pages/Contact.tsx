@@ -4,6 +4,8 @@ import { CATEGORIES } from "@/data";
 import { BRAND, CONTACT_PAGE } from "@/data/content";
 import { Seo, Reveal, JsonLd, breadcrumbs } from "@/components/site/Layout";
 import LeadForm from "@/components/site/LeadForm";
+import HonestLine from "@/components/site/HonestLine";
+import Docket from "@/components/site/Docket";
 
 const {
   seo,
@@ -37,6 +39,7 @@ export default function Contact() {
           <Reveal>
             <p className="eyebrow">{eyebrow}</p>
             <h1 style={{ maxWidth: "14ch" }}>{title}</h1>
+            <HonestLine>One message is enough to start. No call required.</HonestLine>
             <p className="lead" style={{ maxWidth: "50ch", marginTop: 16 }}>
               {lead}
             </p>
@@ -148,6 +151,18 @@ export default function Contact() {
               </p>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Docket
+            no="06"
+            line="One message is enough. A written reply comes back, not a sales call."
+            held="The ways to reach us, and the four things we need to know."
+            next="Send it. If we are wrong for the job, the reply says so plainly."
+            terms="0905 069 0837 · info@easywurld.com.ng · Monday to Saturday, 09:00–18:00 · No hourly rate"
+          />
         </div>
       </section>
     </>

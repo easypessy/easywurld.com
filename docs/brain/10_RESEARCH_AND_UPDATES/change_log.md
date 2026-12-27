@@ -1,0 +1,336 @@
+# Change Log
+
+Newest first. One entry per change, with the reason.
+
+## 26 December 2026 — Course 01 written; Customer Pain Intelligence Engine built
+
+- **Course 01 — Marketing Strategy**, 14 modules. EW-C01-1226-A. Published — `1vHWHHeDjMqODCWeXSwyYzZxpNltJQFoexQLduJ993BI`.
+  - M12 adopts the **Intelligence Loop** (LISTEN → DIAGNOSE → DECIDE → CREATE → CHECK → DISTRIBUTE → LEARN) from the Merged Curriculum Map as the standard cycle for every service.
+  - M14: only three reasons to change a strategy — evidence changed, assumption wrong, capacity overestimated. A competitor's move, a trend, a quiet month are not reasons.
+  - Three refusals at the top: no invented market data, no goal without a number and a date, no strategy that requires the business to become someone else.
+- **Customer Pain Intelligence Engine** built: `06_WORKFLOWS_AND_SOPS/customer-pain-intelligence-engine.md`. EW-PAIN-1226-A. Published to Core — `1aP7t6SMz7C5aUWKm-Erc5NYd_h1Qpp0OJtrUJcTy4Oc`.
+  - 32-field record schema, four evidence grades (OBSERVED / SOURCED / INFERRED / HYPOTHESIS), duplicate rules, append-only index, session report structure.
+  - **No session has been run and no index entries exist.** Stated in the document itself.
+  - Index template created: `07_CASE_STUDIES/pain-index-template.csv`, 32 columns verified against the schema.
+
+## 26 December 2026 — Course 06 extended to 20 modules (rev C)
+
+- **Course 06** went from 13 to **20 modules**. EW-C06-1226-C. Published — `16OZpozfAXV_GwgRLCl1aTHEmu5CNHhZ0ePn4h7ggrHc`.
+- Added M14–M20, covering ground the Academy's copywriting module lists but the first pass did not:
+  - **M14 Frameworks** — all eight (AIDA, PAS, BAB, FAB, 4Ps, QUEST, StoryBrand, JTBD) in a table with the condition under which each *fails*. The Academy's own requirement: understand when a framework is useful rather than forcing every piece into one.
+  - **M15 Sales pages** — length equals objection count. Long copy is not padded copy.
+  - **M16 Lead magnets** — must be complete and useful without a purchase.
+  - **M17 Email** — one follow-up, carried over as a stop rule.
+  - **M18 Objection copy** — answers placed one block *before* the doubt, which makes the FAQ redundant.
+  - **M19 The editing ladder** — structure, paragraph, sentence, word, mechanics. Proofreading is the last rung and never the first.
+  - **M20 Voice across clients** — five clients need five voice sheets, or they all sound like Easywurld.
+- Course test extended to nineteen requirements.
+
+## 26 December 2026 — Course 05 written
+
+- **Course 05 — Social Media Marketing**, 13 modules. EW-C05-1226-A. Published to Service modules.
+  - **M4 is the cadence ruling in its permanent home**: Easywurld's own pages may run 12 a day; client accounts 3–5 maximum; first post of the day is Easywurld's own. Course 09 M12 points here.
+  - **M7** answers complaints in public and never deletes a fair one. **M10** forbids holding a client's password, publishing a customer's private message, or using client work in a portfolio without permission.
+  - **M5** refuses to fix platform specifications: they must be checked on the platform, on the day, and are marked unverified until they are.
+  - Four refusals stated in the opening: bought followers, engagement pods, invented reach statistics, and any claim to know how the algorithm works.
+
+## 26 December 2026 — Courses 13 and 14 written
+
+- **Course 13 — Search Visibility and Answer Engines**, 12 modules. EW-C13-1226-A. Published — `1x0oaKENB6VdwNM5g8Rdw7nFuYrnbMhN8_EAB9IUIJxo`.
+  - M1 separates *invisible* from *unpersuasive* before any work is sold — the most common misfire in this service.
+  - M6 fails any bought review or incentive. M9 fails any bought link.
+  - M12 refuses the ranking guarantee in the scope note itself.
+  - No keyword volume, ranking or traffic figure is quoted: none has been checked for Lagos.
+- **Course 14 — Sales and Conversion Conversations**, 13 modules. EW-C14-1226-A. Published — `1Mb44LSSnFEkAts_xXjqWTCmThpfvGzKMDoGPhysyjYQ`.
+  - M1 requires naming what the buyer does *not* need.
+  - M6: reduce scope, never price. M9: no price cut without a matching scope cut. M10: one follow-up, ever. M11: no work before a written scope, price and start date.
+  - M5 carries the deposit conflict; the figure is not stated.
+
+## 26 December 2026 — Course 02 written; Core Web Vitals researched
+
+- **Course 02 — Web Design and Digital Presence** written, 13 modules. EW-C02-1226-A. Published to Service modules — `10PaFKcvjvnjDuWWXy8GqqvnpfJc2pBV1gYqjjwH1D64`.
+  - **M8 is SEO**, moved into Course 02 by the Owner Decisions and expanded with the answer-engine layer.
+  - **M10 carries researched figures.** Verified 26 Dec 2026 against Google Search Central and web.dev: **LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1**, measured at the 75th percentile on CrUX field data over a rolling 28-day window, mobile and desktop separately. Thresholds unchanged since March 2024 — several 2026 blogs claim otherwise and are wrong. INP replaced FID in March 2024; Chrome 151 (28 July 2026) added soft-navigation measurement for single-page sites. Supporting: FCP ≤ 1.8 s, TTFB ≤ 0.8 s.
+  - **M12 draws the scope line**: domain in the client's name, hosting and maintenance excluded unless priced, backups named. Core A §7 applied.
+- Research recorded in `source_register.md` row 16.
+
+## 26 December 2026 — Course 09 completed; Course 12 written
+
+- **Course 09** completed: M2–M7 and M9–M13 written, so all 13 modules exist. EW-C09-1226-B. No fixed length or slide count anywhere; 1080×1350, 1080×1920 and 9:16 retained as dimensions. Published to Service modules — `1OHhPycu3nVa6piKZh-zDDUfn-fWrX3eUxkgOB7P2nX4`. Supersedes the partial EW-C09-1226-A.
+  - M12 carries the owner's cadence ruling: Easywurld's own pages may run 12 a day; **client accounts 3–5 a day at most**; first post of each day is Easywurld's own page.
+  - M13 carries the five-line pre-flight: facts, permission, brand (including the no-"AI" rule), technical, message.
+- **Course 12 — Design Principles** written, 12 modules. EW-C12-1226-A. Published to Service modules.
+  - Ink colour discrepancy flagged: Brand Profile `#111111`, site `#14170f`.
+  - Fonts recorded as pending owner confirmation: Lora headings, Inter body.
+
+## 26 December 2026 — Published to Drive (6 documents)
+
+Owner instruction: *"publish but change the figures that i asked and then u publish it."*
+
+| Document | Folder | ID |
+|---|---|---|
+| AMENDMENT — Video Length and Slide Count | Core | `1yVjU_h5kw7j_dmngtLFsT2hchCTRzuBNShgKGe-DZs4` |
+| COURSE 08 Paid Advertising (offer on hold) | Service modules | `1Ryg8bqMGqvkQDDDyizsoOFyJ6hDpvy6HkuXk1N0eQvQ` |
+| COURSE 09 Carousel and Video (partial, M1 + M8) | Service modules | `16A_vhYdZ9vfoYpXESs5R31-hp5MDuVD0tKg8Wbgo34g` |
+| OUTLINE — Merged v2 **REV B**, 14 courses | Core | `1Gi03dlV1n0ZKhZ-81se9BcgELryG-1W7i9WI3kPPIbE` |
+| COURSE 06 Copywriting **rev B** | Service modules | `1FDvRgkfxnJpd4nSlOsLc9IoBUpMVTXJ51c-U7N5IMzQ` |
+| COURSE 03 Landing Pages **rev B** | Service modules | `1pzQOZCo5Pe_a4eCsWEHaF6jdskdxo4Fyo3GAQeJg` |
+
+**Owner rulings this turn:** Courses 13 (search visibility) and 14 (sales) **kept** — the outline stays at 14 courses + 2 core files. Payment route, ads fee and hourly rate left open at the owner's request.
+
+**Superseded in Drive (left in place, not trashed):** the earlier EW-C06-1226-A and EW-C03-1226-A copies, and OUTLINE EW-OUT-1226-A.
+
+## 26 December 2026 — Owner rulings applied; Course 08 and Course 09 written
+
+- **Course 08 — Paid Advertising** written (13 modules). **Offer marked ON HOLD** pending ARCON registration; the course continues. ARCON requirements marked unverified; no fee or penalty quoted.
+- **Course 09 — Carousel and Video Production** created as a **partial** file: M1 and M8 written to the new rule that **length and slide count are set by content and format**. All fixed figures withdrawn.
+- **Course 06** — M13 Addendum B status changed to *approved subject to pending edits*; cake material removed (Easywurld does not sell cakes); deposit conflict and pending-owner items recorded; "six slides" removed from M9 sources; link to Course 12 added.
+- **Course 03** — ARCON hold, deposit conflict and pending-owner items recorded; link to Course 12 added.
+- **Core A** — Appendix 1 marked EXCLUDED per ruling 10. Only sections 1–9 are used.
+- **Source register** — elephchild course reclassified as *learning source only*; three new sources added, including ARCON as UNVERIFIED.
+- **Merged outline** — revision block added: Course 12 is Design principles, Course 13 withdrawn (SEO inside Course 02 M8), Course 14 folded, paid-ads offer on hold. **Net: 12 courses + 2 core files.**
+- **Owner decisions record** created: `10_RESEARCH_AND_UPDATES/owner-decisions-26dec.md`.
+- **Nothing published.** No Drive write, no GitHub push, no site change, no price changed, no file moved, renamed, trashed or merged, per the owner's instruction.
+
+## 26 December 2026 — Course 03 written in full and published
+
+- `02_ACADEMY_CURRICULUM/course-03-landing-pages.md`: 13 modules, EW-C03-1226-A.
+- Published to Drive, **Service modules** — `199Fw2Ki5L5uLeXtTg4Sa5ROZcpTKnxri8ZiSLrwRhzA`
+  **Why:** second course in the approved build order (Phase 2). GitHub remains unavailable at the owner's instruction; Drive is the publish target.
+- 21 questions put to the owner in writing, covering money, cake-order terms, brand rulings, curriculum rulings and pace. Course 03 M11 and M12 cannot be completed without answers 1–4.
+
+## 26 December 2026 — Course 06 written in full; four documents published to Drive
+
+- `02_ACADEMY_CURRICULUM/course-06-copywriting.md` written: 13 modules in the full format, with assessment questions, competency tests, Lagos notes and source notes. Deliverable: EW-C06-1226-A.
+- Published to Drive, Easywurld Brain:
+  - Course 06 → **Service modules** — `1fuIZQDtSA4tXcXR8ckI0YELq_Uvawl9etUTH1k9fQEg`
+  - Core A Identity → **Core** — `1d4LykPBaHfvIlV7ET_4C4xiOy0QeLCKARUsmGw5HdiQ`
+  - Merged Outline v2 → **Core** — `1atO7D5EwSyUMqTDhzW9JkjfQaVroeIr9Moh6LXK_uXw`
+  - Solution as Proof → **Core** — `1XR1M3HtjTkzRJ71h6ki7jIy08sstt86QRTCOTx2H9pE`
+  **Why:** owner lifted the Drive restriction ("you have both"). Run as new files; nothing existing was moved, renamed, trashed or merged.
+- GitHub mirror **still not created**: repo creation returns `403 Resource not accessible by integration`. The private repo must be created by the owner first.
+
+## 26 December 2026 — Repository created
+
+- Created private repository `easywurld-ai-academy`.
+  **Why:** `easypessy/easywurld.com` is public. Strategy, pricing and course material must not sit in a public repo. Owner ruling: *"put in the both but it should be a private github repo."*
+
+## 26 December 2026 — Core A filed
+
+- `01_BUSINESS_KNOWLEDGE/identity_and_standards.md` added: the owner's Business Identity and Operating Foundation v1.0, complete, with reconciliation notes and a record of the paste damage.
+  **Why:** it is the reference every course and every public deliverable depends on.
+
+## 26 December 2026 — Pricing pointer
+
+- `01_BUSINESS_KNOWLEDGE/pricing_and_offers.md` created as a pointer, containing no figures.
+  **Why:** owner ruling, *"yes, a pointer."* Prices must have one home — the Offers Master.
+
+## 26 December 2026 — Workflow: Solution as Proof
+
+- `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
+  **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
+
+## 27 December 2026 — motion, and the marquee that should never have been there
+
+**Owner: "add some animation also."** Done, and it turned up an old lie in the process.
+
+**Nine entrances, 340–620 ms, each plays once:**
+· the honest line's rule draws itself, then the sentence rises 10 px;
+· the docket settles, then its barcode prints across it left to right;
+· the footer facts arrive one after another, 55 ms apart;
+· the hero's three answers land in order as the page opens;
+· a text link's rule thickens on hover by 1 px — no lift, no shadow.
+
+**Nothing loops.** No carousel, no counting number, no parallax, nothing that moves while you read.
+
+**What the animation request exposed:** the old home page still carried an **infinite CSS marquee** (`.marquee-track { animation: mq 38s linear infinite }`). The audit's "nothing auto-rotates" check only ever read JavaScript for `setInterval`/`autoplay`, so it had been passing this for weeks — and my own deck page said "nothing scrolls". Both were wrong.
+
+Fixed: the marquee is gone. The same eight words are now the **band under the hero**, which prints in once from the left and stops. The audit now reads the stylesheet too (`animation: … infinite`) and would fail on it. The `live-tag` dot on project cards was the other infinite animation; it pulses three times and settles.
+
+**Reduced motion is the default state, not an exception.** Every animation hangs off an `.in` class added by an observer; without JavaScript the content is already visible and simply never moves, and with `prefers-reduced-motion` the class lands immediately with animation switched off. Tested: no `infinite` anywhere in the CSS, no base element that starts at `opacity: 0`, and every animated selector covered by a reduced-motion block.
+
+**Verified:** `tsc` clean · **72/72 tests** · build clean · **TEST-003 11/11** (with the tightened check) · deck 19 pages.
+
+## 27 December 2026 — the spark: a docket, a line, a strip
+
+**Owner's note: "nothing to spark interest or make it memorable."** Fair. The layout was correct and forgettable. Three devices added, all static, all built on the brand as it is:
+
+1. **The docket.** Every page in the nav now ends with a receipt: what the page was, what happens next, the terms in small type, and a number (No. 01 Home → No. 06 Contact). It is the record card from the hero coming back at the other end of the page. It cannot become a lie: every line on it already appears higher up the same page.
+2. **The honest line.** One blunt sentence under every headline, in mono, behind the same 28px rule, in the same slot on seven pages. *"If you do not need us yet, we will say so."* A voice only carries if it is in the same place every time.
+3. **The footer strip.** The whole studio in one line of mono, under the footer links.
+
+**Nothing moved.** No carousel, no counter, no video: the audit checks for exactly that and still passes 11 of 11. Rejected: a marquee (fails "nothing auto-rotates" and adds motion nobody can quote).
+
+## 27 December 2026 — ₦ was silently missing
+
+Found while drawing the deck: **Inter, Lora and JetBrains Mono have no U+20A6 (₦) in the Latin subsets.** The PDF had been printing "From 5,000" on Offers since the first render, and the live site was relying on whatever font the visitor's device happened to have — on a phone without the glyph that is a hollow box in front of every price.
+
+Fixed at source: a **one-glyph fallback font** (DejaVu, Bitstream Vera licence, notice shipped in `public/fonts/DejaVu-copyright.txt`), subset to U+20A6 alone, declared with `unicode-range` so it downloads only when a price is on the page and cannot touch any other character. It sits after Inter/Lora/Mono in all three stacks. The deck now embeds a matching one-glyph TTF and composites the sign, because pdf-lib draws nothing for a missing glyph and says nothing about it.
+
+**Guarded by tests** (`client/src/components/site/devices.test.tsx`): the two subset files must exist and be non-empty, the `unicode-range` must be declared, and the fallback must be in all three family stacks. A missing glyph is not an error anywhere; it is just gone, so it needs a test rather than a review.
+
+**Verified:** `tsc` clean · **69/69 tests** · build clean · **TEST-003 11/11** · deck 18 pages.
+
+## 27 December 2026 — the other six pages, in the brand
+
+**Layout pass applied to Services, Offers, Work, Case study, About and Contact.** A CSS layer over the existing structures, not a rewrite — because reading the pages changed the plan.
+
+**What I found when I opened them:** Services is not seven cards. It is an intro, a three-second "in short" strip, then **one block per service** (what it is, whether it is for you, what you get), plus an FAQ. My drawing on page 5 had flattened that into seven rows. **Flattening it would have deleted content to make a picture true** — which is the opposite of "keep the important things from the other site".
+
+**So the drawing was corrected, not the page.** Page 5 now shows the real structure, and its footnote says the drawing covers the first screen and the first two blocks. The PDF stopped overstating; the page kept its content.
+
+**What the layer does:** `svc-short` becomes a three-column hairline strip; `svc-items` a two-column list with one rule per row; `svc-faq-item` loses its boxes and becomes ruled rows; cards and work cards become paper with a hairline and hover changes **border colour only** (no lift); `filters` become one line with mono counts; offers tables get a real header and ruled rows; case-study blocks get a hairline and mono kickers; `.pull` gets an accent left rule; `.note` and `.hint` set in mono.
+
+**Deck corrected, same day.** The review PDF was 15 pages and claimed three things that were no longer true: it approved "paper, one ink, one green" and "the new mark", and it had no About page while the site has one. Revision D is **16 pages** — About desktop added as page 14, TEST-003 and Decisions renumbered — and page 16 now approves *the layout only*, naming the brand as fixed. Page 15's contrast column carries the eleven brand pairs (closest: terracotta on cream, 4.84:1).
+
+**Verified:** `tsc` clean · **60/60 tests** · build clean · **TEST-003 11/11**.
+
+## 27 December 2026 — Owner ruling: keep the brand. Layout only.
+
+**The owner's ruling, recorded verbatim in effect: "it only changing the design idea not the colour or font."** Everything I proposed that touched identity is withdrawn.
+
+- **Palette restored to the brand, verbatim from the file:** cream `#FBE7C5` page, beige `#F1EBDF` panels, ink `#14170F` / `#3D4438`, muted `#5F6659`, green `#144D3C` / deep `#0A4937`, terracotta accent `#9E4E2C`, line `#DBD3C4`.
+- **The logo is back:** `mark.png` / `mark-256.webp` in the header, `mark-light.png` in the footer. The three-rule mark I drew is **kept on disk, used nowhere, named as superseded** — it was not deleted.
+- **Fonts were never changed:** Lora, Inter and JetBrains Mono, self-hosted, as they were. Checked before claiming it.
+- **My "the terracotta is rejected" page in the Ledger deck is withdrawn.** The owner overruled it. The deck (EW-TOOL-1226-A colour argument) is **superseded as a colour ruling** and stands only as a layout document. Recorded rather than quietly deleted, because a design argument that gets overruled should say so in writing.
+- **What stays new:** the layout. Asymmetric hero with the record card, numbered sections, hairline rules, mono labels, buttons that change colour instead of lifting, 2 px focus ring, 44 px targets.
+- **Contrast recomputed on the brand palette — 11 pairs, all AA.** Tightest: **accent on cream 4.84:1**, accent on beige 4.94:1. Both pass, and both are now checked on every run of TEST-003 for exactly that reason.
+- **Verified after the revert:** `tsc` clean · 60/60 tests · build clean · TEST-003 11/11.
+- `easywurld-whole-site-review.pdf` re-rendered in the brand palette; page 3 shows the cream page and the beige record card as they will actually ship.
+
+## 26 December 2026 — TEST-003 run, and the whole site drawn for approval
+
+**TEST-003 — 11 automated checks, 10 routes, 8 assets. 11/11 pass.**
+- `tools/render/audit003.mjs` — the Web Interface Guidelines applied without a browser: focus ring, reduced motion, no autoplay, image dimensions, alt text, form labels, `lang`, tap targets, `font-display`, no third-party requests, capped measure. Contrast computed for nine token pairs: **all above AA** (5.32:1 lowest).
+- **The first two runs failed, and both times the fault was the test**: a regex that stopped at the first `>` inside a JSX template string, and a comment that mentions an image. Fixed, re-run, 11/11. Recorded in the test's own notes.
+- **Five things remain unverified and are named as such** — LCP/INP/CLS, keyboard traversal in a rendered page, tap geometry at 390 px, cross-browser rendering, screen-reader announcement of the description list. No browser, so no pass.
+
+**`07_CASE_STUDIES/easywurld-whole-site-review.pdf` — 15 pages, 63 KB.** Home, Services, Offers, Work, a case study and Contact, each at 1440 × 860 and (six of them) at 390 × 812, plus cover, how-to-read, TEST-003 results and the decisions page.
+- **Drawn to spec, not screenshotted** — stated on the cover, because there is no browser here and a PDF that pretends to be a screenshot is a lie.
+- Prices are read from the site's own data file (`OFFER_PRICE`), not retyped. Case studies stay labelled "Concept Project".
+- `tools/render/render-site.js` — the renderer. Phone pages are 1440 × 1080 so a 812 px frame cannot run off the page (it did in the first draft).
+
+**Nothing is deployed.** The site still runs revision one of Home. The build follows the PDF, not the other way round.
+
+## 26 December 2026 (shipped) — Site v2 "The Ledger" is live in the build
+
+Approved from the Drive PDF, then built. **`npm run build` clean · `tsc --noEmit` clean · 60/60 tests pass.**
+
+- **Palette replaced.** Paper `#FBFAF7`, one ink `#14170F`, one green `#1F4A3F`. **The terracotta accent is removed** — it was competing with the action. Contrast measured: ink 17.36:1, ink-2 10.86:1, muted 5.82:1, green 8.54:1, white on green 9.96:1.
+- **New hero** (`data-ledger`): asymmetric — type left, "The record" card right, answering Price / Start / Builder, with the seven services listed inside it. The old centred hero is superseded but its CSS is untouched, because other rules depend on it.
+- **New mark:** three rules and a full stop in a rounded square — a ledger line that ends. Vector (`mark-ledger.svg`, `mark-ledger-light.svg`), plus regenerated `icon-32/180/512.png` and a new `og.png` (1200×630) drawn from the same geometry.
+- **Foundation changes:** buttons no longer lift on hover (state changes colour, not position); focus ring is 2 px at 3 px offset; labels set in JetBrains Mono; every transition respects `prefers-reduced-motion`.
+- **Nothing was deleted.** The old logo PNGs and WebP marks stay on disk, used nowhere, so the change is reversible.
+- **Not done here:** nobody has looked at the rendered page. There is no browser in this environment — the verification is build, types, tests and a served-HTML check. **The visual verdict is the owner's.**
+
+## 26 December 2026 (night) — Site v2 direction, and twelve more repositories
+
+**`07_CASE_STUDIES/easywurld-site-v2-the-ledger.pdf`** — 8 pages, 42 KB, vector. Direction "The Ledger". **Uploaded to Drive for inspection. Nothing pushed to GitHub.**
+
+- Pages: cover · eight look decisions with their sources · the type/colour/rhythm system with **contrast ratios computed at build time** (ink 17.36:1, muted 5.82:1, accent 8.54:1, white on accent 9.96:1) · desktop hero · desktop services and price · desktop contact · mobile · motion, states and refusals.
+- **No page copy, price or promise was invented for it.** Hero copy from the TEST-001 deck, price rule from ruling 15. Where a figure could not be stated, the page says so.
+- **`tools/render/render-v2.js`** — new standalone renderer, 8 pages, no browser required.
+- **Page 8 states four things still blocked:** the WhatsApp number, Lora + Inter (ruling 4), ink #14170F (brand file carries two blacks), and the second gate signer.
+
+**Twelve repositories added** (`12_TOOLS_AND_SKILLS/README.md` §9, register rows 25–37):
+- From the video: HyperFrames, FFmpeg Skill, Whisper, yt-dlp, Claude Shorts, Ghost Editor, Motion Skills, Awesome Claude Video Skills, MotionClone. **Text only** — the full clones run to 603 MB, 152 MB and 47 MB.
+- **Ponytail** `DietrichGebert/ponytail` (~220.1k, MIT) — anti-over-engineering. **Graphite** `JPDesignTech/graphite-skill` (Apache-2.0, ~0 stars, 20 KB) — exact name match, quality unproven.
+- **Marketing team:** `dgtldept/claude-marketing` — 57 skills, MIT, ~278 stars.
+- **Three.js Skills:** no credible match; recorded as unresolved rather than guessed.
+- **"Marketing counsel" / Hormozi council: refused, not pending.** No such repository; a persona built from a named person's public content is an unlicensed imitation. Frameworks with attribution instead (Course 10 M9).
+
+## 26 December 2026 (late) — alirezarezvani/claude-skills added; video not readable
+
+`12_TOOLS_AND_SKILLS/README.md` §8 added — **EW-TOOL-1226-A revision B**.
+
+- `alirezarezvani/claude-skills` downloaded: **MIT, © 2025 Alireza Rezvani, ~31.7k stars, 45 MB, 502 `SKILL.md` files on disk** (its README claims 435 skills). Both numbers recorded; neither treated as fact.
+- **The find that matters:** the repo ships `VERIFIED.md` — a measured test of whether each skill actually loads on plain-language prompts. **152 of 389 tested skills passed.** The unverified 237 are flagged as risk, not as capability. This is the standard Easywurld already holds itself to, now published by a third party.
+- **Name collision recorded:** this repo contains its own `marketing-skill/` (52 files, "6 expert marketing skills"). It is *not* `marcosmodly/marketing-skill`. Do not merge.
+- **"Marketing counsel" — still NOT FOUND**, now also searched inside this 502-skill library. "Counsel" occurs only as generic legal-counsel wording.
+- **Video skills noted:** `video-beat-board`, `video-animatic`, `video-director`, `video-conform` — the missing step between EW-VID-1226-A's script and any shooting.
+- Source register row 24; routing map §7A row.
+
+**Video 17caeca578f618744e1ddc644cfb31a9.mp4 (Dropbox, 5.7 MB, 26 Dec 23:00:54) — NOT READ.** The file exists and is confirmed as the newest item in the account. Its contents were not read: no video player, no audio transcription, no frame extraction path into the workspace, and the sandbox cannot pull bytes from Dropbox. **The skill it is said to mention is therefore unknown and has not been added.** Awaiting the name.
+
+## 26 December 2026 — Tooling layer added (six repositories)
+
+`12_TOOLS_AND_SKILLS/README.md` created — **EW-TOOL-1226-A**. Six repositories downloaded to `tools/vendor/`, licences retained, star counts dated.
+
+- **Found and verified:** `microsoft/playwright-mcp` (Apache-2.0) · `21st-dev/magic-mcp` (ISC) · `nextlevelbuilder/ui-ux-pro-max-skill` (MIT) · `vercel-labs/web-interface-guidelines` (MIT) · `emilkowalski/skills` (MIT — the "Emil Kolawski design skill", spelling corrected to Kowalski) · `marcosmodly/marketing-skill` (MIT).
+- **Not found:** "marketing counsel" — no repository matches. Recorded as NOT FOUND rather than guessed.
+- **Not downloaded, offered:** `alirezarezvani/claude-skills` (~31.7k, MIT). Large and general; awaiting a decision.
+- **Guardrails written in:** no tool may produce evidence, decide strategy, or bypass the six gates. The word "AI" still appears only in The Everyday AI Prompt Desk (ruling 3); the set is called "the toolkit" in public.
+- **Pruned to keep the repo light:** `.git` from all six, and `marketing-skill/media/` (107 MB). No text lost. Restore commands in the index.
+- **Source register rows 18–23 added.** Routing map gained §7A — the tooling layer.
+- **Honest limit recorded:** none of the six has been run yet. Downloaded and read is not tested.
+
+`12_TOOLS_AND_SKILLS/video-01-six-tools.md` created — **EW-VID-1226-A**. 50-second vertical script, eight beats, shot list, captions, description, and the gate check that blocks it at verification until the WhatsApp number is confirmed. **Script only: no video can be rendered in this environment.**
+
+## 26 December 2026 — Academy complete: Courses 07, 10, 11, Core B, routing map, first test
+
+**The 14-course structure is now fully written** — 2 core files plus 14 courses, **186 modules**.
+
+- `course-07-reports.md` (EW-C07-1226-A) — **13 modules**. One number per report, sample sizes, honest charts, cause vs coincidence, bad news, the log-versus-dashboard split, and the report that recommends stopping its own service.
+- `course-10-copyright-compliance.md` (EW-C10-1226-A) — **12 modules**. Idea versus expression, ownership, licences, client-supplied assets, testimonials, case studies, generated material, music and consent, screenshots, attribution, ARCON claims, and the six-gate pre-publication check.
+- `course-11-production-quality-control.md` (EW-C11-1226-A) — **12 modules**. Input sheet, format choice, assisted drafting limits, the four-source rule, the quality ladder, verification, brand pass, publication gate, the failure log, and **M10: building something professional from almost no information**.
+- `core-b-frameworks.md` (EW-COREB-1226-A) — the single frameworks reference, every entry carrying the condition under which it fails.
+- `service-routing-map.md` (EW-ROUTE-1226-A) — **the classification system the owner asked for.** A service pulls every course that owns a decision it cannot make alone. 14 routes, the express path for thin briefs, and five mandatory gates.
+- `07_CASE_STUDIES/test-001-easywurld-web-design.md` — **first live run of the system**, on Easywurld's own web design page. Route 4.1 plus the express path, from a two-sentence brief.
+
+**Test-001 result: blocked at gate 5, correctly.** The page is complete and specific, but three promises it makes — client-held logins, a weekly written update, and a price range in the first reply — are not yet confirmed by the owner, and the WhatsApp number is unverified. The system caught what a fast build would have shipped.
+
+**Legal position held:** Course 10 names the Copyright Act 2022 as existing and asserts **no section, case or interpretation**. Every legal point is marked UNVERIFIED until a Nigerian lawyer confirms it in writing.
+
+**Still open:** fees, revisions, brand email, brand name, payment route, ARCON, the five discipline names, the ink colour, and Lora/Inter confirmation. No price in the Offers Master was touched.
+
+## 26 December 2026 — Owner Decisions rev B (second review)
+
+`10_RESEARCH_AND_UPDATES/owner-decisions-26dec.md` rewritten as **rev B**. The second review of the same day wins where it differs; rulings 11–18 added.
+
+- **Approved:** A3 module items 11–14 (assessment, competency, rubric, reading) · the five specialist disciplines · **Addendum A** · **Addendum B** (no longer "conditional") · **Course 12** · **Course 13**.
+  - Course 12 and Course 13 headers changed from DRAFT to **APPROVED**, "open to further amendment".
+  - **The five discipline names are recorded nowhere in this repo** — the source names them in a header and never lists them. Approved as a category; names still unrecorded. No course may claim to cover "the five" by name until they are written down.
+- **The hourly rate is removed** from every document (rulings 15 and 17). Replaced everywhere with **"price range shown; exact price by direct contact."** The old on-enquiry formula — tools × months + hours × rate + buffer — is **withdrawn** because it depended on the rate. Files changed: Courses 02, 03, 04, 06, 14.
+- **Still open:** revisions policy, brand email, brand name.
+- **elephchild@gmail.com course: permission given.** Ruling 7 and source register row 9 rewritten: the material is **usable** — structure, approach, frameworks, explanations, rewritten in Easywurld's words. **One exclusion: his client stories may not be posted or republished**, not quoted or adapted, because that permission belongs to the people in them. Course 06 sources and merged-outline §10 updated to match.
+- **The Offers Master was not opened for editing.** No price changed. `01_BUSINESS_KNOWLEDGE/pricing_and_offers.md` remains a pointer and is untouched. No file moved, renamed, trashed or merged.
+
+## 26 December 2026 — Course 04 written; Pain session 02
+
+- `02_ACADEMY_CURRICULUM/course-04-systems-support.md` created (EW-C04-1226-A) — **13 modules**. Course count now **11 of 14**; modules **149**.
+  **Why:** the last unbuilt service that the pain records point at. Teaches the enquiry path (seven stages), the five-part system definition, SOPs, saved replies, the automation boundary with its four refusals, tool selection, records, handover, measurement, failure modes, and the fixed-scope audit. **States no fees and no tool prices.**
+- `07_CASE_STUDIES/pain-index-2026-12-26.csv` — **appended 12 records**, PAIN-015 to 026. Index now **26 records**, 32 fields each, **15 Nigerian**.
+- `07_CASE_STUDIES/pain-session-02-nigeria-primary-evidence.md` created.
+  **Why:** session 01's stated gap was that no Lagos business owner was quoted directly. Four Nairaland threads and one Punch court report closed part of it.
+- **Grades now:** OBSERVED 14, INFERRED 6, SOURCED 5, HYPOTHESIS 1.
+- **Names withheld deliberately.** Three Nigerian threads name individuals and one names a business. Those names are not reproduced — allegations in public disputes, often one-sided. Pattern recorded, person not.
+- **PAIN-018 is an arraignment report where the defendant pleaded not guilty.** Recorded as an allegation, never as a conviction.
+- **Nigerian evidence is 2014–2023**, and all of it is small-money freelance work. It supports what the fear is, not how often it happens. No rate may be quoted from it.
+
+## 26 December 2026 — Pain Intelligence, session 01
+
+- `07_CASE_STUDIES/pain-index-2026-12-26.csv` created — **14 records**, 32 fields each, every field populated (`Not available` where the source gave nothing).
+- `07_CASE_STUDIES/pain-session-01-lagos-services.md` created — session report, answers the six questions, ends with WHAT CUSTOMERS ARE TELLING US THAT BUSINESSES ARE NOT LISTENING TO.
+  **Why:** first live run of EW-PAIN-1226-A. Index was empty; it is no longer empty.
+- **Grades:** OBSERVED 6, SOURCED 4, INFERRED 3, HYPOTHESIS 1.
+- **Recorded limit, not a claim of success:** the Lagos-side evidence is mostly vendor-authored. Seven of eight Nigerian sources are agencies writing content marketing aimed at the clients they want. No Lagos business owner is quoted directly. This is written into §1 and §11 of the report and into field 31 of the affected records. Primary Lagos evidence needs the owner's own access.
+- **Socialander:** no negative cluster found. Two soft signals only (one five-star review qualifying copywriting; Clutch's sector-knowledge note). Recorded as a question to ask, not a fact to use.
+
+## 26 December 2026 — Merged outline
+
+- `02_ACADEMY_CURRICULUM/merged-outline-v2.md` added (EW-OUT-1226-A).
+  **Why:** reconciles the 20-module Academy proposal with the 11 approved courses. Result: 14 courses, 2 core files, Stage 1–4 for content, L1–L4 for gates.
+
+---
+
+## Decisions awaiting the owner
+
+| # | Decision | Blocks |
+|---|---|---|
+| 1 | Approve 14 courses + 2 core files | Everything downstream |
+| 2 | Approve Stage 1–4 / L1–L4 split | Course cross-references |
+| 3 | Approve A3 items 11–14 (assessment, competency, rubric, reading) | Every module written to the format |
+| 4 | Drive half of "both" — writing to the Brain folder was forbidden earlier and still is | Publishing this repo to Drive |
+| 5 | Does Core A supersede the Brand Profile? (my reading: no — different layers) | Which file wins on tone |
+| 6 | The five unnamed specialist disciplines — are they the roles in Appendix 1? | Merged outline §8 |
+| 7 | Module 19's missing text | Course 04's Stage 4 content |

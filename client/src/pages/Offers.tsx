@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { Seo, Reveal } from "@/components/site/Layout";
 import { BRAND } from "@/data/content";
 import { OFFERS, OFFER_PRICE, naira, type Offer } from "@/data/offers";
+import HonestLine from "@/components/site/HonestLine";
+import Docket from "@/components/site/Docket";
 
 export const waLink = (o?: Offer) =>
   o
@@ -137,6 +139,7 @@ export default function Offers() {
             <h1 style={{ maxWidth: "18ch" }}>
               Nine practical resources. {naira(OFFER_PRICE)} each.
             </h1>
+            <HonestLine>₦5,000 for the file. That is the whole price, not a deposit.</HonestLine>
             <p className="lead" style={{ maxWidth: "56ch", marginTop: 18 }}>
               The same thinking we use in our services, packaged as downloads
               you can use today: scripts, templates, checklists and spreadsheets
@@ -338,6 +341,18 @@ export default function Offers() {
               WhatsApp · 0905 069 0837
             </a>
           </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Docket
+            no="03"
+            line="The only price printed on this site is ₦5,000, and it is the whole price."
+            held="The offers, what is inside each one, and how buying works."
+            next="Message the keyword. Files arrive on WhatsApp once payment is confirmed."
+            terms="No checkout on this site · No guarantees, no promised results · Custom work is a separate project"
+          />
         </div>
       </section>
     </>

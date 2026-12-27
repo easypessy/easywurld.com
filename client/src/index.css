@@ -15,6 +15,30 @@
    cache header, so there is no third-party font request and nothing blocks
    first paint. */
 
+/* The naira sign is not in the Latin subsets of Inter, Lora or JetBrains Mono,
+   so ₦ was being drawn by whatever font the device happened to have — and on a
+   phone with none, it is a box. This is a one-glyph fallback (DejaVu, Bitstream
+   Vera licence, notice in /fonts/DejaVu-copyright.txt). unicode-range means it
+   is downloaded only when a ₦ is actually on the page, and it cannot touch any
+   other character. */
+@font-face {
+  font-family: "Easywurld Naira";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url("/fonts/DejaVuNaira-regular.woff2") format("woff2");
+  unicode-range: U+20A6;
+}
+
+@font-face {
+  font-family: "Easywurld Naira";
+  font-style: normal;
+  font-weight: 601 900;
+  font-display: block;
+  src: url("/fonts/DejaVuNaira-bold.woff2") format("woff2");
+  unicode-range: U+20A6;
+}
+
 @font-face {
   font-family: "Lora";
   font-style: normal;
@@ -106,9 +130,15 @@
   --accent: #9e4e2c; /* warm terracotta — 5.58:1 on paper, 4.94:1 on beige, AA */
   --line: #dbd3c4;
 
-  --fh: "Lora", "Fraunces", Georgia, "Times New Roman", serif;
-  --fb: "Inter", system-ui, -apple-system, sans-serif;
-  --fm: "JetBrains Mono", ui-monospace, monospace;
+  /* ---------- The Ledger keeps the brand exactly as it was ----------
+     Layout, spacing, rules and hierarchy are new. Colour and type are not:
+     cream #fbe7c5 page, beige #f1ebdf panels, green #144d3c, terracotta
+     #9e4e2c accent, Lora + Inter + JetBrains Mono. Measured below in
+     tools/render/audit003.mjs — the accent is the tightest pair and it passes.
+
+  --fh: "Lora", "Easywurld Naira", "Fraunces", Georgia, "Times New Roman", serif;
+  --fb: "Inter", "Easywurld Naira", system-ui, -apple-system, sans-serif;
+  --fm: "JetBrains Mono", "Easywurld Naira", ui-monospace, monospace;
 
   /* type scale — 1.25 minor third */
   --t-xs: 0.75rem;
@@ -194,9 +224,9 @@ p {
 
 /* focus — visible, never removed */
 :focus-visible {
-  outline: 2.5px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 /* ---------- layout ---------- */
@@ -250,7 +280,7 @@ section {
   gap: 12px;
   padding: 14px 22px;
   border: 1px solid var(--ink);
-  border-radius: 2px;
+  border-radius: 3px;
   font-size: var(--t-sm);
   font-weight: 600;
   background: transparent;
@@ -261,7 +291,7 @@ section {
     transform 0.18s var(--ease);
 }
 .btn:hover {
-  transform: translateY(-2px);
+  background: var(--beige);
 }
 .btn-solid {
   background: var(--green);
@@ -269,8 +299,8 @@ section {
   color: var(--paper);
 }
 .btn-solid:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--green-deep);
+  border-color: var(--green-deep);
 }
 .btn-ghost:hover {
   background: var(--ink);
@@ -316,8 +346,8 @@ section {
 .logo {
   font-family: var(--fh);
   font-weight: 700;
-  font-size: 1.32rem;
-  letter-spacing: -0.03em;
+  font-size: 1.26rem;
+  letter-spacing: -0.028em;
   line-height: 1;
   color: var(--green-deep);
   display: inline-flex;
@@ -1233,41 +1263,6 @@ section {
     transform 0.44s var(--ease);
 }
 
-.marquee {
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  background: var(--beige);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: mq 38s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 30px;
-  font-family: var(--fm);
-  font-size: var(--t-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.marquee-item::after {
-  content: "◆";
-  color: var(--accent);
-  font-size: 0.55rem;
-}
-@keyframes mq {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1289,7 +1284,7 @@ section {
   .ftr,
   .ew-launch,
   .ew-panel,
-  .marquee {
+  .band {
     display: none;
   }
 }
@@ -1321,7 +1316,7 @@ section {
   border-radius: 50%;
   background: #7ed9a0;
   box-shadow: 0 0 0 0 rgba(126, 217, 160, 0.7);
-  animation: livepulse 2.2s infinite;
+  animation: livepulse 2.2s 3;
 }
 @keyframes livepulse {
   0% {
@@ -1462,9 +1457,6 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-  .marquee-track {
-    animation: none !important;
   }
 }
 
@@ -2106,5 +2098,780 @@ img {
   .svc-short,
   .svc-items {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   THE LEDGER — site v2 layer
+   Appended, so every page above inherits the new type and colour without a
+   rewrite. New surfaces only; the old rules stay where other pages use them.
+   ========================================================================== */
+
+/* labels read as data, not decoration */
+.eyebrow {
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* the running head: a number, then a hairline across the page */
+.sec-rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* ---------- hero, v2: asymmetric, with the ledger card ---------- */
+.home-hero[data-ledger] {
+  display: block;
+  min-height: 0;
+  padding-block: clamp(26px, 4.4vw, 56px) clamp(34px, 5.4vw, 76px);
+}
+.home-hero[data-ledger] .home-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 3.4vw, 48px);
+  margin-inline: 5vw;
+  align-content: start;
+}
+@media (min-width: 980px) {
+  .home-hero[data-ledger] .home-hero-in {
+    grid-template-columns: minmax(0, 1.52fr) minmax(290px, 0.88fr);
+    align-items: start;
+  }
+}
+.home-hero[data-ledger] .home-hero-title {
+  font-size: clamp(2.35rem, 6.1vw, 5.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--green-deep);
+  margin: 14px 0 0;
+}
+.hero-lead {
+  margin: 22px 0 0;
+  max-width: 36ch;
+  color: var(--ink-2);
+  font-size: clamp(1.02rem, 1.5vw, 1.32rem);
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+.hero-actions .btn {
+  padding: 16px 26px;
+  font-size: var(--t-base);
+}
+.hero-fine {
+  margin: clamp(22px, 3vw, 30px) 0 0;
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* the card: a top rule, a label, three rows — a record, not a widget */
+.ledger-card {
+  background: var(--beige);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  padding: 24px 24px 22px;
+}
+.ledger-card > .eyebrow {
+  margin: 0 0 4px;
+}
+.ledger-card dl {
+  margin: 10px 0 0;
+}
+.ledger-card dl > div {
+  padding: 15px 0;
+  border-top: 1px solid color-mix(in srgb, var(--green) 17%, transparent);
+}
+.ledger-card dl > div:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+.ledger-card dt {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 7px;
+}
+.ledger-card dd {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 30ch;
+}
+.ledger-does {
+  margin-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--green) 17%, transparent);
+  padding-top: 15px;
+}
+.ledger-does > p {
+  margin: 0;
+  font-family: var(--fb);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.ledger-does ul {
+  list-style: none;
+  margin: 9px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+}
+.ledger-does a {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color 0.12s var(--ease), border-color 0.12s var(--ease);
+}
+.ledger-does a:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+
+/* motion: one reveal, 180ms, and it is gone if the reader asked for less */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .textlink,
+  .ledger-does a {
+    transition: none !important;
+  }
+  .home-hero[data-ledger] *,
+  .ledger-card * {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   THE LEDGER — the other pages
+   Services, Offers, Work, Case study, About and Contact already carry their
+   content in a sane structure. This restyles that structure; it does not
+   delete a section to make a drawing true. If it is not here, it did not
+   need changing.
+   ========================================================================== */
+
+/* ---------- shared rhythm ---------- */
+h1 {
+  letter-spacing: -0.032em;
+  line-height: 1.02;
+}
+h2 {
+  letter-spacing: -0.026em;
+  line-height: 1.06;
+}
+.lead {
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+.note {
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.grid-2 {
+  gap: clamp(28px, 4vw, 64px);
+}
+
+/* ---------- the three-second strip on Services ---------- */
+.svc-short {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .svc-short {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+.svc-short > * {
+  padding: 20px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .svc-short > * {
+    border-bottom: 0;
+  }
+}
+.svc-short h3 {
+  font-family: var(--fb);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- a category block on Services ---------- */
+.svc-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.svc-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+@media (min-width: 820px) {
+  .svc-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
+.svc-items > * {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.svc-items h3,
+.svc-items h4 {
+  font-family: var(--fb);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+.svc-get,
+.svc-good {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  margin-top: 18px;
+}
+
+/* FAQ: rows, not boxes */
+.svc-faq-item {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 18px 0;
+  margin: 0;
+}
+.svc-faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- cards and grids: paper, hairline, no lift ---------- */
+.card,
+.work-grid > *,
+.pack,
+.of-card {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: none;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+.card:hover,
+.work-grid > *:hover {
+  border-color: var(--green);
+  transform: none;
+}
+.card h3,
+.work-grid h3 {
+  letter-spacing: -0.012em;
+}
+.card-cat,
+.card-meta,
+.kicker,
+.of-tag {
+  font-family: var(--fm);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.card-cat,
+.card-meta {
+  color: var(--muted);
+}
+
+/* filters: one line of numbers, not buttons */
+.filters {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+.filters > * {
+  padding: 12px 16px 12px 0;
+  margin-right: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.filters .n {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+/* ---------- offers: rows into a table that reads ---------- */
+.of-tablewrap {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--white);
+  overflow: hidden;
+}
+.of-table th {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  text-align: left;
+}
+.of-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+}
+.of-table tr:last-child td {
+  border-bottom: 0;
+}
+.of-steps {
+  border-top: 1px solid var(--line);
+  counter-reset: step;
+}
+
+/* ---------- case study ---------- */
+.cs-block {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 26px;
+}
+.cs-block > .kicker,
+.cs-block > h3 {
+  font-family: var(--fm);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.cs-block p {
+  --t-base: 1.0625rem;
+}
+.pull {
+  border-left: 3px solid var(--accent);
+  border-right: 0;
+  padding: 4px 0 4px 22px;
+  margin: 28px 0;
+  font-family: var(--fh);
+  font-size: var(--t-lg);
+  line-height: 1.35;
+  color: var(--ink);
+  background: transparent;
+}
+.cs-list {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+/* ---------- contact and about ---------- */
+.hint {
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.btn-ghost {
+  border-color: var(--line);
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- motion, once, and not for everyone ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .work-grid > *,
+  .card:hover,
+  .pack {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* =====================================================================
+   THE LEDGER — the spark
+   Three devices, one idea: this studio keeps a record and hands you the
+   slip. A page opens with the record card in the hero and closes with the
+   docket. Every page carries one blunt line in the same slot, and the
+   footer carries the facts of the whole studio in one strip.
+
+   Deliberately static. Nothing moves, rotates or counts up: a receipt
+   does not animate, and the audit checks for exactly that.
+   ===================================================================== */
+
+/* --- the honest line: one sentence, always in the same place --------- */
+.honest-line {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 18px 0 0;
+  max-width: 52ch;
+  font-family: var(--fm);
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--green);
+  text-wrap: pretty;
+}
+
+.honest-line::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  margin-top: 0.68em;
+  background: var(--green);
+}
+
+/* --- the docket: the slip the page hands back ------------------------ */
+.docket {
+  position: relative;
+  max-width: 620px;
+  margin: 72px 0 4px;
+  padding: 20px 24px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  /* flat offset, no blur: a slip lying on the counter, not a floating card */
+  box-shadow: 5px 5px 0 var(--beige-2);
+}
+
+.docket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--fm);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.docket-no {
+  color: var(--green);
+}
+
+.docket-line {
+  margin: 16px 0 0;
+  font-family: var(--fh);
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.docket-rows {
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.docket-rows > div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.docket-rows dt {
+  font-family: var(--fm);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.docket-rows dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.docket-terms {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--fm);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* the barcode: honest decoration — it encodes nothing and says so in alt-free
+   markup, so a screen reader is not told about it at all */
+.docket-code {
+  height: 34px;
+  margin-top: 14px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px 3px,
+    var(--ink) 3px 5px,
+    transparent 5px 9px,
+    var(--ink) 9px 11px,
+    transparent 11px 12px,
+    var(--ink) 12px 15px,
+    transparent 15px 19px
+  );
+  opacity: 0.55;
+}
+
+/* --- the footer strip: the whole studio in one line ------------------ */
+.ftr-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #2c4c3f;
+  font-family: var(--fm);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb3a6;
+}
+
+.ftr-strip span + span::before {
+  content: "·";
+  margin: 0 10px;
+  color: #5e7a6b;
+}
+
+.site-foot-meta {
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .docket {
+    margin: 44px 0 4px;
+    padding: 16px 16px 12px;
+    box-shadow: 4px 4px 0 var(--beige-2);
+  }
+  .docket-line {
+    font-size: 17px;
+  }
+  .docket-rows > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .docket-code {
+    height: 28px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   MOTION — one shot, on arrival, never replayed.
+
+   Rules that keep this honest:
+   · Nothing loops, scrolls, rotates or auto-plays. The audit checks for it.
+   · Every animation is an *entrance*: without JavaScript the element is
+     already visible and simply does not move. Nothing waits to be revealed.
+   · prefers-reduced-motion turns all of it off, and the observers add the
+     class immediately, so reduced-motion users see the finished state.
+   · Short: 340–620 ms. Long enough to notice, short enough to stay out of
+     the way of reading.
+   --------------------------------------------------------------------- */
+
+@keyframes ew-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ew-rule-draw {
+  from { width: 0; }
+  to   { width: 28px; }
+}
+@keyframes ew-slip-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ew-print {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* the honest line: the rule draws itself, then the sentence arrives */
+.honest-line.in::before {
+  animation: ew-rule-draw 0.44s var(--ease) both;
+}
+.honest-line.in {
+  animation: ew-rise 0.36s var(--ease) 0.06s both;
+}
+
+/* the docket: the slip settles, then the barcode prints across it */
+.docket.in {
+  animation: ew-slip-in 0.5s var(--ease) both;
+}
+.docket-code {
+  transform-origin: left center;
+}
+.docket.in .docket-code {
+  animation: ew-print 0.62s var(--ease) 0.16s both;
+}
+
+/* the footer strip: facts arrive one after another, 55 ms apart */
+.ftr-strip.in span {
+  animation: ew-rise 0.4s var(--ease) both;
+}
+.ftr-strip.in span:nth-child(1) { animation-delay: 0.02s; }
+.ftr-strip.in span:nth-child(2) { animation-delay: 0.075s; }
+.ftr-strip.in span:nth-child(3) { animation-delay: 0.13s; }
+.ftr-strip.in span:nth-child(4) { animation-delay: 0.185s; }
+.ftr-strip.in span:nth-child(5) { animation-delay: 0.24s; }
+.ftr-strip.in span:nth-child(6) { animation-delay: 0.295s; }
+.ftr-strip.in span:nth-child(7) { animation-delay: 0.35s; }
+
+/* the record card in the hero: the three answers land in order, on load */
+.ledger-card dl > div,
+.ledger-card .ledger-does li {
+  animation: ew-rise 0.42s var(--ease) both;
+}
+.ledger-card dl > div:nth-child(1) { animation-delay: 0.18s; }
+.ledger-card dl > div:nth-child(2) { animation-delay: 0.24s; }
+.ledger-card dl > div:nth-child(3) { animation-delay: 0.3s; }
+.ledger-card .ledger-does li:nth-child(1) { animation-delay: 0.36s; }
+.ledger-card .ledger-does li:nth-child(2) { animation-delay: 0.4s; }
+.ledger-card .ledger-does li:nth-child(3) { animation-delay: 0.44s; }
+.ledger-card .ledger-does li:nth-child(4) { animation-delay: 0.48s; }
+.ledger-card .ledger-does li:nth-child(5) { animation-delay: 0.52s; }
+.ledger-card .ledger-does li:nth-child(6) { animation-delay: 0.56s; }
+.ledger-card .ledger-does li:nth-child(7) { animation-delay: 0.6s; }
+
+/* the one gesture the whole site shares: a link's rule slides, a button's
+   arrow steps. Colour and position only — nothing lifts off the page. */
+/* the rule under a text link is drawn as a background so it can thicken on
+   hover without moving the line of text by a pixel */
+.textlink {
+  border-bottom: 0;
+  padding-bottom: 3px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: color 0.18s var(--ease), background-size 0.26s var(--ease);
+}
+.textlink:hover,
+.textlink:focus-visible {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honest-line.in,
+  .honest-line.in::before,
+  .docket.in,
+  .docket.in .docket-code,
+  .ftr-strip.in span,
+  .ledger-card dl > div,
+  .ledger-card .ledger-does li {
+    animation: none !important;
+  }
+  .docket-code {
+    transform: none !important;
+  }
+  .textlink {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   THE BAND under the hero, replacing the infinite marquee.
+   The same eight facts, printed in once from the left, then still.
+   --------------------------------------------------------------------- */
+.band {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--beige);
+  padding: 14px 0;
+}
+
+.band-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  padding-inline: 24px;
+}
+
+.band-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 14px;
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  opacity: 0.72;
+}
+
+.band-item:not(:last-child)::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: 10px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* the print-in: 40 ms apart, once, from the left */
+.band.in .band-item {
+  animation: ew-band-in 0.44s var(--ease) both;
+}
+.band.in .band-item:nth-child(1) { animation-delay: 0.02s; }
+.band.in .band-item:nth-child(2) { animation-delay: 0.06s; }
+.band.in .band-item:nth-child(3) { animation-delay: 0.1s; }
+.band.in .band-item:nth-child(4) { animation-delay: 0.14s; }
+.band.in .band-item:nth-child(5) { animation-delay: 0.18s; }
+.band.in .band-item:nth-child(6) { animation-delay: 0.22s; }
+.band.in .band-item:nth-child(7) { animation-delay: 0.26s; }
+.band.in .band-item:nth-child(8) { animation-delay: 0.3s; }
+
+@keyframes ew-band-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 0.72; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band.in .band-item {
+    animation: none !important;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 720px) {
+  .band-track {
+    justify-content: flex-start;
+  }
+  .band-item {
+    font-size: 0.66rem;
   }
 }
