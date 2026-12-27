@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { projects } from "@/data";
 import { ABOUT_PAGE, BRAND } from "@/data/content";
 import { Seo, Reveal } from "@/components/site/Layout";
+import HonestLine from "@/components/site/HonestLine";
+import Docket from "@/components/site/Docket";
 
 const { seo, eyebrow, title, intro, honest, turnDown, how, cta } = ABOUT_PAGE;
 
@@ -14,6 +16,7 @@ export default function About() {
           <Reveal>
             <p className="eyebrow">{eyebrow}</p>
             <h1 style={{ maxWidth: "15ch" }}>{title}</h1>
+            <HonestLine>We are a young studio, and we would rather say it than dress it up.</HonestLine>
           </Reveal>
         </div>
       </section>
@@ -98,6 +101,18 @@ export default function About() {
               {cta.contact}
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Docket
+            no="05"
+            line="A small studio that would rather look young than look bigger than it is."
+            held="Who answers, what we are honest about, and what we turn down."
+            next="Read what we turn down. It tells you faster than the rest whether we fit."
+            terms="No invented testimonials · No client logos we have not earned · Concept work labelled concept work"
+          />
         </div>
       </section>
     </>

@@ -9,6 +9,8 @@ import {
 } from "@/data";
 import ProjectCard from "@/components/site/ProjectCard";
 import { Seo, Reveal } from "@/components/site/Layout";
+import HonestLine from "@/components/site/HonestLine";
+import Docket from "@/components/site/Docket";
 
 type Filter = Category | "All";
 
@@ -45,6 +47,7 @@ export default function Work() {
           <Reveal>
             <p className="eyebrow">Portfolio · {allProjects.length} projects</p>
             <h1 style={{ maxWidth: "15ch" }}>Projects we made, and why.</h1>
+            <HonestLine>Every project here is concept work, and each one says so on its card.</HonestLine>
             <p className="lead" style={{ maxWidth: "52ch", marginTop: 20 }}>
               {hasClients
                 ? "Client work first, then the concept and sample builds we use to show how we think. Every card says which is which."
@@ -110,6 +113,18 @@ export default function Work() {
               <ProjectCard key={p.slug} p={p} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Docket
+            no="04"
+            line="A project card is only worth reading if it admits what it is. These do."
+            held="The projects, with the problem and the choice behind each one."
+            next="Open one case study, not all of them. One is enough to judge the thinking."
+            terms="No client logos we have not earned · No invented results · Concept work is labelled concept work"
+          />
         </div>
       </section>
     </>

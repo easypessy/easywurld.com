@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import Docket from "@/components/site/Docket";
 import { ArrowUpRight } from "lucide-react";
 import { projects, CATEGORIES, countFor } from "@/data";
 import {
@@ -379,6 +380,18 @@ export default function Home() {
               </a>
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <Docket
+            no="01"
+            line="Seven things, one team, one price list. The record you saw at the top is the same record you keep."
+            held="The studio, the work, and what it costs to start."
+            next="One message. A written reply comes back, not a call."
+            terms="No hourly rate · No retainer you cannot leave · Results are never promised"
+          />
         </div>
       </section>
     </>

@@ -15,6 +15,30 @@
    cache header, so there is no third-party font request and nothing blocks
    first paint. */
 
+/* The naira sign is not in the Latin subsets of Inter, Lora or JetBrains Mono,
+   so ₦ was being drawn by whatever font the device happened to have — and on a
+   phone with none, it is a box. This is a one-glyph fallback (DejaVu, Bitstream
+   Vera licence, notice in /fonts/DejaVu-copyright.txt). unicode-range means it
+   is downloaded only when a ₦ is actually on the page, and it cannot touch any
+   other character. */
+@font-face {
+  font-family: "Easywurld Naira";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url("/fonts/DejaVuNaira-regular.woff2") format("woff2");
+  unicode-range: U+20A6;
+}
+
+@font-face {
+  font-family: "Easywurld Naira";
+  font-style: normal;
+  font-weight: 601 900;
+  font-display: block;
+  src: url("/fonts/DejaVuNaira-bold.woff2") format("woff2");
+  unicode-range: U+20A6;
+}
+
 @font-face {
   font-family: "Lora";
   font-style: normal;
@@ -112,9 +136,9 @@
      #9e4e2c accent, Lora + Inter + JetBrains Mono. Measured below in
      tools/render/audit003.mjs — the accent is the tightest pair and it passes.
 
-  --fh: "Lora", "Fraunces", Georgia, "Times New Roman", serif;
-  --fb: "Inter", system-ui, -apple-system, sans-serif;
-  --fm: "JetBrains Mono", ui-monospace, monospace;
+  --fh: "Lora", "Easywurld Naira", "Fraunces", Georgia, "Times New Roman", serif;
+  --fb: "Inter", "Easywurld Naira", system-ui, -apple-system, sans-serif;
+  --fm: "JetBrains Mono", "Easywurld Naira", ui-monospace, monospace;
 
   /* type scale — 1.25 minor third */
   --t-xs: 0.75rem;
@@ -2533,5 +2557,179 @@ h2 {
   .pack {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* =====================================================================
+   THE LEDGER — the spark
+   Three devices, one idea: this studio keeps a record and hands you the
+   slip. A page opens with the record card in the hero and closes with the
+   docket. Every page carries one blunt line in the same slot, and the
+   footer carries the facts of the whole studio in one strip.
+
+   Deliberately static. Nothing moves, rotates or counts up: a receipt
+   does not animate, and the audit checks for exactly that.
+   ===================================================================== */
+
+/* --- the honest line: one sentence, always in the same place --------- */
+.honest-line {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 18px 0 0;
+  max-width: 52ch;
+  font-family: var(--fm);
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--green);
+  text-wrap: pretty;
+}
+
+.honest-line::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1px;
+  margin-top: 0.68em;
+  background: var(--green);
+}
+
+/* --- the docket: the slip the page hands back ------------------------ */
+.docket {
+  position: relative;
+  max-width: 620px;
+  margin: 72px 0 4px;
+  padding: 20px 24px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  /* flat offset, no blur: a slip lying on the counter, not a floating card */
+  box-shadow: 5px 5px 0 var(--beige-2);
+}
+
+.docket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--fm);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.docket-no {
+  color: var(--green);
+}
+
+.docket-line {
+  margin: 16px 0 0;
+  font-family: var(--fh);
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.docket-rows {
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.docket-rows > div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.docket-rows dt {
+  font-family: var(--fm);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.docket-rows dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.docket-terms {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--fm);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* the barcode: honest decoration — it encodes nothing and says so in alt-free
+   markup, so a screen reader is not told about it at all */
+.docket-code {
+  height: 34px;
+  margin-top: 14px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px 3px,
+    var(--ink) 3px 5px,
+    transparent 5px 9px,
+    var(--ink) 9px 11px,
+    transparent 11px 12px,
+    var(--ink) 12px 15px,
+    transparent 15px 19px
+  );
+  opacity: 0.55;
+}
+
+/* --- the footer strip: the whole studio in one line ------------------ */
+.ftr-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #2c4c3f;
+  font-family: var(--fm);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb3a6;
+}
+
+.ftr-strip span + span::before {
+  content: "·";
+  margin: 0 10px;
+  color: #5e7a6b;
+}
+
+.site-foot-meta {
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .docket {
+    margin: 44px 0 4px;
+    padding: 16px 16px 12px;
+    box-shadow: 4px 4px 0 var(--beige-2);
+  }
+  .docket-line {
+    font-size: 17px;
+  }
+  .docket-rows > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .docket-code {
+    height: 28px;
   }
 }

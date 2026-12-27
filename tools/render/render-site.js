@@ -37,11 +37,25 @@ const contrast = (a, b) => {
 };
 
 let F = {};
+const NAIRA = "\u20A6";
+/* Width of a string, with ₦ measured in the donor font rather than dropped. */
+function widthOf(str, font, size) {
+  const t = String(str);
+  if (!t.includes(NAIRA)) return font.widthOfTextAtSize(t, size);
+  const donor = font === F.headSemi || font === F.bodySemi ? F.symBold : F.sym;
+  let w = 0;
+  const parts = t.split(NAIRA);
+  parts.forEach((part, i) => {
+    w += font.widthOfTextAtSize(part, size);
+    if (i < parts.length - 1) w += donor.widthOfTextAtSize(NAIRA, size);
+  });
+  return w;
+}
 function wrap(text, font, size, maxW) {
   const words = String(text).split(/\s+/); const lines = []; let cur = "";
   for (const w of words) {
     const t = cur ? cur + " " + w : w;
-    if (font.widthOfTextAtSize(t, size) > maxW && cur) { lines.push(cur); cur = w; }
+    if (widthOf(t, font, size) > maxW && cur) { lines.push(cur); cur = w; }
     else cur = t;
   }
   if (cur) lines.push(cur);
@@ -53,7 +67,18 @@ function T(page, str, x, yTop, o = {}) {
   let y = yTop;
   for (const ln of String(str).split("\n")) {
     for (const l of wrap(ln, font, size, maxW)) {
-      page.drawText(l, { x, y: page.h - y - size * 0.74, size, font, color });
+      const baseY = page.h - y - size * 0.74;
+      if (!l.includes(NAIRA)) {
+        page.drawText(l, { x, y: baseY, size, font, color });
+      } else {
+        const donor = font === F.headSemi || font === F.bodySemi ? F.symBold : F.sym;
+        let cx = x;
+        const parts = l.split(NAIRA);
+        parts.forEach((part, i) => {
+          if (part) { page.drawText(part, { x: cx, y: baseY, size, font, color }); cx += font.widthOfTextAtSize(part, size); }
+          if (i < parts.length - 1) { page.drawText(NAIRA, { x: cx, y: baseY, size, font: donor, color }); cx += donor.widthOfTextAtSize(NAIRA, size); }
+        });
+      }
       y += lh;
     }
   }
@@ -153,6 +178,11 @@ function phoneShell(page, x, yTop, draw) {
   F.bodySemi = await pdf.embedFont(read("fonts/Inter-SemiBold.ttf"), { subset: true });
   F.head = await pdf.embedFont(read("fonts/Lora-Regular.ttf"), { subset: true });
   F.headSemi = await pdf.embedFont(read("fonts/Lora-SemiBold.ttf"), { subset: true });
+  /* Neither Inter nor Lora carries U+20A6 (₦) in the files used here, and
+     pdf-lib silently draws nothing for a missing glyph — which is how page 7
+     came to say "From 5,000". DejaVu is embedded for that one character only. */
+  F.sym = await pdf.embedFont(read("fonts/Naira-Regular.ttf"), { subset: true });
+  F.symBold = await pdf.embedFont(read("fonts/Naira-Bold.ttf"), { subset: true });
   pdf.setTitle("Easywurld — the whole site, desktop and phone");
   pdf.setAuthor("Easywurld");
   pdf.setSubject("Site rebuild for approval. Drawn to spec.");
@@ -187,7 +217,7 @@ function phoneShell(page, x, yTop, draw) {
     T(p, "What this is, and what it is not.", M, 118, { font: F.headSemi, size: 46 });
     const left = [
       ["What it is", "The look, the copy and the order of every page, at two widths. If a page here is wrong, say which number and I change it."],
-      ["What it is not", "Not a screenshot. Not a deployment. Nothing in this document has changed the live site — the site currently runs revision one of Home only."],
+      ["What it is not", "Not a screenshot. Not a deployment. The layout sits on a branch; the server still runs revision one of Home. Nothing here is live until you name a date."],
       ["Why draw it", "You said the PDF is the only way you can preview. So the PDF is the deliverable, and the build follows it — not the other way round."],
     ];
     let y = 210;
@@ -209,6 +239,8 @@ function phoneShell(page, x, yTop, draw) {
       T(p, v, M + 640, ry + 44, { size: 13.5, color: C.muted, maxW: 588, lh: 21 });
       ry += 152;
     });
+    rule(p, M, 690, PW - M * 2);
+    T(p, "Pages 3–14 are the pages, desktop and phone. Page 15 is the audit. Pages 16 and 17 are the two things added to make it stick. Page 18 is what you are approving.", M, 706, { size: 12, color: C.muted, maxW: 1120 });
     pageFoot(p, "Easywurld · the whole site", 2);
   }
 
@@ -665,37 +697,129 @@ function phoneShell(page, x, yTop, draw) {
     T(p, "The first two runs failed. Both times the fault was in the test: a regex that stopped at the first '>' inside a JSX attribute, and a comment that mentions an image. The site was clean; the test was wrong. That is recorded because a test that has never failed has never been checked.", M, 872, { size: 11.5, color: C.muted, maxW: 1240, lh: 17 });
   }
 
-  /* ---------------------------- 15 Decisions ---------------------------- */
+  /* ---------------------------- 16 The spark · the docket ---------------------------- */
+  {
+    const p = newPage(pdf, C.deck);
+    eyebrow(p, "The spark · 1 of 2 · the docket", M, 92);
+    T(p, "The page hands you the slip.", M, 118, { font: F.headSemi, size: 44 });
+    T(p, "The record card at the top of the hero said what you were looking at. The same facts now come back at the bottom of the page the way a shop hands back a receipt: what this page was, what happens next, and the terms. Numbered, so the site reads as a series instead of a pile of pages.", M, 186, { size: 13.5, color: C.muted, maxW: 1120, lh: 21 });
+
+    const dash = (x, y, w, color = C.line) => { for (let i = 0; i < w; i += 7) rule(p, x + i, y, Math.min(4, w - i), color); };
+
+    /* the slip */
+    rr(p, M + 7, 307, 640, 344, 0, { fill: C.line });
+    rr(p, M, 300, 640, 344, 0, { fill: C.paper, stroke: C.line });
+    T(p, "EASYWURLD", M + 24, 320, { font: F.bodySemi, size: 9.5, color: C.muted });
+    const no = "No. 01";
+    T(p, no, M + 616 - F.bodySemi.widthOfTextAtSize(no, 9.5), 320, { font: F.bodySemi, size: 9.5, color: C.green });
+    dash(M + 24, 344, 592);
+    T(p, "Seven things, one team, one price list.", M + 24, 366, { font: F.head, size: 21, maxW: 560, lh: 28 });
+
+    T(p, "ON THIS PAGE", M + 24, 424, { font: F.bodySemi, size: 9, color: C.muted });
+    T(p, "The studio, the work, and what it costs to start.", M + 150, 423, { size: 13, color: C.ink2, maxW: 450 });
+    T(p, "NEXT", M + 24, 456, { font: F.bodySemi, size: 9, color: C.muted });
+    T(p, "One message. A written reply comes back, not a call.", M + 150, 455, { size: 13, color: C.ink2, maxW: 450 });
+
+    dash(M + 24, 496, 592);
+    T(p, "NO HOURLY RATE · NO RETAINER YOU CANNOT LEAVE · RESULTS ARE NEVER PROMISED", M + 24, 510, { font: F.body, size: 9.5, color: C.muted, maxW: 560 });
+
+    let bx = M + 24; const bars = [1, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 1]; let bi = 0;
+    while (bx < M + 330) { const w = bars[bi % bars.length]; rule(p, bx, 552, w, C.ink, 30); bx += w + 2 + (bi % 3); bi++; }
+    T(p, "The barcode encodes nothing. It is there because a slip has one.", M + 350, 560, { size: 10, color: C.faint, maxW: 260, lh: 14 });
+
+    /* the argument, in three blocks */
+    const notes = [
+      ["WHY A RECEIPT", "A receipt is the one piece of paper a business cannot fudge. It restates what actually happened, in small type, at the moment you leave. It is also the thing people photograph."],
+      ["WHY IT IS NUMBERED", "No. 01 to No. 06 runs in nav order. Somebody who reads three pages has been handed the same object three times. That is how a site starts to feel like a place."],
+      ["WHY IT CANNOT BECOME A LIE", "Every line on the slip already appears, in full, higher up the same page. If a claim is not on the page it does not go on the docket: no results, no numbers we did not print."],
+    ];
+    let ny = 300;
+    notes.forEach(([k, v]) => {
+      T(p, k, 812, ny, { font: F.bodySemi, size: 9.5, color: C.green });
+      T(p, v, 812, ny + 18, { size: 12, color: C.ink2, maxW: 470, lh: 18 });
+      ny += 128;
+      rule(p, 812, ny - 30, 470);
+    });
+
+    T(p, "It is on six pages: Home, Services, Offers, Work, About, Contact. Nothing else on the site changed to make room for it.", M, 690, { size: 12, color: C.muted, maxW: 640 });
+    pageFoot(p, "Easywurld · the spark · the docket", 16);
+  }
+
+  /* ---------------------------- 17 The spark · the line and the strip ---------------------------- */
+  {
+    const p = newPage(pdf, C.paper);
+    eyebrow(p, "The spark · 2 of 2 · the line and the strip", M, 92);
+    T(p, "One blunt line. Same slot. Every page.", M, 118, { font: F.headSemi, size: 40 });
+    T(p, "Under every headline, in mono, behind the same 28-pixel rule. This is the sentence a visitor should be able to repeat to somebody else. Three words only carry if they are said in the same place every time, so the slot never moves.", M, 180, { size: 13.5, color: C.muted, maxW: 1120, lh: 21 });
+
+    const lines = [
+      ["HOME", "Seven services. No invented results."],
+      ["SERVICES", "If you do not need us yet, we will say so."],
+      ["OFFERS", "₦5,000 for the file. That is the whole price, not a deposit."],
+      ["WORK", "Every project here is concept work, and each one says so on its card."],
+      ["CASE STUDY", "Concept work, labelled as concept work. No client is implied."],
+      ["ABOUT", "We are a young studio, and we would rather say it than dress it up."],
+      ["CONTACT", "One message is enough to start. No call required."],
+    ];
+    let y = 252;
+    lines.forEach(([k, v]) => {
+      rule(p, M, y, PW - M * 2);
+      T(p, k, M, y + 11, { font: F.bodySemi, size: 9, color: C.green });
+      rule(p, M + 96, y + 17, 26, C.green);
+      T(p, v, M + 140, y + 9, { font: F.head, size: 18, maxW: 900, lh: 24 });
+      y += 48;
+    });
+
+    /* the footer strip */
+    rr(p, M, 618, PW - M * 2, 78, 0, { fill: C.green });
+    T(p, "THE STRIP UNDER THE FOOTER LINKS", M + 28, 636, { font: F.bodySemi, size: 8.5, color: "#9FB3A6" });
+    T(p, "LAGOS  ·  SEVEN SERVICES  ·  PRICES AS RANGES  ·  CONCEPT WORK LABELLED  ·  NO INVENTED RESULTS  ·  ONE TEAM, FIRST MESSAGE TO HANDOVER", M + 28, 658, { font: F.body, size: 10.5, color: C.paper, maxW: 1150, lh: 18 });
+    T(p, "The page drawings on 3 to 14 show each headline as already drawn; the line sits directly beneath it, and the docket at the foot. Static throughout, so the audit still passes 11 of 11.", M, 712, { size: 11.5, color: C.muted, maxW: 1100 });
+    T(p, "Why these and not a video: a visitor on a phone in Lagos traffic gets one thing from a site. One object, one line and one strip is three things to remember. Motion would add a fourth that nobody can quote.", M, 752, { size: 11.5, color: C.muted, maxW: 1100 });
+    pageFoot(p, "Easywurld · the spark · the line and the strip", 17);
+  }
+
+  /* ---------------------------- 18 Decisions ---------------------------- */
   {
     const p = newPage(pdf);
     eyebrow(p, "Decisions", M, 92);
     T(p, "What you are approving, and what is still blocked.", M, 118, { font: F.headSemi, size: 42, maxW: 1150 });
 
-    T(p, "Approving this approves", M, 200, { font: F.bodySemi, size: 15, color: C.green });
-    ["The layout: the record card, the rules, the numbered rows, the tighter rhythm.", "The brand stays as it is — same cream, beige, green and terracotta, same logo, same Lora and Inter.", "Every page carries it: Home, Services, Offers, Work, Case study, About, Contact.", "Services keeps its detail — one block per service, plus the FAQ. Only the dressing changed.", "Prices stay ranges, with the figure by direct contact."].forEach((t, i) => {
-      T(p, "·", M, 234 + i * 30, { size: 14, color: C.green });
-      T(p, t, M + 18, 232 + i * 30, { size: 14, color: C.ink2, maxW: 1100 });
+    T(p, "Approving this approves", M, 196, { font: F.bodySemi, size: 14, color: C.green });
+    ["The layout: the record card, the rules, the numbered rows, the tighter rhythm.",
+     "The brand as it is — same cream, beige, green and terracotta, same logo, same Lora and Inter.",
+     "Every page: Home, Services, Offers, Work, Case study, About, Contact.",
+     "Services keeps its detail — one block per service, plus the FAQ. Only the dressing changed.",
+     "Prices stay ranges, with the figure by direct contact.",
+     "The docket at the foot of every page, numbered 01 to 06.",
+     "One blunt line under every headline, in the same slot every time.",
+     "The facts strip under the footer links."].forEach((t, i) => {
+      T(p, "·", M, 222 + i * 24, { size: 13, color: C.green });
+      T(p, t, M + 18, 220 + i * 24, { size: 13.5, color: C.ink2, maxW: 1100 });
     });
 
-    rule(p, M, 420, PW - M * 2);
-    T(p, "Still blocked — this document cannot decide these", M, 438, { font: F.bodySemi, size: 15, color: C.reject });
+    rule(p, M, 428, PW - M * 2);
+    T(p, "Closed since the last revision", M, 444, { font: F.bodySemi, size: 13, color: C.green });
+    T(p, "The WhatsApp number. Confirmed: 0905 069 0837 is the line that answers, so every button on the site now leads somewhere real.", M + 300, 444, { size: 12.5, color: C.ink2, maxW: 800, lh: 19 });
+
+    rule(p, M, 486, PW - M * 2);
+    T(p, "Still blocked — this document cannot decide these", M, 502, { font: F.bodySemi, size: 14, color: C.reject });
     const blocked = [
-      ["The WhatsApp number", "The site uses 0905 069 0837 from the brand file. Confirm it is the number that answers, or the call to action is a dead end."],
-      ["The go-live date", "The layout is on the branch, not on the server. Nothing deploys until you name a date and the three items above are closed."],
+      ["The go-live date", "The layout is on the branch, not on the server. Nothing deploys until you name a date."],
       ["Client-held logins", "Promised in copy on Services. The promise is only keepable if handover is done in the client's name."],
       ["The second gate signer", "One person can sign a page off. That is not a gate, it is a habit."],
     ];
-    let y = 476;
+    let y = 540;
     blocked.forEach(([k, v]) => {
       T(p, k, M, y, { font: F.bodySemi, size: 14 });
       T(p, v, M + 300, y, { size: 12.5, color: C.muted, maxW: 800, lh: 19 });
-      y += 74;
+      y += 72;
     });
 
-    rule(p, M, 800, PW - M * 2);
-    T(p, "Nothing in this document is live. The layout exists on the branch; the server still runs the old pages. The brand colour, logo and fonts were not touched.", M, 818, { size: 12.5, color: C.muted, maxW: 1180 });
-    T(p, "Say which page numbers are wrong. I rebuild those before anything is deployed.", M, 852, { size: 13, color: C.ink, maxW: 1180 });
-    pageFoot(p, "Easywurld · decisions", 16);
+    rule(p, M, 792, PW - M * 2);
+    T(p, "Nothing here is live. The brand colour, logo and fonts were not touched. The ₦ sign now has its own one-glyph font, because the typefaces had none and the price was printing without it.", M, 808, { size: 12, color: C.muted, maxW: 1180, lh: 18 });
+    T(p, "Say which page numbers are wrong. I rebuild those before anything is deployed.", M, 850, { size: 13, color: C.ink, maxW: 1180 });
+    pageFoot(p, "Easywurld · decisions", 18);
   }
 
   const bytes = await pdf.save();

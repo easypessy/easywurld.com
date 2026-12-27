@@ -6,6 +6,7 @@ import ProjectCard from "@/components/site/ProjectCard";
 import NotFound from "@/pages/NotFound";
 import { Seo, Reveal } from "@/components/site/Layout";
 import { BRAND } from "@/data/content";
+import HonestLine from "@/components/site/HonestLine";
 
 export default function CaseStudy() {
   const [, params] = useRoute("/projects/:slug");
@@ -48,6 +49,7 @@ export default function CaseStudy() {
           </div>
 
           <h1 style={{ marginTop: 18, maxWidth: "16ch" }}>{p.title}</h1>
+          <HonestLine>Concept work, labelled as concept work. No client is implied.</HonestLine>
           <p className="lead" style={{ maxWidth: "54ch" }}>
             {p.summary}
           </p>

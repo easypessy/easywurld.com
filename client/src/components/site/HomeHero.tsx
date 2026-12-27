@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { BRAND, HOME_HERO, svcSlug } from "@/data/content";
+import HonestLine from "@/components/site/HonestLine";
 
 /** Homepage hero — "The Ledger" direction.
  *  Type on the left, a record on the right. The record answers the three
@@ -26,6 +27,8 @@ export default function HomeHero() {
               <span key={line}>{`${line} `}</span>
             ))}
           </h1>
+
+          <HonestLine>Seven services. No invented results.</HonestLine>
 
           <p className="hero-lead">
             {HOME_HERO.leadLines.join(" ")}

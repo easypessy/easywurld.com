@@ -130,6 +130,26 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 27 December 2026 — the spark: a docket, a line, a strip
+
+**Owner's note: "nothing to spark interest or make it memorable."** Fair. The layout was correct and forgettable. Three devices added, all static, all built on the brand as it is:
+
+1. **The docket.** Every page in the nav now ends with a receipt: what the page was, what happens next, the terms in small type, and a number (No. 01 Home → No. 06 Contact). It is the record card from the hero coming back at the other end of the page. It cannot become a lie: every line on it already appears higher up the same page.
+2. **The honest line.** One blunt sentence under every headline, in mono, behind the same 28px rule, in the same slot on seven pages. *"If you do not need us yet, we will say so."* A voice only carries if it is in the same place every time.
+3. **The footer strip.** The whole studio in one line of mono, under the footer links.
+
+**Nothing moved.** No carousel, no counter, no video: the audit checks for exactly that and still passes 11 of 11. Rejected: a marquee (fails "nothing auto-rotates" and adds motion nobody can quote).
+
+## 27 December 2026 — ₦ was silently missing
+
+Found while drawing the deck: **Inter, Lora and JetBrains Mono have no U+20A6 (₦) in the Latin subsets.** The PDF had been printing "From 5,000" on Offers since the first render, and the live site was relying on whatever font the visitor's device happened to have — on a phone without the glyph that is a hollow box in front of every price.
+
+Fixed at source: a **one-glyph fallback font** (DejaVu, Bitstream Vera licence, notice shipped in `public/fonts/DejaVu-copyright.txt`), subset to U+20A6 alone, declared with `unicode-range` so it downloads only when a price is on the page and cannot touch any other character. It sits after Inter/Lora/Mono in all three stacks. The deck now embeds a matching one-glyph TTF and composites the sign, because pdf-lib draws nothing for a missing glyph and says nothing about it.
+
+**Guarded by tests** (`client/src/components/site/devices.test.tsx`): the two subset files must exist and be non-empty, the `unicode-range` must be declared, and the fallback must be in all three family stacks. A missing glyph is not an error anywhere; it is just gone, so it needs a test rather than a review.
+
+**Verified:** `tsc` clean · **69/69 tests** · build clean · **TEST-003 11/11** · deck 18 pages.
+
 ## 27 December 2026 — the other six pages, in the brand
 
 **Layout pass applied to Services, Offers, Work, Case study, About and Contact.** A CSS layer over the existing structures, not a rewrite — because reading the pages changed the plan.
