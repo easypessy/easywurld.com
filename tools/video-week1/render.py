@@ -50,6 +50,83 @@ GREEN_DEEP = (10, 73, 55)
 RUST = (158, 78, 44)
 MUTED = (95, 102, 89)
 LINE = (219, 211, 196)
+IMAGES_DIR = HERE / "images"
+IMG_H = 1220  # photo zone height in the 1080x1920 frame; text panel below
+_scene_cache = {}
+
+
+def load_scene(name):
+    if name not in _scene_cache:
+        _scene_cache[name] = Image.open(IMAGES_DIR / f"scene-{name}.jpg").convert("RGB")
+    return _scene_cache[name]
+
+
+def cover_crop(img, tw, th, fx=0.5, fy=0.5):
+    """Crop img to fill tw x th, centred on focal point (fx, fy in 0..1)."""
+    sw, sh = img.size
+    scale = max(tw / sw, th / sh)
+    nw, nh = int(sw * scale + 0.5), int(sh * scale + 0.5)
+    resized = img.resize((nw, nh), Image.LANCZOS)
+    x = int(min(max((nw - tw) * fx, 0), nw - tw))
+    y = int(min(max((nh - th) * fy, 0), nh - th))
+    return resized.crop((x, y, x + tw, y + th))
+
+
+def photo_beat_frame(story, beat, idx, total_beats):
+    """Visual version: invented scene photo on top, brand text panel below."""
+    img = Image.new("RGB", (W, H), PAPER)
+    photo = cover_crop(
+        load_scene(beat["scene"]), W, IMG_H,
+        beat.get("fx", 0.5), beat.get("fy", 0.5),
+    )
+    img.paste(photo, (0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, IMG_H, W, IMG_H + 10], fill=RUST)
+
+    # eyebrow pills over the photo (solid cream = readable on any scene)
+    eb = font("Inter-SemiBold.ttf", 30)
+    label1 = "EASYWURLD"
+    w1 = d.textlength(label1, font=eb) + 48
+    d.rounded_rectangle([36, 36, 36 + w1, 96], radius=18, fill=CREAM)
+    d.text((60, 52), label1, font=eb, fill=GREEN)
+    label2 = f"{story['id']} · {story['segment']}"
+    w2 = d.textlength(label2, font=eb) + 48
+    d.rounded_rectangle([36, 112, 36 + w2, 172], radius=18, fill=(20, 23, 15))
+    d.text((60, 128), label2, font=eb, fill=CREAM)
+    counter = f"{idx + 1} / {total_beats}"
+    wc = d.textlength(counter, font=eb) + 48
+    d.rounded_rectangle([W - 36 - wc, 36, W - 36, 96], radius=18, fill=RUST)
+    d.text((W - 36 - wc + 24, 52), counter, font=eb, fill=(255, 255, 255))
+
+    pidgin = beat.get("pidgin", False)
+    first = idx == 0
+    size = 74 if first else 62
+    fname = "Lora-Bold.ttf" if first else "Lora-SemiBold.ttf"
+    fnt = font(fname, size)
+    lines = wrap(d, beat["text"], fnt, W - 180)
+    max_panel_h = 430
+    while (len(lines) * int(size * 1.22) > max_panel_h or len(lines) > 5) and size > 42:
+        size -= 4
+        fnt = font(fname, size)
+        lines = wrap(d, beat["text"], fnt, W - 180)
+    line_h = int(size * 1.22)
+    y = IMG_H + 64
+    text_x = 90
+    if pidgin:
+        d.rectangle([90, y - 6, 98, y - 6 + line_h * len(lines)], fill=RUST)
+        text_x = 122
+    for line in lines:
+        d.text((text_x, y), line, font=fnt, fill=RUST if pidgin else INK)
+        y += line_h
+
+    tick_y = H - 200
+    tick_w = (W - 180 - (total_beats - 1) * 14) // total_beats
+    for i in range(total_beats):
+        x = 90 + i * (tick_w + 14)
+        d.rectangle([x, tick_y, x + tick_w, tick_y + 10], fill=RUST if i <= idx else LINE)
+    small = font("Inter-Regular.ttf", 30)
+    d.text((90, tick_y + 32), story["hook"], font=small, fill=MUTED)
+    return img
 
 
 def font(name, size):
@@ -71,6 +148,8 @@ def wrap(draw, text, fnt, max_w):
 
 
 def beat_frame(story, beat, idx, total_beats):
+    if beat.get("scene"):
+        return photo_beat_frame(story, beat, idx, total_beats)
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     # top band: cream strip + mono eyebrow + rust rule (the "fixed open")
@@ -118,9 +197,17 @@ def beat_frame(story, beat, idx, total_beats):
 
 
 def end_frame(story, close):
-    img = Image.new("RGB", (W, H), GREEN_DEEP)
+    # sunrise Lagos street scene under a deep-green wash (same close, now visual)
+    base = cover_crop(load_scene("street"), W, H, 0.5, 0.5)
+    wash = Image.new("RGB", (W, H), GREEN_DEEP)
+    img = Image.blend(base, wash, 0.82)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 248], fill=GREEN)
+    # soften the header into the wash
+    for yy in range(248, 340):
+        t = (yy - 248) / 92
+        d.rectangle([0, yy, W, yy + 1], fill=tuple(
+            int(GREEN[i] + (GREEN_DEEP[i] - GREEN[i]) * t) for i in range(3)))
     d.rectangle([0, 248, W, 256], fill=RUST)
     eyebrow = font("Inter-SemiBold.ttf", 34)
     d.text((90, 92), "EASYWURLD", font=eyebrow, fill=CREAM)
