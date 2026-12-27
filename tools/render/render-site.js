@@ -240,7 +240,7 @@ function phoneShell(page, x, yTop, draw) {
       ry += 152;
     });
     rule(p, M, 690, PW - M * 2);
-    T(p, "Pages 3–14 are the pages, desktop and phone. Page 15 is the audit. Pages 16 and 17 are the two things added to make it stick. Page 18 is what you are approving.", M, 706, { size: 12, color: C.muted, maxW: 1120 });
+    T(p, "Pages 3–14 are the pages, desktop and phone. Page 15 is the audit. Pages 16 and 17 are the two things added to make it stick. Page 18 is the motion. Page 19 is what you are approving.", M, 706, { size: 12, color: C.muted, maxW: 1120 });
     pageFoot(p, "Easywurld · the whole site", 2);
   }
 
@@ -774,12 +774,79 @@ function phoneShell(page, x, yTop, draw) {
     rr(p, M, 618, PW - M * 2, 78, 0, { fill: C.green });
     T(p, "THE STRIP UNDER THE FOOTER LINKS", M + 28, 636, { font: F.bodySemi, size: 8.5, color: "#9FB3A6" });
     T(p, "LAGOS  ·  SEVEN SERVICES  ·  PRICES AS RANGES  ·  CONCEPT WORK LABELLED  ·  NO INVENTED RESULTS  ·  ONE TEAM, FIRST MESSAGE TO HANDOVER", M + 28, 658, { font: F.body, size: 10.5, color: C.paper, maxW: 1150, lh: 18 });
-    T(p, "The page drawings on 3 to 14 show each headline as already drawn; the line sits directly beneath it, and the docket at the foot. Static throughout, so the audit still passes 11 of 11.", M, 712, { size: 11.5, color: C.muted, maxW: 1100 });
-    T(p, "Why these and not a video: a visitor on a phone in Lagos traffic gets one thing from a site. One object, one line and one strip is three things to remember. Motion would add a fourth that nobody can quote.", M, 752, { size: 11.5, color: C.muted, maxW: 1100 });
+    T(p, "The page drawings on 3 to 14 show each headline as already drawn; the line sits directly beneath it, and the docket at the foot. Page 18 covers how both arrive.", M, 712, { size: 11.5, color: C.muted, maxW: 1100 });
+    T(p, "Why these and not a video: a visitor on a phone in Lagos traffic gets one thing from a site. One object, one line and one strip is three things to remember. A video would add a fourth that nobody can quote.", M, 752, { size: 11.5, color: C.muted, maxW: 1100 });
     pageFoot(p, "Easywurld · the spark · the line and the strip", 17);
   }
 
-  /* ---------------------------- 18 Decisions ---------------------------- */
+  /* ---------------------------- 18 The motion ---------------------------- */
+  {
+    const p = newPage(pdf, C.paper);
+    eyebrow(p, "The motion · what moves, and what never does", M, 92);
+    T(p, "Nothing loops. Everything arrives once.", M, 118, { font: F.headSemi, size: 42 });
+    T(p, "You asked for animation. The temptation is a carousel, a counting number, a logo that spins — the three things the audit exists to catch, and the three a reader learns to ignore. What is here is nine entrances of 340 to 620 milliseconds. Each plays once, as the thing is first seen, and then stays still for good.", M, 180, { size: 13.5, color: C.muted, maxW: 1130, lh: 21 });
+
+    const dash = (x, y, w, color = C.line) => { for (let i = 0; i < w; i += 7) rule(p, x + i, y, Math.min(4, w - i), color); };
+
+    /* three frames of one arrival: the docket settling, then the barcode */
+    const frames = [
+      { x: 96, off: 18, bars: 0, cap: ["0 ms", "18 px below its place, not yet seen"] },
+      { x: 452, off: 6, bars: 0.45, cap: ["180 ms", "arrived; the barcode begins printing"] },
+      { x: 808, off: 0, bars: 1, cap: ["620 ms", "printed, and it stays there"] },
+    ];
+    frames.forEach(({ x, off, bars, cap }) => {
+      rule(p, x, 246, 340, C.line);
+      const y = 258 + off;
+      rr(p, x, y, 340, 148, 0, { fill: C.paper, stroke: C.line });
+      T(p, "EASYWURLD", x + 16, y + 13, { font: F.bodySemi, size: 7.5, color: C.muted });
+      T(p, "No. 01", x + 292, y + 13, { font: F.bodySemi, size: 7.5, color: C.green });
+      dash(x + 16, y + 30, 308);
+      T(p, "Seven things, one team, one price list.", x + 16, y + 40, { font: F.head, size: 13, maxW: 300, lh: 18 });
+      dash(x + 16, y + 92, 308);
+      T(p, "no hourly rate · results never promised", x + 16, y + 100, { font: F.body, size: 8, color: C.muted });
+      let bx = x + 16;
+      const barsW = 150 * bars;
+      const pattern = [1, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 1];
+      let bi = 0;
+      while (bx < x + 16 + barsW) { const w = pattern[bi % pattern.length]; rule(p, bx, y + 122, w, C.ink, 18); bx += w + 3; bi++; }
+      T(p, cap[0], x, 428, { font: F.bodySemi, size: 9.5, color: C.green });
+      T(p, cap[1], x, 446, { size: 11, color: C.muted, maxW: 320, lh: 15 });
+    });
+
+    /* the two lists */
+    T(p, "Moves, once", 96, 520, { font: F.bodySemi, size: 12, color: C.green });
+    [
+      "The honest line's rule draws itself — 440 ms.",
+      "The sentence under it rises 10 px — 360 ms.",
+      "The docket settles, then its barcode prints — 500 ms, then 620 ms.",
+      "The footer facts arrive one after another, 55 ms apart.",
+      "The band under the hero prints eight words left to right — then stops.",
+      "The hero's three answers land in order as the page opens.",
+      "A text link's rule thickens on hover — 260 ms.",
+    ].forEach((t, i) => {
+      rule(p, 96, 546 + i * 30, 600);
+      T(p, t, 96, 556 + i * 30, { size: 12, color: C.ink2, maxW: 590 });
+    });
+
+    T(p, "Never moves", 760, 520, { font: F.bodySemi, size: 12, color: C.reject });
+    [
+      "A carousel, or anything that rotates by itself.",
+      "An infinite marquee. The old home page had one; it is gone.",
+      "A number counting up to a figure.",
+      "Parallax, or anything that slides while you read.",
+      "Any animation at all, for anyone whose device asks for less motion.",
+    ].forEach((t, i) => {
+      rule(p, 760, 546 + i * 30, 584);
+      T(p, t, 760, 556 + i * 30, { size: 12, color: C.ink2, maxW: 574 });
+    });
+
+    rule(p, M, 764, PW - M * 2);
+    T(p, "Reduced motion is not a courtesy here. The observer adds the finished state immediately, so a reader who asked for stillness gets the whole page with nothing in flight — and if the script never runs at all, the content is already visible and simply does not move.", M, 780, { size: 11.5, color: C.muted, maxW: 1180, lh: 18 });
+    T(p, "The audit's 'nothing auto-rotates' check was only looking at JavaScript timers. It now reads the stylesheet too, which is how the old marquee was found. Eleven of eleven still pass.", M, 824, { size: 11.5, color: C.muted, maxW: 1180, lh: 18 });
+    pageFoot(p, "Easywurld · the motion", 18);
+  }
+
+  /* ---------------------------- 19 Decisions ---------------------------- */
   {
     const p = newPage(pdf);
     eyebrow(p, "Decisions", M, 92);
@@ -793,7 +860,7 @@ function phoneShell(page, x, yTop, draw) {
      "Prices stay ranges, with the figure by direct contact.",
      "The docket at the foot of every page, numbered 01 to 06.",
      "One blunt line under every headline, in the same slot every time.",
-     "The facts strip under the footer links."].forEach((t, i) => {
+     "The facts strip under the footer links.", "Entrance motion only: 340–620 ms, one shot, nothing loops, and none at all under reduced motion."].forEach((t, i) => {
       T(p, "·", M, 222 + i * 24, { size: 13, color: C.green });
       T(p, t, M + 18, 220 + i * 24, { size: 13.5, color: C.ink2, maxW: 1100 });
     });
@@ -819,7 +886,7 @@ function phoneShell(page, x, yTop, draw) {
     rule(p, M, 792, PW - M * 2);
     T(p, "Nothing here is live. The brand colour, logo and fonts were not touched. The ₦ sign now has its own one-glyph font, because the typefaces had none and the price was printing without it.", M, 808, { size: 12, color: C.muted, maxW: 1180, lh: 18 });
     T(p, "Say which page numbers are wrong. I rebuild those before anything is deployed.", M, 850, { size: 13, color: C.ink, maxW: 1180 });
-    pageFoot(p, "Easywurld · decisions", 18);
+    pageFoot(p, "Easywurld · decisions", 19);
   }
 
   const bytes = await pdf.save();

@@ -130,6 +130,27 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 27 December 2026 — motion, and the marquee that should never have been there
+
+**Owner: "add some animation also."** Done, and it turned up an old lie in the process.
+
+**Nine entrances, 340–620 ms, each plays once:**
+· the honest line's rule draws itself, then the sentence rises 10 px;
+· the docket settles, then its barcode prints across it left to right;
+· the footer facts arrive one after another, 55 ms apart;
+· the hero's three answers land in order as the page opens;
+· a text link's rule thickens on hover by 1 px — no lift, no shadow.
+
+**Nothing loops.** No carousel, no counting number, no parallax, nothing that moves while you read.
+
+**What the animation request exposed:** the old home page still carried an **infinite CSS marquee** (`.marquee-track { animation: mq 38s linear infinite }`). The audit's "nothing auto-rotates" check only ever read JavaScript for `setInterval`/`autoplay`, so it had been passing this for weeks — and my own deck page said "nothing scrolls". Both were wrong.
+
+Fixed: the marquee is gone. The same eight words are now the **band under the hero**, which prints in once from the left and stops. The audit now reads the stylesheet too (`animation: … infinite`) and would fail on it. The `live-tag` dot on project cards was the other infinite animation; it pulses three times and settles.
+
+**Reduced motion is the default state, not an exception.** Every animation hangs off an `.in` class added by an observer; without JavaScript the content is already visible and simply never moves, and with `prefers-reduced-motion` the class lands immediately with animation switched off. Tested: no `infinite` anywhere in the CSS, no base element that starts at `opacity: 0`, and every animated selector covered by a reduced-motion block.
+
+**Verified:** `tsc` clean · **72/72 tests** · build clean · **TEST-003 11/11** (with the tightened check) · deck 19 pages.
+
 ## 27 December 2026 — the spark: a docket, a line, a strip
 
 **Owner's note: "nothing to spark interest or make it memorable."** Fair. The layout was correct and forgettable. Three devices added, all static, all built on the brand as it is:

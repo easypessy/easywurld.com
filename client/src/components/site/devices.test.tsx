@@ -87,3 +87,43 @@ describe("the naira sign", () => {
     expect(notice).toContain("Bitstream");
   });
 });
+
+describe("the motion", () => {
+  const css = readFileSync(path.join(root, "src/index.css"), "utf8");
+
+  it("never loops: no infinite animation anywhere", () => {
+    expect(css).not.toMatch(/animation[^;{}]*infinite/);
+  });
+
+  it("is entrance only, so a page with no JavaScript still shows the content", () => {
+    /* the animated state is attached to .in, never to the base element: if the
+       observer never runs, everything is simply already there */
+    expect(css).toContain(".docket.in {");
+    expect(css).toContain(".honest-line.in {");
+    expect(css).toContain(".ftr-strip.in span {");
+    expect(css).not.toMatch(/\.docket\s*\{[^}]*opacity:\s*0/);
+  });
+
+  it("is switched off for reduced motion, including the barcode", () => {
+    /* every reduced-motion block in the file, concatenated: the site has
+       several, and a selector only has to be covered by one of them */
+    const blocks: string[] = [];
+    const re = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(css))) {
+      let i = m.index + m[0].length - 1;
+      let depth = 0;
+      for (; i < css.length; i++) {
+        if (css[i] === "{") depth++;
+        else if (css[i] === "}" && --depth === 0) break;
+      }
+      blocks.push(css.slice(m.index, i + 1));
+    }
+    const all = blocks.join("\n");
+    expect(blocks.length).toBeGreaterThan(2);
+    [".docket.in", ".honest-line.in", ".ftr-strip.in span", ".ledger-card dl > div", ".band.in .band-item"].forEach(sel => {
+      expect(all, `${sel} is not switched off`).toContain(sel);
+    });
+    expect(all).toContain("animation: none !important");
+  });
+});

@@ -1263,41 +1263,6 @@ section {
     transform 0.44s var(--ease);
 }
 
-.marquee {
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  background: var(--beige);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: mq 38s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 30px;
-  font-family: var(--fm);
-  font-size: var(--t-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.marquee-item::after {
-  content: "◆";
-  color: var(--accent);
-  font-size: 0.55rem;
-}
-@keyframes mq {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1319,7 +1284,7 @@ section {
   .ftr,
   .ew-launch,
   .ew-panel,
-  .marquee {
+  .band {
     display: none;
   }
 }
@@ -1351,7 +1316,7 @@ section {
   border-radius: 50%;
   background: #7ed9a0;
   box-shadow: 0 0 0 0 rgba(126, 217, 160, 0.7);
-  animation: livepulse 2.2s infinite;
+  animation: livepulse 2.2s 3;
 }
 @keyframes livepulse {
   0% {
@@ -1492,9 +1457,6 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-  .marquee-track {
-    animation: none !important;
   }
 }
 
@@ -2284,14 +2246,6 @@ img {
   border-color: var(--green);
 }
 
-/* the marquee stays, but it stops shouting */
-.marquee {
-  opacity: 0.62;
-  font-family: var(--fm);
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 
 /* motion: one reveal, 180ms, and it is gone if the reader asked for less */
 @media (prefers-reduced-motion: reduce) {
@@ -2731,5 +2685,193 @@ h2 {
   }
   .docket-code {
     height: 28px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   MOTION — one shot, on arrival, never replayed.
+
+   Rules that keep this honest:
+   · Nothing loops, scrolls, rotates or auto-plays. The audit checks for it.
+   · Every animation is an *entrance*: without JavaScript the element is
+     already visible and simply does not move. Nothing waits to be revealed.
+   · prefers-reduced-motion turns all of it off, and the observers add the
+     class immediately, so reduced-motion users see the finished state.
+   · Short: 340–620 ms. Long enough to notice, short enough to stay out of
+     the way of reading.
+   --------------------------------------------------------------------- */
+
+@keyframes ew-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ew-rule-draw {
+  from { width: 0; }
+  to   { width: 28px; }
+}
+@keyframes ew-slip-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ew-print {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* the honest line: the rule draws itself, then the sentence arrives */
+.honest-line.in::before {
+  animation: ew-rule-draw 0.44s var(--ease) both;
+}
+.honest-line.in {
+  animation: ew-rise 0.36s var(--ease) 0.06s both;
+}
+
+/* the docket: the slip settles, then the barcode prints across it */
+.docket.in {
+  animation: ew-slip-in 0.5s var(--ease) both;
+}
+.docket-code {
+  transform-origin: left center;
+}
+.docket.in .docket-code {
+  animation: ew-print 0.62s var(--ease) 0.16s both;
+}
+
+/* the footer strip: facts arrive one after another, 55 ms apart */
+.ftr-strip.in span {
+  animation: ew-rise 0.4s var(--ease) both;
+}
+.ftr-strip.in span:nth-child(1) { animation-delay: 0.02s; }
+.ftr-strip.in span:nth-child(2) { animation-delay: 0.075s; }
+.ftr-strip.in span:nth-child(3) { animation-delay: 0.13s; }
+.ftr-strip.in span:nth-child(4) { animation-delay: 0.185s; }
+.ftr-strip.in span:nth-child(5) { animation-delay: 0.24s; }
+.ftr-strip.in span:nth-child(6) { animation-delay: 0.295s; }
+.ftr-strip.in span:nth-child(7) { animation-delay: 0.35s; }
+
+/* the record card in the hero: the three answers land in order, on load */
+.ledger-card dl > div,
+.ledger-card .ledger-does li {
+  animation: ew-rise 0.42s var(--ease) both;
+}
+.ledger-card dl > div:nth-child(1) { animation-delay: 0.18s; }
+.ledger-card dl > div:nth-child(2) { animation-delay: 0.24s; }
+.ledger-card dl > div:nth-child(3) { animation-delay: 0.3s; }
+.ledger-card .ledger-does li:nth-child(1) { animation-delay: 0.36s; }
+.ledger-card .ledger-does li:nth-child(2) { animation-delay: 0.4s; }
+.ledger-card .ledger-does li:nth-child(3) { animation-delay: 0.44s; }
+.ledger-card .ledger-does li:nth-child(4) { animation-delay: 0.48s; }
+.ledger-card .ledger-does li:nth-child(5) { animation-delay: 0.52s; }
+.ledger-card .ledger-does li:nth-child(6) { animation-delay: 0.56s; }
+.ledger-card .ledger-does li:nth-child(7) { animation-delay: 0.6s; }
+
+/* the one gesture the whole site shares: a link's rule slides, a button's
+   arrow steps. Colour and position only — nothing lifts off the page. */
+/* the rule under a text link is drawn as a background so it can thicken on
+   hover without moving the line of text by a pixel */
+.textlink {
+  border-bottom: 0;
+  padding-bottom: 3px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: color 0.18s var(--ease), background-size 0.26s var(--ease);
+}
+.textlink:hover,
+.textlink:focus-visible {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honest-line.in,
+  .honest-line.in::before,
+  .docket.in,
+  .docket.in .docket-code,
+  .ftr-strip.in span,
+  .ledger-card dl > div,
+  .ledger-card .ledger-does li {
+    animation: none !important;
+  }
+  .docket-code {
+    transform: none !important;
+  }
+  .textlink {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   THE BAND under the hero, replacing the infinite marquee.
+   The same eight facts, printed in once from the left, then still.
+   --------------------------------------------------------------------- */
+.band {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--beige);
+  padding: 14px 0;
+}
+
+.band-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  padding-inline: 24px;
+}
+
+.band-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 14px;
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  opacity: 0.72;
+}
+
+.band-item:not(:last-child)::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: 10px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* the print-in: 40 ms apart, once, from the left */
+.band.in .band-item {
+  animation: ew-band-in 0.44s var(--ease) both;
+}
+.band.in .band-item:nth-child(1) { animation-delay: 0.02s; }
+.band.in .band-item:nth-child(2) { animation-delay: 0.06s; }
+.band.in .band-item:nth-child(3) { animation-delay: 0.1s; }
+.band.in .band-item:nth-child(4) { animation-delay: 0.14s; }
+.band.in .band-item:nth-child(5) { animation-delay: 0.18s; }
+.band.in .band-item:nth-child(6) { animation-delay: 0.22s; }
+.band.in .band-item:nth-child(7) { animation-delay: 0.26s; }
+.band.in .band-item:nth-child(8) { animation-delay: 0.3s; }
+
+@keyframes ew-band-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 0.72; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band.in .band-item {
+    animation: none !important;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 720px) {
+  .band-track {
+    justify-content: flex-start;
+  }
+  .band-item {
+    font-size: 0.66rem;
   }
 }

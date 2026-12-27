@@ -70,13 +70,13 @@
       "id": "reduced-motion",
       "label": "Reduced motion honoured",
       "ok": true,
-      "note": "7 blocks"
+      "note": "10 blocks"
     },
     {
       "id": "no-carousel",
       "label": "Nothing auto-rotates",
       "ok": true,
-      "note": "no autoplay or index timer"
+      "note": "no autoplay, no index timer, no infinite CSS animation"
     },
     {
       "id": "img-dimensions",

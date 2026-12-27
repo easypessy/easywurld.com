@@ -76,7 +76,7 @@ const imgs = [...src.matchAll(/<img\b[\s\S]*?\/?>/g)].map(m => m[0]);
 const checks = [
   { id: "focus-visible", label: "Focus is never removed", ok: /:focus-visible\s*{[^}]*outline:\s*2px/.test(css), note: "2px ring at 3px offset" },
   { id: "reduced-motion", label: "Reduced motion honoured", ok: /prefers-reduced-motion/.test(css), note: `${(css.match(/prefers-reduced-motion/g) || []).length} blocks` },
-  { id: "no-carousel", label: "Nothing auto-rotates", ok: !/setInterval\(\s*\(\s*\)\s*=>\s*set\w*Idx|autoplay/i.test(src), note: "no autoplay or index timer" },
+  { id: "no-carousel", label: "Nothing auto-rotates", ok: !/setInterval\(\s*\(\s*\)\s*=>\s*set\w*Idx|autoplay/i.test(src) && !/animation:[^;{}]*infinite/i.test(css), note: !/animation:[^;{}]*infinite/i.test(css) ? "no autoplay, no index timer, no infinite CSS animation" : "an infinite CSS animation is still in the stylesheet" },
   { id: "img-dimensions", label: "Images declare width and height", ok: imgs.length > 0 && imgs.every(t => /width=/.test(t) && /height=/.test(t)), note: `${imgs.length} <img> found — prevents layout shift` },
   { id: "img-alt", label: "Every image has alt text (or is decorative)", ok: imgs.every(t => /alt=/.test(t)), note: 'alt="" allowed for decoration' },
   { id: "labels", label: "Form fields have labels", ok: /<label/.test(src), note: `${(src.match(/<label/g) || []).length} <label> elements` },

@@ -11,13 +11,13 @@ import {
   HOME_SERVICES,
   HOME_WHY,
   HOME_WORK,
-  MARQUEE,
   svcSlug,
 } from "@/data/content";
 import { ANSWERS } from "@/data/answers";
 import ProjectCard from "@/components/site/ProjectCard";
 import HomeHero from "@/components/site/HomeHero";
 import { Seo, Reveal } from "@/components/site/Layout";
+import FooterBand from "@/components/site/FooterBand";
 
 export default function Home() {
   const feature = projects.filter(p => (p.weight ?? 1) >= 2).slice(0, 6);
@@ -28,19 +28,11 @@ export default function Home() {
       {/* HERO — the headline fills the first screen */}
       <HomeHero />
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map(dup => (
-            <div key={dup} style={{ display: "flex" }}>
-              {MARQUEE.map(t => (
-                <span className="marquee-item" key={t}>
-                  {t}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* The band that used to scroll forever. It now prints in once and
+          stops: an infinite marquee is the one thing the audit's own rule
+          ("nothing auto-rotates") was written to catch, and nobody can quote a
+          line that keeps moving. Same words, all of them. */}
+      <FooterBand />
 
       {/* PROBLEMS */}
       <section>

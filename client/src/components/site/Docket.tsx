@@ -9,6 +9,8 @@
  * It is decoration with a job: no claim here is invented, and every line is
  * already true somewhere else on the page.
  */
+import useInView from "@/components/site/useInView";
+
 export type DocketProps = {
   /** Position in the series. Home is 01, and it runs in nav order. */
   no: string;
@@ -23,8 +25,10 @@ export type DocketProps = {
 };
 
 export default function Docket({ no, line, held, next, terms }: DocketProps) {
+  const ref = useInView<HTMLElement>();
+
   return (
-    <aside className="docket" aria-label="Docket">
+    <aside className="docket" aria-label="Docket" ref={ref}>
       <div className="docket-top">
         <span className="docket-brand">Easywurld</span>
         <span className="docket-no">No. {no}</span>

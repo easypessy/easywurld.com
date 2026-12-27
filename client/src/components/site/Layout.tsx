@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
+import FooterStrip from "@/components/site/FooterStrip";
 import { Mail, Menu, X } from "lucide-react";
 import { BRAND, SITE_URL } from "@/data/content";
 import { LEAD_COPY } from "@/data/leads";
@@ -308,15 +309,7 @@ function Footer() {
             </div>
           </div>
         </div>
-        <div className="ftr-strip" aria-label="The studio in one line">
-          <span>Lagos</span>
-          <span>Seven services</span>
-          <span>Prices as ranges</span>
-          <span>Concept work labelled</span>
-          <span>No invented results</span>
-          <span>One team, first message to handover</span>
-          <span>Written scope before anything starts</span>
-        </div>
+        <FooterStrip />
         <div className="ftr-base">
           <span>
             © {new Date().getFullYear()} Easywurld. All rights reserved.
