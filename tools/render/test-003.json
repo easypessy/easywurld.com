@@ -5,47 +5,57 @@
   "contrast": [
     {
       "pair": "ink on cream",
-      "ratio": 17.36,
+      "ratio": 14.96,
       "pass": true
     },
     {
       "pair": "ink-2 on cream",
-      "ratio": 11.64,
+      "ratio": 8.33,
       "pass": true
     },
     {
       "pair": "muted on cream",
-      "ratio": 5.82,
+      "ratio": 4.91,
       "pass": true
     },
     {
       "pair": "green on cream",
-      "ratio": 9.54,
+      "ratio": 8.04,
       "pass": true
     },
     {
       "pair": "ink on beige",
-      "ratio": 15.89,
+      "ratio": 15.26,
       "pass": true
     },
     {
       "pair": "muted on beige",
-      "ratio": 5.32,
+      "ratio": 5.01,
       "pass": true
     },
     {
       "pair": "green on beige",
-      "ratio": 8.73,
+      "ratio": 8.2,
       "pass": true
     },
     {
       "pair": "paper on green",
-      "ratio": 9.95,
+      "ratio": 9.25,
       "pass": true
     },
     {
       "pair": "paper on green-deep",
-      "ratio": 12.8,
+      "ratio": 9.88,
+      "pass": true
+    },
+    {
+      "pair": "accent on cream",
+      "ratio": 4.84,
+      "pass": true
+    },
+    {
+      "pair": "accent on beige",
+      "ratio": 4.94,
       "pass": true
     }
   ],
@@ -122,7 +132,7 @@
       "path": "/",
       "name": "Home",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -130,7 +140,7 @@
       "path": "/services",
       "name": "Services",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -138,7 +148,7 @@
       "path": "/offers",
       "name": "Offers",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -146,7 +156,7 @@
       "path": "/projects",
       "name": "Work",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -154,7 +164,7 @@
       "path": "/about",
       "name": "About",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -162,7 +172,7 @@
       "path": "/contact",
       "name": "Contact",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -170,7 +180,7 @@
       "path": "/free-review",
       "name": "Free review",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -178,7 +188,7 @@
       "path": "/answers",
       "name": "Answers",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -186,7 +196,7 @@
       "path": "/privacy",
       "name": "Privacy",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     },
@@ -194,7 +204,7 @@
       "path": "/no-such-page",
       "name": "404",
       "status": 200,
-      "bytes": 20454,
+      "bytes": 20470,
       "title": "Easywurld — websites and Google help for Lagos businesses",
       "hasPrerender": true
     }

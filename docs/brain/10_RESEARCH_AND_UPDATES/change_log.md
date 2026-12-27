@@ -130,6 +130,19 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 27 December 2026 — Owner ruling: keep the brand. Layout only.
+
+**The owner's ruling, recorded verbatim in effect: "it only changing the design idea not the colour or font."** Everything I proposed that touched identity is withdrawn.
+
+- **Palette restored to the brand, verbatim from the file:** cream `#FBE7C5` page, beige `#F1EBDF` panels, ink `#14170F` / `#3D4438`, muted `#5F6659`, green `#144D3C` / deep `#0A4937`, terracotta accent `#9E4E2C`, line `#DBD3C4`.
+- **The logo is back:** `mark.png` / `mark-256.webp` in the header, `mark-light.png` in the footer. The three-rule mark I drew is **kept on disk, used nowhere, named as superseded** — it was not deleted.
+- **Fonts were never changed:** Lora, Inter and JetBrains Mono, self-hosted, as they were. Checked before claiming it.
+- **My "the terracotta is rejected" page in the Ledger deck is withdrawn.** The owner overruled it. The deck (EW-TOOL-1226-A colour argument) is **superseded as a colour ruling** and stands only as a layout document. Recorded rather than quietly deleted, because a design argument that gets overruled should say so in writing.
+- **What stays new:** the layout. Asymmetric hero with the record card, numbered sections, hairline rules, mono labels, buttons that change colour instead of lifting, 2 px focus ring, 44 px targets.
+- **Contrast recomputed on the brand palette — 11 pairs, all AA.** Tightest: **accent on cream 4.84:1**, accent on beige 4.94:1. Both pass, and both are now checked on every run of TEST-003 for exactly that reason.
+- **Verified after the revert:** `tsc` clean · 60/60 tests · build clean · TEST-003 11/11.
+- `easywurld-whole-site-review.pdf` re-rendered in the brand palette; page 3 shows the cream page and the beige record card as they will actually ship.
+
 ## 26 December 2026 — TEST-003 run, and the whole site drawn for approval
 
 **TEST-003 — 11 automated checks, 10 routes, 8 assets. 11/11 pass.**

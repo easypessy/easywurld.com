@@ -45,6 +45,9 @@ const pairs = [
   ["ink", "cream"], ["ink-2", "cream"], ["muted", "cream"], ["green", "cream"],
   ["ink", "beige"], ["muted", "beige"], ["green", "beige"],
   ["paper", "green"], ["paper", "green-deep"],
+  /* the accent is the tightest pair in the brand palette: 4.84:1 on cream,
+     4.94:1 on beige. It passes, and it is checked every run for that reason. */
+  ["accent", "cream"], ["accent", "beige"],
 ];
 const contrast = pairs.map(([f, b]) => ({
   pair: `${f} on ${b}`,

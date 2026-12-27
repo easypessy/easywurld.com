@@ -12,10 +12,11 @@ const DIR = __dirname;
 const read = (p) => fs.readFileSync(path.join(DIR, p));
 
 const C = {
-  paper: "#FBFAF7", ink: "#14170F", ink2: "#33372F", muted: "#66625A",
-  faint: "#9A958B", line: "#E3DFD6", green: "#1F4A3F", deep: "#16382F",
-  wash: "#EDF1EE", white: "#FFFFFF", deck: "#EFEBE4", chrome: "#F4F2ED",
-  reject: "#8A3B2A",
+  /* the brand, unchanged — this document shows the site as it will be */
+  paper: "#FBF9F4", ink: "#14170F", ink2: "#3D4438", muted: "#5F6659",
+  faint: "#8C8678", line: "#DBD3C4", green: "#144D3C", deep: "#0A4937",
+  cream: "#FBE7C5", wash: "#F1EBDF", white: "#FFFFFF", deck: "#E7DECB",
+  chrome: "#F1EBDF", accent: "#9E4E2C", reject: "#9E4E2C",
 };
 
 const hex = (h) => {
@@ -117,7 +118,7 @@ function pageFoot(p, label, n, h = PH) {
 /* a desktop screen: browser chrome, nav, then whatever the page draws */
 function screen(pdf, url, active) {
   const p = newPage(pdf, C.deck);
-  rr(p, 60, 60, PW - 120, PH - 150, 10, { fill: C.paper });
+  rr(p, 60, 60, PW - 120, PH - 150, 10, { fill: C.cream });
   rr(p, 60, 60, PW - 120, 34, 10, { fill: C.chrome });
   [0, 1, 2].forEach((i) => p.drawCircle({ x: 84 + i * 18, y: PH - 77, size: 4.5, color: hex(C.line) }));
   rr(p, 150, 68, 460, 20, 4, { fill: C.white, stroke: C.line });
@@ -137,7 +138,7 @@ function screen(pdf, url, active) {
 function phoneShell(page, x, yTop, draw) {
   const w = 390, h = 812;
   rr(page, x - 10, yTop - 10, w + 20, h + 20, 46, { fill: "#121311" });
-  rr(page, x, yTop, w, h, 36, { fill: C.paper });
+  rr(page, x, yTop, w, h, 36, { fill: C.cream });
   rr(page, x + w / 2 - 52, yTop + h - 20, 104, 5, 3, { fill: "#D5D0C6" });
   draw({ w, h, x, y: yTop, page, pad: 24 });
   /* the clock last, so a dark header cannot swallow it */
