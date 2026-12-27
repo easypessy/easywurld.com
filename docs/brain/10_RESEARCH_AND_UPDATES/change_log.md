@@ -140,6 +140,8 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 
 **What the layer does:** `svc-short` becomes a three-column hairline strip; `svc-items` a two-column list with one rule per row; `svc-faq-item` loses its boxes and becomes ruled rows; cards and work cards become paper with a hairline and hover changes **border colour only** (no lift); `filters` become one line with mono counts; offers tables get a real header and ruled rows; case-study blocks get a hairline and mono kickers; `.pull` gets an accent left rule; `.note` and `.hint` set in mono.
 
+**Deck corrected, same day.** The review PDF was 15 pages and claimed three things that were no longer true: it approved "paper, one ink, one green" and "the new mark", and it had no About page while the site has one. Revision D is **16 pages** — About desktop added as page 14, TEST-003 and Decisions renumbered — and page 16 now approves *the layout only*, naming the brand as fixed. Page 15's contrast column carries the eleven brand pairs (closest: terracotta on cream, 4.84:1).
+
 **Verified:** `tsc` clean · **60/60 tests** · build clean · **TEST-003 11/11**.
 
 ## 27 December 2026 — Owner ruling: keep the brand. Layout only.

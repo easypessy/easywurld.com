@@ -585,7 +585,42 @@ function phoneShell(page, x, yTop, draw) {
     pageFoot(p, "Easywurld · Contact · phone", 13, PHM);
   }
 
-  /* ---------------------------- 14 TEST-003 ---------------------------- */
+  /* ---------------------------- 14 About ---------------------------- */
+  {
+    const p = screen(pdf, "easywurld.com/about", "About");
+    eyebrow(p, "03 / About", 108, 206);
+    T(p, "A small studio that cares about the details.", 108, 230, { font: F.headSemi, size: 44, maxW: 760, lh: 52 });
+    rule(p, 108, 322, PW - 120 - 96);
+
+    T(p, "Easywurld is a small digital studio in Lagos. We work with small businesses that want careful work, without the drama that usually comes with it.", 108, 348, { size: 16, color: C.ink2, maxW: 500, lh: 26 });
+    T(p, "We started because we kept seeing the same thing: a business hires a designer, a writer, someone for social media and a developer. Each does good work, but they do not talk to each other, so the business says four different things in four different voices.", 108, 434, { size: 13.5, color: C.muted, maxW: 500, lh: 21 });
+    T(p, "So the plan, the design, the words and the systems stay in one place.", 108, 542, { size: 13.5, color: C.muted, maxW: 500, lh: 21 });
+
+    T(p, "What we are honest about", 700, 348, { font: F.bodySemi, size: 15 });
+    T(p, "We are a young studio. All the work on this site is concept or sample work, and every project says so on its card. No logos we have not earned, no invented testimonials, no sales numbers we cannot prove. Every project has a case study that explains the problem, the choice we made and what we would change.", 700, 372, { size: 12.5, color: C.muted, maxW: 520, lh: 19 });
+    T(p, "What we turn down", 700, 470, { font: F.bodySemi, size: 15 });
+    T(p, "Work that needs a claim we cannot back up. Systems that pretend to be a person where that matters — health, money, anything with a legal result. And if the honest answer is that you do not need us yet, we say so.", 700, 494, { size: 12.5, color: C.muted, maxW: 520, lh: 19 });
+
+    rr(p, 108, 578, PW - 120 - 96, 176, 3, { fill: C.wash });
+    eyebrow(p, "How we work", 136, 600);
+    T(p, "Four steps, in order. Each one ends with something real.", 136, 622, { font: F.headSemi, size: 22 });
+    const steps = [
+      ["You talk to the person doing the work", "No one passes messages along, and no one new takes over after the first meeting."],
+      ["We write things down", "The plan, the words, the decisions. If it is not written down, it is not agreed."],
+      ["Everything is handed to you", "Templates, content plans, guides, logins in your name."],
+      ["We tell you when to stop", "Spending past the point of return is the commonest way a small business loses money."],
+    ];
+    steps.forEach(([k, v], i) => {
+      const x = 136 + (i % 2) * 540;
+      const yy = 664 + Math.floor(i / 2) * 46;
+      T(p, k, x, yy, { font: F.bodySemi, size: 12.5 });
+      T(p, v, x, yy + 17, { size: 11, color: C.muted, maxW: 500, lh: 15 });
+    });
+    T(p, "The copy on this page is unchanged. It was written before the layout moved, and it has not been rewritten to suit a drawing.", 108, 776, { size: 11.5, color: C.muted, maxW: 1160 });
+    pageFoot(p, "Easywurld · About · desktop", 14);
+  }
+
+  /* ---------------------------- 15 TEST-003 ---------------------------- */
   {
     const p = newPage(pdf);
     eyebrow(p, "TEST-003 · the gate", M, 92);
@@ -615,16 +650,16 @@ function phoneShell(page, x, yTop, draw) {
     });
 
     /* contrast column */
-    T(p, "Contrast, computed", M + 760, 268, { font: F.bodySemi, size: 15 });
-    const ct = [["ink on paper", "17.36"], ["ink-2 on paper", "11.64"], ["muted on paper", "5.82"], ["green on paper", "9.54"], ["ink on wash", "15.89"], ["muted on wash", "5.32"], ["green on wash", "8.73"], ["paper on green", "9.95"], ["paper on deep green", "12.80"]];
+    T(p, "Contrast on the brand palette, computed", M + 760, 268, { font: F.bodySemi, size: 14 });
+    const ct = [["ink on cream", "14.96"], ["ink on beige", "15.26"], ["muted on beige", "5.01"], ["green on beige", "8.20"], ["accent on beige", "4.94"], ["muted on cream", "4.91"], ["green on cream", "8.04"], ["accent on cream", "4.84"], ["ink-2 on cream", "8.33"], ["paper on green", "9.25"], ["paper on deep green", "9.88"]];
     let cy = 300;
     ct.forEach(([k, v]) => {
-      T(p, k, M + 760, cy, { size: 12, color: C.ink2 });
-      T(p, v + ":1", M + 1000, cy, { size: 12, color: C.green });
-      if (+v < 4.5) T(p, "FAIL", M + 1070, cy, { font: F.bodySemi, size: 10, color: C.reject });
-      cy += 26;
+      T(p, k, M + 760, cy, { size: 11.5, color: C.ink2 });
+      T(p, v + ":1", M + 990, cy, { size: 11.5, color: C.green });
+      if (+v < 4.5) T(p, "FAIL", M + 1050, cy, { font: F.bodySemi, size: 9.5, color: C.reject });
+      cy += 24;
     });
-    T(p, "AA needs 4.5:1 for body text, 3:1 for large type. All nine pass.", M + 760, cy + 10, { size: 11, color: C.faint, maxW: 380 });
+    T(p, "AA needs 4.5:1 for body text, 3:1 for large type. All eleven pass. The closest is terracotta on cream at 4.84:1 — the pair to watch if the palette is ever darkened.", M + 760, cy + 10, { size: 11, color: C.faint, maxW: 400, lh: 16 });
 
     rule(p, M, 860, PW - M * 2);
     T(p, "The first two runs failed. Both times the fault was in the test: a regex that stopped at the first '>' inside a JSX attribute, and a comment that mentions an image. The site was clean; the test was wrong. That is recorded because a test that has never failed has never been checked.", M, 872, { size: 11.5, color: C.muted, maxW: 1240, lh: 17 });
@@ -637,7 +672,7 @@ function phoneShell(page, x, yTop, draw) {
     T(p, "What you are approving, and what is still blocked.", M, 118, { font: F.headSemi, size: 42, maxW: 1150 });
 
     T(p, "Approving this approves", M, 200, { font: F.bodySemi, size: 15, color: C.green });
-    ["The Ledger look: paper, one ink, one green, hairline rules.", "An asymmetric hero with the record card on every page that needs it.", "The new mark: three rules and a full stop.", "Seven services as numbered rows, not cards.", "Prices shown as ranges, with the figure by direct contact."].forEach((t, i) => {
+    ["The layout: the record card, the rules, the numbered rows, the tighter rhythm.", "The brand stays as it is — same cream, beige, green and terracotta, same logo, same Lora and Inter.", "Every page carries it: Home, Services, Offers, Work, Case study, About, Contact.", "Services keeps its detail — one block per service, plus the FAQ. Only the dressing changed.", "Prices stay ranges, with the figure by direct contact."].forEach((t, i) => {
       T(p, "·", M, 234 + i * 30, { size: 14, color: C.green });
       T(p, t, M + 18, 232 + i * 30, { size: 14, color: C.ink2, maxW: 1100 });
     });
@@ -646,7 +681,7 @@ function phoneShell(page, x, yTop, draw) {
     T(p, "Still blocked — this document cannot decide these", M, 438, { font: F.bodySemi, size: 15, color: C.reject });
     const blocked = [
       ["The WhatsApp number", "The site uses 0905 069 0837 from the brand file. Confirm it is the number that answers, or the call to action is a dead end."],
-      ["Lora + Inter", "Ruling 4 has never been confirmed. The whole type system rests on it."],
+      ["The go-live date", "The layout is on the branch, not on the server. Nothing deploys until you name a date and the three items above are closed."],
       ["Client-held logins", "Promised in copy on Services. The promise is only keepable if handover is done in the client's name."],
       ["The second gate signer", "One person can sign a page off. That is not a gate, it is a habit."],
     ];
@@ -658,9 +693,9 @@ function phoneShell(page, x, yTop, draw) {
     });
 
     rule(p, M, 800, PW - M * 2);
-    T(p, "Nothing in this document is live. The site currently runs revision one of Home and nothing else has changed.", M, 818, { size: 12.5, color: C.muted, maxW: 1180 });
+    T(p, "Nothing in this document is live. The layout exists on the branch; the server still runs the old pages. The brand colour, logo and fonts were not touched.", M, 818, { size: 12.5, color: C.muted, maxW: 1180 });
     T(p, "Say which page numbers are wrong. I rebuild those before anything is deployed.", M, 852, { size: 13, color: C.ink, maxW: 1180 });
-    pageFoot(p, "Easywurld · decisions", 15);
+    pageFoot(p, "Easywurld · decisions", 16);
   }
 
   const bytes = await pdf.save();
