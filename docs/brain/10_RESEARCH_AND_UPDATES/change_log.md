@@ -130,6 +130,20 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 26 December 2026 — TEST-003 run, and the whole site drawn for approval
+
+**TEST-003 — 11 automated checks, 10 routes, 8 assets. 11/11 pass.**
+- `tools/render/audit003.mjs` — the Web Interface Guidelines applied without a browser: focus ring, reduced motion, no autoplay, image dimensions, alt text, form labels, `lang`, tap targets, `font-display`, no third-party requests, capped measure. Contrast computed for nine token pairs: **all above AA** (5.32:1 lowest).
+- **The first two runs failed, and both times the fault was the test**: a regex that stopped at the first `>` inside a JSX template string, and a comment that mentions an image. Fixed, re-run, 11/11. Recorded in the test's own notes.
+- **Five things remain unverified and are named as such** — LCP/INP/CLS, keyboard traversal in a rendered page, tap geometry at 390 px, cross-browser rendering, screen-reader announcement of the description list. No browser, so no pass.
+
+**`07_CASE_STUDIES/easywurld-whole-site-review.pdf` — 15 pages, 63 KB.** Home, Services, Offers, Work, a case study and Contact, each at 1440 × 860 and (six of them) at 390 × 812, plus cover, how-to-read, TEST-003 results and the decisions page.
+- **Drawn to spec, not screenshotted** — stated on the cover, because there is no browser here and a PDF that pretends to be a screenshot is a lie.
+- Prices are read from the site's own data file (`OFFER_PRICE`), not retyped. Case studies stay labelled "Concept Project".
+- `tools/render/render-site.js` — the renderer. Phone pages are 1440 × 1080 so a 812 px frame cannot run off the page (it did in the first draft).
+
+**Nothing is deployed.** The site still runs revision one of Home. The build follows the PDF, not the other way round.
+
 ## 26 December 2026 (shipped) — Site v2 "The Ledger" is live in the build
 
 Approved from the Drive PDF, then built. **`npm run build` clean · `tsc --noEmit` clean · 60/60 tests pass.**
