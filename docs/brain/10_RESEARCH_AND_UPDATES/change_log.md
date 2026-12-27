@@ -130,6 +130,18 @@ Owner instruction: *"publish but change the figures that i asked and then u publ
 - `06_WORKFLOWS_AND_SOPS/solution-as-proof.md` added.
   **Why:** owner's direction, *"use the solution as content then message the companies about it or let them find us."* Converts an idea into a repeatable loop with consent rails, and answers the empty case-studies problem without inventing proof.
 
+## 27 December 2026 — the other six pages, in the brand
+
+**Layout pass applied to Services, Offers, Work, Case study, About and Contact.** A CSS layer over the existing structures, not a rewrite — because reading the pages changed the plan.
+
+**What I found when I opened them:** Services is not seven cards. It is an intro, a three-second "in short" strip, then **one block per service** (what it is, whether it is for you, what you get), plus an FAQ. My drawing on page 5 had flattened that into seven rows. **Flattening it would have deleted content to make a picture true** — which is the opposite of "keep the important things from the other site".
+
+**So the drawing was corrected, not the page.** Page 5 now shows the real structure, and its footnote says the drawing covers the first screen and the first two blocks. The PDF stopped overstating; the page kept its content.
+
+**What the layer does:** `svc-short` becomes a three-column hairline strip; `svc-items` a two-column list with one rule per row; `svc-faq-item` loses its boxes and becomes ruled rows; cards and work cards become paper with a hairline and hover changes **border colour only** (no lift); `filters` become one line with mono counts; offers tables get a real header and ruled rows; case-study blocks get a hairline and mono kickers; `.pull` gets an accent left rule; `.note` and `.hint` set in mono.
+
+**Verified:** `tsc` clean · **60/60 tests** · build clean · **TEST-003 11/11**.
+
 ## 27 December 2026 — Owner ruling: keep the brand. Layout only.
 
 **The owner's ruling, recorded verbatim in effect: "it only changing the design idea not the colour or font."** Everything I proposed that touched identity is withdrawn.

@@ -2281,3 +2281,257 @@ img {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   THE LEDGER — the other pages
+   Services, Offers, Work, Case study, About and Contact already carry their
+   content in a sane structure. This restyles that structure; it does not
+   delete a section to make a drawing true. If it is not here, it did not
+   need changing.
+   ========================================================================== */
+
+/* ---------- shared rhythm ---------- */
+h1 {
+  letter-spacing: -0.032em;
+  line-height: 1.02;
+}
+h2 {
+  letter-spacing: -0.026em;
+  line-height: 1.06;
+}
+.lead {
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+.note {
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.grid-2 {
+  gap: clamp(28px, 4vw, 64px);
+}
+
+/* ---------- the three-second strip on Services ---------- */
+.svc-short {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .svc-short {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+.svc-short > * {
+  padding: 20px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .svc-short > * {
+    border-bottom: 0;
+  }
+}
+.svc-short h3 {
+  font-family: var(--fb);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- a category block on Services ---------- */
+.svc-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.svc-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+@media (min-width: 820px) {
+  .svc-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
+.svc-items > * {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.svc-items h3,
+.svc-items h4 {
+  font-family: var(--fb);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+.svc-get,
+.svc-good {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  margin-top: 18px;
+}
+
+/* FAQ: rows, not boxes */
+.svc-faq-item {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 18px 0;
+  margin: 0;
+}
+.svc-faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- cards and grids: paper, hairline, no lift ---------- */
+.card,
+.work-grid > *,
+.pack,
+.of-card {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: none;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+.card:hover,
+.work-grid > *:hover {
+  border-color: var(--green);
+  transform: none;
+}
+.card h3,
+.work-grid h3 {
+  letter-spacing: -0.012em;
+}
+.card-cat,
+.card-meta,
+.kicker,
+.of-tag {
+  font-family: var(--fm);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.card-cat,
+.card-meta {
+  color: var(--muted);
+}
+
+/* filters: one line of numbers, not buttons */
+.filters {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+.filters > * {
+  padding: 12px 16px 12px 0;
+  margin-right: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.filters .n {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+/* ---------- offers: rows into a table that reads ---------- */
+.of-tablewrap {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--white);
+  overflow: hidden;
+}
+.of-table th {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  text-align: left;
+}
+.of-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+}
+.of-table tr:last-child td {
+  border-bottom: 0;
+}
+.of-steps {
+  border-top: 1px solid var(--line);
+  counter-reset: step;
+}
+
+/* ---------- case study ---------- */
+.cs-block {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 26px;
+}
+.cs-block > .kicker,
+.cs-block > h3 {
+  font-family: var(--fm);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.cs-block p {
+  --t-base: 1.0625rem;
+}
+.pull {
+  border-left: 3px solid var(--accent);
+  border-right: 0;
+  padding: 4px 0 4px 22px;
+  margin: 28px 0;
+  font-family: var(--fh);
+  font-size: var(--t-lg);
+  line-height: 1.35;
+  color: var(--ink);
+  background: transparent;
+}
+.cs-list {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+/* ---------- contact and about ---------- */
+.hint {
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.btn-ghost {
+  border-color: var(--line);
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- motion, once, and not for everyone ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .work-grid > *,
+  .card:hover,
+  .pack {
+    transition: none !important;
+    transform: none !important;
+  }
+}

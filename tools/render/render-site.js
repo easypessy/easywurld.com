@@ -302,25 +302,39 @@ function phoneShell(page, x, yTop, draw) {
     eyebrow(p, "01 / Services", 108, 208);
     T(p, "Seven things we do.", 108, 232, { font: F.headSemi, size: 52 });
     T(p, "Every one of them ends in something you own: a file, an account, a page, or a set of words you can reuse without asking us.", 108, 300, { size: 16, color: C.muted, maxW: 900, lh: 24 });
-    const items = [
-      ["01", "A plan for your marketing", "Who to talk to, what to say, and where. Written down on one page."],
-      ["02", "A website that works", "Fast on a phone. Says what you do in ten seconds. You own it."],
-      ["03", "One page that sells one thing", "One offer, one button. No confusing menu."],
-      ["04", "Words that sound like you", "Copy for a page, a profile or a message. Written with you."],
-      ["05", "Social posts that get read", "A month of posts, planned, not scrambled."],
-      ["06", "Replies that close", "Saved replies and follow-up, so no message is left waiting."],
-      ["07", "Reports and slides", "Something to hand over that looks like it came from a company."],
+    /* The real page is not seven rows: it is an intro, a three-second strip,
+       then one block per service. The drawing follows the page. */
+    rule(p, 108, 352, PW - 120 - 96);
+    const strip = [
+      ["A plan", "Who to talk to, what to say, and where. On one page."],
+      ["A page", "One offer, one button. Read on a phone in ten seconds."],
+      ["A system", "Replies that close and follow-up that actually happens."],
     ];
-    let y = 372;
-    items.forEach(([n, t, d], i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      const x = 108 + col * 600, yy = y + row * 118;
-      T(p, n, x, yy, { font: F.bodySemi, size: 10.5, color: C.green });
-      T(p, t, x + 42, yy - 3, { font: F.bodySemi, size: 18, maxW: 470 });
-      T(p, d, x + 42, yy + 28, { size: 13, color: C.muted, maxW: 470, lh: 19 });
-      T(p, "Read more", x + 42, yy + 74, { size: 11.5, color: C.green });
-      rule(p, x, yy + 96, 540);
+    strip.forEach(([t, d], i) => {
+      const x = 108 + i * 400;
+      T(p, t, x, 376, { font: F.bodySemi, size: 16 });
+      T(p, d, x, 404, { size: 12.5, color: C.muted, maxW: 340, lh: 18 });
+      if (i > 0) rule(p, x - 24, 372, 1, C.line, 46);
     });
+
+    const blocks = [
+      ["01 / Digital marketing", ["A plan for your marketing", "Who to talk to, and what to say", "What it costs to start"]],
+      ["02 / Web design", ["A website that works", "Fast on a phone, owned by you", "Handover in your name"]],
+    ];
+    blocks.forEach(([k, rows], bi) => {
+      const x = 108 + bi * 600;
+      rule(p, x, 470, 540);
+      T(p, k, x, 490, { font: F.bodySemi, size: 10, color: C.green });
+      let yy = 520;
+      rows.forEach((r, i) => {
+        T(p, String(i + 1).padStart(2, "0"), x, yy, { font: F.bodySemi, size: 9.5, color: C.muted });
+        T(p, r, x + 34, yy - 3, { font: F.bodySemi, size: 15, maxW: 470 });
+        rule(p, x, yy + 34, 540);
+        yy += 62;
+      });
+    });
+
+    T(p, "Each of the seven services gets its own block below this screen: what it is, whether it is for you, and what you get. The drawing shows the first screen and the first two blocks.", 108, 728, { size: 12.5, color: C.muted, maxW: 1160, lh: 19 });
     pageFoot(p, "Easywurld · Services · desktop", 5);
   }
 
@@ -332,13 +346,18 @@ function phoneShell(page, x, yTop, draw) {
     phoneShell(p, 220, 168, ({ x, y, page, pad }) => {
       eyebrow(page, "01 / Services", x + pad, y + 60);
       T(page, "Seven things we do.", x + pad, y + 84, { font: F.headSemi, size: 28, maxW: 330 });
-      let yy = y + 156;
-      [["01", "A plan for your marketing"], ["02", "A website that works"], ["03", "One page that sells one thing"], ["04", "Words that sound like you"], ["05", "Social posts that get read"], ["06", "Replies that close"], ["07", "Reports and slides"]].forEach(([n, t]) => {
+      let yy = y + 152;
+      rule(page, x + pad, yy, 330);
+      T(page, "IN SHORT", x + pad, yy + 16, { font: F.bodySemi, size: 9, color: C.green });
+      T(page, "A plan, a page, a system.", x + pad, yy + 34, { font: F.bodySemi, size: 15, maxW: 320 });
+      yy += 84;
+      [["01 / Digital marketing", "A plan for your marketing"], ["02 / Web design", "A website that works"], ["03 / Landing pages", "One page that sells one thing"]].forEach(([k, t]) => {
         rule(page, x + pad, yy, 330);
-        T(page, n, x + pad, yy + 14, { font: F.bodySemi, size: 9.5, color: C.green });
-        T(page, t, x + pad + 30, yy + 11, { font: F.bodySemi, size: 14, maxW: 290 });
-        yy += 62;
+        T(page, k, x + pad, yy + 12, { font: F.bodySemi, size: 8.5, color: C.green });
+        T(page, t, x + pad, yy + 28, { font: F.bodySemi, size: 13.5, maxW: 300 });
+        yy += 66;
       });
+      T(page, "+ four more below", x + pad, yy + 4, { size: 11, color: C.muted });
       btn(page, "Message on WhatsApp", x + pad, y + 648, { h: 48, w: 330, size: 13 });
     });
     const notes = [["Rows, not cards", "Seven cards on a phone is seven boxes to scroll past. Rules and numbers read faster."], ["62 px rows", "Above the 44 px minimum, so a thumb does not hit two at once."], ["Same words", "A phone is not an excuse to shorten the meaning — only the measure."]];
