@@ -1,0 +1,129 @@
+{
+  "week": "Week 1 — Money first, mission second",
+  "close": {
+    "line": "Start with a free review.",
+    "url": "easywurld.com.ng/free-review",
+    "holdSeconds": 2.5
+  },
+  "stories": [
+    {
+      "id": "S01",
+      "segment": "ORIGIN",
+      "title": "I needed money",
+      "hook": "I started Easywurld because I needed money.",
+      "nominalSeconds": 28,
+      "beats": [
+        { "at": 0.0, "text": "I started Easywurld because I needed money." },
+        { "at": 3.0, "text": "No backup. No salary waiting. One laptop." },
+        { "at": 6.5, "text": "No be vision. Na need.", "pidgin": true },
+        { "at": 10.0, "text": "So I went looking for what businesses actually pay for." },
+        { "at": 14.5, "text": "And the answer was the same every time: customers. Marketing and sales." },
+        { "at": 20.0, "text": "That's the business I entered. Honest start." },
+        { "at": 25.0, "text": "Whether it became something bigger — that's the next part." }
+      ],
+      "caption": "I started Easywurld because I needed money.\n\nNo backup. No salary waiting. One laptop.\n\nNo be vision. Na need.\n\nI went looking for what businesses actually pay for. The answer was the same every time: customers. Marketing and sales.\n\nThat's the honest start. Whether it became something bigger — that's the rest of this week.\n\nStart with a free 3-point review of your website: easywurld.com.ng/free-review\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
+      "firstComment": "Money first, mission second. That's the order I'll keep telling this story in."
+    },
+    {
+      "id": "S02",
+      "segment": "THE OPPORTUNITY",
+      "title": "Every business needs the same two things",
+      "hook": "Every business I looked at needed the same two things.",
+      "nominalSeconds": 22,
+      "beats": [
+        { "at": 0.0, "text": "Every business I looked at needed the same two things." },
+        { "at": 3.5, "text": "Customers coming in. Money going out properly." },
+        { "at": 7.5, "text": "Size doesn't change it. A shop in Ikeja, a company in Victoria Island — same problem, different budget." },
+        { "at": 14.0, "text": "That's not a clever insight. It's just true, and most people selling to businesses forget it." },
+        { "at": 19.5, "text": "So that's where Easywurld sits." }
+      ],
+      "caption": "Every business I looked at needed the same two things.\n\nCustomers coming in. Money going out properly.\n\nSize doesn't change it. A shop in Ikeja, a company in Victoria Island — same problem, different budget.\n\nThat's not a clever insight. It's just true, and most people selling to businesses forget it.\n\nSo that's where Easywurld sits.\n\nThink your website is doing its share? Get a free 3-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #MarketingNigeria #Easywurld",
+      "firstComment": "Same problem, different budget. Which side is your business struggling with right now?"
+    },
+    {
+      "id": "S03",
+      "segment": "THE FIRST SERVICE",
+      "title": "We started with posting",
+      "hook": "Easywurld started with social media management.",
+      "nominalSeconds": 22,
+      "beats": [
+        { "at": 0.0, "text": "Easywurld started with social media management." },
+        { "at": 3.5, "text": "Posting. Captions. Answering DMs. That was the work." },
+        { "at": 8.0, "text": "Not because it was the dream. Because it was what a business would pay for on day one." },
+        { "at": 13.0, "text": "Then they asked for the website. Then the content. Then the thing behind the content." },
+        { "at": 18.5, "text": "We followed the work. That's why we're not just a posting agency now." },
+        { "at": 21.0, "text": "We're wherever the business needs support." }
+      ],
+      "caption": "Easywurld started with social media management.\n\nPosting. Captions. Answering DMs. That was the work.\n\nNot because it was the dream. Because it was what a business would pay for on day one.\n\nThen they asked for the website. Then the content. Then the thing behind the content.\n\nWe followed the work. We're wherever the business needs support.\n\nStart with a free 3-point review: easywurld.com.ng/free-review\n\n#SocialMediaManagement #LagosBusiness #SmallBusinessNigeria #Easywurld",
+      "firstComment": "We didn't start with a big plan. We started with posting — then we followed the work."
+    },
+    {
+      "id": "S04",
+      "segment": "THE HONESTY",
+      "title": "I'm still learning",
+      "hook": "I'm still learning this. I'll say it plainly.",
+      "nominalSeconds": 26,
+      "beats": [
+        { "at": 0.0, "text": "I'm still learning this. I'll say it plainly." },
+        { "at": 3.5, "text": "I'm a founder in progress. Not a case study." },
+        { "at": 7.0, "text": "What I do have: research, AI tools, experimentation, and a habit of checking things instead of guessing." },
+        { "at": 14.0, "text": "If I don't know, I find out. Then I tell you what I found." },
+        { "at": 19.0, "text": "Pretending to know everything is how clients get burned." },
+        { "at": 23.5, "text": "I'd rather be the person who says \"let me verify that.\"" }
+      ],
+      "caption": "I'm still learning this. I'll say it plainly.\n\nI'm a founder in progress. Not a case study.\n\nWhat I do have: research, AI tools, experimentation, and a habit of checking things instead of guessing.\n\nIf I don't know, I find out. Then I tell you what I found.\n\nPretending to know everything is how clients get burned. I'd rather be the person who says \"let me verify that.\"\n\nFree 3-point website review: easywurld.com.ng/free-review\n\n#FounderStory #LagosBusiness #HonestBusiness #Easywurld",
+      "firstComment": "\"Let me verify that\" — you'll hear me say it a lot. That's the point."
+    },
+    {
+      "id": "S05",
+      "segment": "THE REFUSAL",
+      "title": "What I won't promise",
+      "hook": "I won't promise you number one on Google.",
+      "nominalSeconds": 24,
+      "beats": [
+        { "at": 0.0, "text": "I won't promise you number one on Google." },
+        { "at": 3.5, "text": "I won't promise traffic figures, sales numbers, or millions. Nobody can guarantee those." },
+        { "at": 9.0, "text": "What I will stand behind: the work I hand you, and the quality of it." },
+        { "at": 14.5, "text": "If person promise you millions, ask am who dey sign the guarantee.", "pidgin": true },
+        { "at": 19.5, "text": "I'd rather lose the job than lie to win it." }
+      ],
+      "caption": "I won't promise you number one on Google.\n\nI won't promise traffic figures or sales numbers. Nobody can honestly guarantee those.\n\nWhat I will stand behind: the work I hand you, and the quality of it.\n\nIf person promise you quick money, ask am who dey sign the guarantee.\n\nI'd rather lose the job than lie to win it.\n\nGet a free 3-point review of your website: easywurld.com.ng/free-review\n\n#HonestMarketing #LagosBusiness #SmallBusinessNigeria #Easywurld",
+      "firstComment": "Ask anybody selling you results: who signs the guarantee? Watch the answer change."
+    },
+    {
+      "id": "S06",
+      "segment": "THE STANDARD",
+      "title": "The site must work without us",
+      "hook": "Here's the standard we hand over to.",
+      "nominalSeconds": 28,
+      "beats": [
+        { "at": 0.0, "text": "Here's the standard we hand over to." },
+        { "at": 3.0, "text": "Domain in your name. Hosting in your name. We get access only while we build." },
+        { "at": 9.0, "text": "A written scope, so we both know when it's finished." },
+        { "at": 13.5, "text": "Tested before handover. Not \"it looks nice in a presentation\" — it works." },
+        { "at": 18.5, "text": "Logins, documentation, and a backup procedure, handed to you." },
+        { "at": 23.0, "text": "And one rule that matters most: your site must run without us." },
+        { "at": 26.5, "text": "If Easywurld disappears tomorrow, you're fine." }
+      ],
+      "caption": "Here's the standard we hand over to.\n\n1. Domain in your name.\n2. Hosting in your name — we get access only while we build.\n3. A written scope, so we both know when it's finished.\n4. Tested before handover. It works, not just \"it looks nice.\"\n5. Logins, documentation, and a backup procedure, handed to you.\n6. Support terms agreed before payment — no surprise bill.\n7. Renewal costs and dates in writing, including year two.\n\nAnd the rule that matters most: your site must run without us. If Easywurld disappears tomorrow, you're fine.\n\nRead all nine points: easywurld.com.ng/handover\nFree 3-point review: easywurld.com.ng/free-review\n\n#WebsiteHandover #LagosBusiness #WebDesignNigeria #Easywurld",
+      "firstComment": "Full nine-point standard is published here: easywurld.com.ng/handover — hold any web person to it, including us."
+    },
+    {
+      "id": "S07",
+      "segment": "THE DIRECTION",
+      "title": "Not just a social media agency",
+      "hook": "Easywurld is not just a social media agency.",
+      "nominalSeconds": 24,
+      "beats": [
+        { "at": 0.0, "text": "Easywurld is not just a social media agency." },
+        { "at": 3.5, "text": "Social media was the door. Marketing, websites, content, systems — that's the room." },
+        { "at": 9.0, "text": "We're building toward something bigger than one service." },
+        { "at": 13.0, "text": "So that a person with a business idea and limited resources has somewhere to go for the support side." },
+        { "at": 19.5, "text": "Not a company pretending to have arrived. One that's honest about where it started." },
+        { "at": 23.0, "text": "And ambitious about where it's going." }
+      ],
+      "caption": "Easywurld is not just a social media agency.\n\nSocial media was the door. Marketing, websites, content, systems — that's the room.\n\nWe're building toward something bigger than one service, so that a person with a business idea and limited resources has somewhere to go for the support side.\n\nNot a company pretending to have arrived. One that's honest about where it started — and ambitious about where it's going.\n\nStart with a free 3-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #BusinessSupport #Easywurld",
+      "firstComment": "Sunday of Week 1. Money first, mission second — that's the whole story, in order. Week 2 builds on this."
+    }
+  ]
+}

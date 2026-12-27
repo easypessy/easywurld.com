@@ -93,6 +93,7 @@ out
 # Temporary folders
 tmp/
 temp/
+.venv-video/
 
 # Database
 *.db

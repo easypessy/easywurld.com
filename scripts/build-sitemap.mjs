@@ -53,6 +53,7 @@ const STATIC = [
   ["/contact", "yearly", "0.7"],
   ["/free-review", "monthly", "0.8"],
   ["/answers", "monthly", "0.8"],
+  ["/handover", "monthly", "0.8"],
   ["/privacy", "yearly", "0.3"],
 ];
 

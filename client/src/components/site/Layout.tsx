@@ -304,6 +304,7 @@ function Footer() {
               </a>
               <Link href="/free-review">Free website review</Link>
               <Link href="/answers">Answers to common questions</Link>
+              <Link href="/handover">Our handover standard</Link>
               <Link href="/contact">Start a project</Link>
               <Link href="/privacy">Privacy &amp; data</Link>
             </div>

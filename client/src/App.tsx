@@ -17,6 +17,7 @@ const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const FreeReview = lazy(() => import("./pages/FreeReview"));
 const Answers = lazy(() => import("./pages/Answers"));
+const Handover = lazy(() => import("./pages/Handover"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -53,6 +54,7 @@ function Router() {
         <Route path="/contact" component={Contact} />
         <Route path="/free-review" component={FreeReview} />
         <Route path="/answers" component={Answers} />
+        <Route path="/handover" component={Handover} />
         <Route path="/privacy" component={Privacy} />
         <Route component={NotFound} />
       </Switch>
