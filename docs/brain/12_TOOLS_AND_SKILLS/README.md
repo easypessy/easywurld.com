@@ -155,6 +155,27 @@ git clone --depth 1 https://github.com/alirezarezvani/claude-skills.git
 
 ---
 
+## 10. Verified from the second list — and four corrections to it
+
+Checked against the GitHub API on 26 December 2026. **Nothing here was downloaded.** The workspace is at **102 MB of a ~128 MB budget**, so "download all" is no longer free — see §11.
+
+| Claimed | Reality | Licence | Stars |
+|---|---|---|---|
+| "Impeccable (Emil Kowalski's skills)" | **Two different things, collapsed into one row.** Impeccable is `pbakaus/impeccable` — Paul Bakaus, not Emil. Emil's repo (`emilkowalski/skills`) is separate and is already row 5 | Apache-2.0 | ~131.3k |
+| marketingskills (Corey Haines) | `coreyhaines31/marketingskills` — confirmed | MIT | ~68.7k |
+| Taste Skill | `senlindesign/taste-skill` — **no licence file.** Unusable commercially until that changes | **none** | ~617 |
+| seo-geo-claude-skills (aaron-he-zhu) | **Not found.** Nearest: `AgriciDaniel/claude-seo` (~37k) and `zubair-trabzada/geo-seo-claude` (~12.5k) | MIT both | ~37k / ~12.5k |
+| claude-marketing (thatrebeccarae) | Redirects. Live copy is `dgtldept/claude-marketing` — already row 37 | MIT | ~278 |
+| Figma connection | `GLips/Figma-Context-MCP` — the Figma MCP server | MIT | ~16.5k |
+| Playwright | The library is `microsoft/playwright`; the MCP server is already row 1. **Neither runs in this environment** — no browser, missing system libraries | Apache-2.0 | — |
+| Composio, "1,500 apps" | `ComposioHQ/composio` — its own README says **2,500+ toolkits** | MIT | ~31.8k |
+| alirezarezvani marketing-skills | Already inside row 24's 502 skills | MIT | — |
+
+**The pattern worth naming:** five of the twenty-five rows had a name, a count or an attribution that did not survive a two-minute check. A catalogue built from screens and search snippets is a hypothesis, not an inventory — which is why a status column reading "unverified" twenty-five times is worse than useless. It looks like work.
+
+
+---
+
 ## 7. Next action
 
 The first real test of this layer is **TEST-003**: rebuild one Easywurld page using Web Interface Guidelines as the checklist and Playwright MCP as the verifier, then compare it against TEST-001's design PDF. Until that runs, this index is a shelf, not a workshop.
