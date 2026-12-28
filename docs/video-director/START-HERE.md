@@ -61,3 +61,10 @@ https://drive.google.com/drive/folders/1pQkQ7hUXOfYrvd_V9aROG9Ba2RCywkfp)
   (Week 1 S01–S07 + January batches 1–2); batch 3 was deleted at owner request.
 - Next decision points are yours: pick the narrator voice by ear, approve
   the stronger storytelling storyboard, then we shoot film by film.
+
+## FIRST STEP FOR ANY JOB (added 28 Dec 2026)
+Open `job-router.md` (same folder). It says, per job type, exactly which files
+to open first, which finished tool to reuse, and which QC gate applies.
+Rule: classify → open routed files → name them → reuse → QC. No building
+from scratch. Voice targets measured from the Dropbox professors:
+`voice-analysis-dropbox-ref.md` (same folder).
