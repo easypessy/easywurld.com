@@ -2,6 +2,18 @@
 
 Newest first. One entry per change, with the reason.
 
+## 28 December 2026 — Marketing structure and funnel audited
+
+- `docs/marketing-structure-and-funnel.md` created (EW-MSF-1227-A). **The owner's request: "make research, let's know our marketing structure and our funnel."**
+  - **Method:** every claim read out of the repo, with the file named. Counted: 7 services, 49 concept builds, 17 answers, 9 packs, **0 client projects**. No invented statistics anywhere in the document.
+  - **Five engines identified** — found (search), feed (social), direct WhatsApp, direct email, repeat/referral — with status each: 1 built and unindexed, 2 material-ready, 3–4 written but not running, **5 not built**.
+  - **Funnel mapped against the code**, stage by stage (`/api/lead` → sheet → reply → free review → call → quote → paid → proof). Finding: **the plumbing is complete and the instrumentation is absent.** No time-to-reply, no review-sent flag, no close reason, no pack-sale row, no UTM tags on published links. Three columns and two conventions fix it.
+  - **The open loop:** `clients.ts` is empty, so nothing returns to Attention. That is why the proof loop matters more than more pages.
+  - **5-a-day answered with arithmetic:** 150 posts/month is 50 hours of making at 20 minutes each. The only sustainable shape is one new idea a day and four reformats — 45 minutes, three channels. "The cap is a ceiling, not a target."
+  - **Funnel model:** 3 projects ← 9 quotes ← 13 calls ← 26 reviews ← 2,600 visitors. Every rate marked **ASSUMPTION**; the recommendation is to replace each with a measured figure after 30 days.
+- `docs/content-calendar-2027-01.md` — new §2b adds the 5-a-day format layer on top of the four hero posts. The calendar does not become 150 posts; it gains two small posts a day, and only from a diagnosis.
+- Google Sheet extended with two tabs: **Daily slots (5x)** and **Funnel model** (live formulas; the assumption cells are the only inputs).
+
 ## 28 December 2026 — January 2027 content calendar
 
 - `docs/content-calendar-2027-01.md` created (EW-CAL-1227-A). **The owner's request: "start with the January content calendar."**

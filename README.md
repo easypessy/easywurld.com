@@ -152,6 +152,13 @@ to link — anonymised, never a claimed result. Four posts a week are mandatory
 optional on purpose. **[docs/video-consistency.md](docs/video-consistency.md)**
 is the standing system it plugs into.
 
+**[docs/marketing-structure-and-funnel.md](docs/marketing-structure-and-funnel.md)**
+is the audit behind it: the five engines (found, feed, direct WhatsApp, direct
+email, repeat), the funnel as it is actually coded — including the fact that
+nothing between "post" and "paid" is measured — and what to build in what order.
+Its §5 is the answer to posting five times a day: one new idea, four reformats,
+three channels, 45 minutes.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a

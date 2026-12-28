@@ -52,6 +52,38 @@ back, one format, one opening line:
 
 ---
 
+## 2b. The 5-a-day layer
+
+You post five times a day. The table above is the _substance_ — the four hero
+posts a week that carry an idea. This is the _format_ layer that turns one idea
+into five daily posts. Full reasoning and the arithmetic are in
+[docs/marketing-structure-and-funnel.md](marketing-structure-and-funnel.md) §5.
+
+**The rule: one new thing a day. Four reformats of it. Three channels, not five.**
+
+| Slot | Time  | Type                                             | Source                              | Minutes              |
+| ---- | ----- | ------------------------------------------------ | ----------------------------------- | -------------------- |
+| 1    | 08:00 | Carousel or still + caption                      | Today's diagnosis, slide 1          | 25 _(the new thing)_ |
+| 2    | 12:30 | Video 40–70 s, vertical                          | Same diagnosis, spoken              | 10 (batched)         |
+| 3    | 15:00 | Text answer post                                 | Same diagnosis, written             | 5                    |
+| 4    | 18:00 | Story / WhatsApp status: one screenshot or poll  | The demo build, or the fault itself | 3                    |
+| 5    | 20:00 | Recycled: best post from last month, new caption | Archive                             | 2                    |
+
+Five posts, one idea, 45 minutes. Same file to Instagram, Facebook, TikTok and
+Shorts — do not re-edit per platform.
+
+**How the grid maps onto this calendar.** Slots 1–3 _are_ the hero posts already
+dated below (Tue video, Wed answer, Thu carousel, Sat offer). Slots 4–5 are not
+new work; they are the same week's diagnosis in two smaller formats. So the
+calendar does not grow from 21 posts to 150. It grows by two small posts a day,
+and only on the days you have a diagnosis to draw from.
+
+**Where 5-a-day stops being worth it:** when the extra posts start eating the
+outreach hour. Cut slots 4 and 5 first, never the messages. A month of 150 posts
+with 0 diagnoses sent is a month of unpaid work that looks busy.
+
+---
+
 ## 3. January at a glance
 
 21 posts. Nigerian public holidays: Fri 1 Jan (New Year's Day) — one post, at
