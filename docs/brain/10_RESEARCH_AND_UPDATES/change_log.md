@@ -2,6 +2,18 @@
 
 Newest first. One entry per change, with the reason.
 
+## 28 December 2026 — LinkedIn: funnel researched, 12 posts written
+
+- `docs/linkedin-funnel-2027.md` created (EW-LI-1227-A). **Owner's request: "short form for LinkedIn… research the repo, the Drive and the web for a good marketing funnel."**
+  - **Sources named:** this repo, the Drive (`easywurld-brand-kit.md`, `Professor-style-spec.md`, `START-HERE.md`, `AUDIT-and-improvement-plan.md`, the 155-post calendar) and six 2026 LinkedIn sources cited inline. Published benchmarks are cited; every Easywurld rate is marked **ASSUMPTION**.
+  - **The finding that shapes it:** LinkedIn buys by conversation, not checkout. So the funnel is film → profile → DM → free review → call → written quote, not post → landing page → form.
+  - **Resolves the CTA-grammar conflict the Drive audit flagged (§4.3):** the professor end card keeps `easywurld.com.ng/free-review`; the post asks for one keyword; the DM carries the conversation. One grammar, three surfaces, no film re-rendered.
+  - **Stated plainly:** 12 posts a month from a standing start produces roughly two calls and four reviews, not a project a month. LinkedIn's January job is conversations and proof material.
+  - **Delivery detail:** export a 1080×1350 variant of each professor film for the feed (4:5 is the LinkedIn sweet spot); upload natively; no URL in the post body.
+- `docs/linkedin-january-2027.md` — **12 posts ready to schedule** (Tue film · Wed text/document · Thu film), each with on-screen hook, professor beat script (strip labels, rust words, host poses, builds), finished caption, first comment, keyword and DM script. Plus the five DM templates, the day-14 stop rule, and the asset list still to build (8 films, 2 six-slide PDFs).
+- `docs/linkedin-january-2027.csv` and a **LinkedIn Jan 2027** tab in the published sheet — 12 dated rows, the rules block and the weekly metric targets.
+- `docs/content-calendar-2027-01.md` — header now points at the Drive's 155-post (5/day) system and says what this file is: the substance layer under that cadence, not a competing calendar.
+
 ## 28 December 2026 — Marketing structure and funnel audited
 
 - `docs/marketing-structure-and-funnel.md` created (EW-MSF-1227-A). **The owner's request: "make research, let's know our marketing structure and our funnel."**

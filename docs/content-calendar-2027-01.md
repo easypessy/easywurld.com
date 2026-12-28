@@ -2,6 +2,11 @@
 
 **Version:** EW-CAL-1227-A · **Written:** 28 December 2026 · **Owner:** Shocker
 **Status:** DRAFT — nothing here is approved for publishing until you read it
+**Where this sits now:** the Drive system (`easywurld-brand-kit.md` §7) runs
+**155 posts — 5 a day × 31 — on Facebook and Instagram**, professor-style films,
+with its own index. This file is the _substance layer_ under that cadence: the
+four hero ideas a week, written out. LinkedIn is a separate track with its own
+grammar — see [docs/linkedin-january-2027.md](linkedin-january-2027.md).
 **Builds on:** `docs/brain/06_WORKFLOWS_AND_SOPS/solution-as-proof.md` §9–10 ·
 `docs/video-consistency.md` · `docs/brain/01_BUSINESS_KNOWLEDGE/identity_and_standards.md` §4
 

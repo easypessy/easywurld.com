@@ -159,6 +159,13 @@ nothing between "post" and "paid" is measured — and what to build in what orde
 Its §5 is the answer to posting five times a day: one new idea, four reformats,
 three channels, 45 minutes.
 
+**LinkedIn** is its own track, because the buyer behaves differently there:
+**[docs/linkedin-funnel-2027.md](docs/linkedin-funnel-2027.md)** is the research
+(film → profile → DM → free review → call, with citations), and
+**[docs/linkedin-january-2027.md](docs/linkedin-january-2027.md)** is twelve
+finished posts — professor beat scripts, captions, first comments and DM replies
+— dated and ready to schedule.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a
