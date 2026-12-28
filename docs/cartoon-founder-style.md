@@ -1,78 +1,56 @@
-# The Easywurld cartoon founder — format spec (January 2027)
+# Easywurld video style — FULL 2D ILLUSTRATED (current, user-approved 2026-12-27)
 
-The format for every January video. Style reference: the illustrated
-tutorial our Dropbox study already analysed (`AhaTok_pro.glitch_…mp4`,
-file 5 of the Dropbox video reference study) — a consistent illustrated
-host, a map that builds piece by piece, a progress strip, captions at
-the bottom with key words coloured. We take the **grammar**, not their
-character, footage or claims.
+Supersedes the sprite-over-photo proof (`render_cartoon.py`), which the user
+rejected ("I don't like it"). Current format = the Dropbox "professor" videos'
+grammar taken further: **every frame fully illustrated**, founder drawn *inside*
+each scene, no pasted characters over photos.
 
-Our difference: **the founder moves around the screen.** He walks in,
-crosses to the prop he is talking about, points at it, pulls the next
-piece out, ticks it off, and walks off to the closing line.
+## Frame layout (1080×1920)
 
-## The character (canonical)
+1. **Full-bleed flat illustration** per beat, drawn to show exactly what the
+   narration says. Flat 2D editorial style, limited palette: deep green
+   #144D3C, warm cream #FBF9F4, rust #9E4E2C, ink, warm gold accents; subtle
+   paper grain; **no text baked into the illustration**.
+2. **Caption card in the eye-rest zone** — cream rounded card (x 48–1032,
+   top edge y≈640, i.e. 33% down; card centre ≈40% height, where the eyes rest
+   while watching). Lora SemiBold/Bold ink text; pidgin lines in rust with a
+   rust bar. Flat offset shadow.
+3. **Brand pills** top-left (EASYWURLD cream / `S01 · ORIGIN` ink) and beat
+   counter top-right (rust) — solid fills, readable on any scene.
+4. **Progress bar** bottom: solid ink pill with rust ticks + hook line.
+5. **Close card**: dedicated end illustration (deep green, founder pointing at
+   a large cream shape); close line + rust rule + `easywurld.com.ng/free-review`
+   set *inside* the shape; held 2.5s. Same close on every video.
 
-- Young Nigerian man, short black hair, dark brown skin, friendly,
-  plainly dressed founder — not a guru, not a suit.
-- Deep-green t-shirt `#144d3c`, dark ink trousers, dark shoes.
-  (Canonical colours are from the pose sheet,
-  `tools/video-week1/images/cartoon-founder-pose.jpg` — if a generated
-  scene gives him beige trousers, regenerate or recolour; the outfit
-  must not drift.)
-- Flat vector cartoon, clean shapes, thick outlines, warm cream/
-  beige world with deep green and rust `#9e4e2c` accents — the site
-  palette, so video and website read as one brand.
-- No text on his clothes, no logos. He never wears a suit in the
-  story posts; authority comes from the work he points at.
+## Canonical founder character (in-scene)
 
-Proof assets:
+Young Nigerian man, short black hair, deep green t-shirt (#144D3C family),
+dark trousers. Same character in every illustration; he acts in the scene
+(walks the street, sits at the desk, stands in the market) rather than being
+composited on top. No logos or text on clothes.
 
-- `tools/video-week1/images/cartoon-founder-pose.jpg` — character
-  pose sheet (pointing pose, plain cream ground).
-- `tools/video-week1/images/cartoon-style-frame.jpg` — style frame:
-  founder walking through a Lagos shop, pointing at a system map
-  building on the wall. This is the target look.
+## Production
 
-Inspiration only — reusing the reference creator's character, footage
-or claims is not permitted; every scene is our own invented drawing.
+- Scenes: `tools/video-week1/images/illus-{night,market,shopkeeper,street,end}.jpg`
+  (S01 set; more scenes generated per story as needed, same style prompt:
+  "Flat 2D editorial illustration… Absolutely no text…")
+- Renderer: `tools/video-week1/render_2d.py` (beat timings scaled from
+  `stories.json` `at[]` to the actual voiceover; pad music sidechain-ducked;
+  loudnorm −14 LUFS; H.264/AAC faststart — identical audio chain to v2).
+- Per-beat focal points in `FOCAL` dict in the renderer (fractions of the
+  source illustration; vertical is uncropped for 3:4 sources, so `fx` does
+  the work).
+- Proof: S01 full-2D rendered and frame-verified 2026-12-27
+  (`tmp/2d-proof/s01-i-needed-money-2d.mp4`, Drive January folder).
 
-## Movement grammar (the five moves)
+## Notes / limits
 
-1. **Walk in** — enters from the left with a two-frame leg swing and
-   a slight bob; stops centre-frame. First line lands as he stops.
-2. **Stop and point** — turns to the prop for the beat (phone, page,
-   contract, checklist) and points. The prop appears or highlights
-   exactly where his finger lands. One idea, one visible action.
-3. **Pull the prop** — takes the next object from behind the counter
-   or from his pocket (card, keys, checklist). Maps and diagrams
-   build piece by piece while he walks along them.
-4. **Tick the list** — for receipts and checklists: one rust tick
-   per beat, timed to the words. A mismatch/failure case is shown
-   honestly where the script says so, not only successes.
-5. **Walk off to the pill** — exits toward the closing URL pill
-   (`easywurld.com.ng/free-review` unless the post's door is
-   `/handover` or an offer), points down, pill holds two seconds.
-
-He stays in the lower two-thirds; captions sit in a fixed bottom bar
-above the progress strip, key words coloured rust/green, complete
-sentences — never just dramatic fragments.
-
-## Production route (renderer v3)
-
-1. Generate the pose set on plain cream: walk-left, walk-right
-   (2 frames each), point-left, point-right, hold-phone, hold-keys,
-   clipboard, shrug. Key the cream out to transparent sprites.
-2. Generate flat illustrated scene backgrounds in the same palette
-   (shop, desk, street, office door) — no readable text in-scene.
-3. Composite in FFmpeg: scene background → prop overlays timed to
-   beats → character sprite animated across the screen (overlay
-   `x`/`y` expressions following the five moves) → caption bar →
-   progress strip → closing pill.
-4. Voice: sample-1 synthetic narrator (as approved), music bed
-   ducked under it, loudness −14 LUFS — same chain as v2.
-5. Label every mock-up "illustrative mock" on screen; no invented
-   clients, results, screenshots or numbers, ever.
-
-Scripts are still the bottleneck: approve the week's 35 scripts on
-Sunday evening, render the batch Monday morning.
+- Illustrations are static per beat (cut on narration beat boundaries);
+  motion comes from the cuts + music, professor-video style. No character
+  animation — that was the rejected sprite approach.
+- The January calendar's `Cartoon_Action` column describes the older
+  moving-sprite actions; at production those beats become "founder shown
+  doing X in the illustration". Wording refresh happens when each week is
+  rendered, not by editing 155 rows blind.
+- Style-frame photo-era assets (`cartoon-founder-pose.jpg`,
+  `cartoon-style-frame.jpg`, sprites) are kept for reference only.
