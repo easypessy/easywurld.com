@@ -13,7 +13,7 @@ Red lines honoured: no invented clients/results, concept labelled, prices as ran
 **Script (voiceover beats):**
 1. I started Easywurld because I needed money.
 2. No backup. No salary waiting. One laptop.
-3. No be vision. Na need.  *[pidgin — rust on screen]*
+3. It was not a vision. It was a need.
 4. So I went looking for what businesses actually pay for.
 5. And the answer was the same every time: customers. Marketing and sales.
 6. That's the business I entered. Honest start.
@@ -25,7 +25,7 @@ I started Easywurld because I needed money.
 
 No backup. No salary waiting. One laptop.
 
-No be vision. Na need.
+It was not a vision. It was a need.
 
 I went looking for what businesses actually pay for. The answer was the same every time: customers. Marketing and sales.
 
@@ -542,18 +542,18 @@ Strip labels: CURRENT · SWIPE THROUGH · CARD CANNOT · SITS INSIDE · GUIDES S
 1. I won't promise you number one on Google.
 2. I won't promise traffic figures, sales numbers, or millions. Nobody can guarantee those.
 3. What I will stand behind: the work I hand you, and the quality of it.
-4. If person promise you millions, ask am who dey sign the guarantee.  *[pidgin — rust on screen]*
+4. If someone promises you millions, ask who signs the guarantee.
 5. I'd rather lose the job than lie to win it.
 
 **Caption (copy-paste):**
 
 I won't promise you number one on Google.
 
-I won't promise traffic figures or sales numbers. Nobody can honestly guarantee those.
+I won't promise traffic figures, sales numbers, or millions. Nobody can guarantee those.
 
 What I will stand behind: the work I hand you, and the quality of it.
 
-If person promise you quick money, ask am who dey sign the guarantee.
+If someone promises you millions, ask who signs the guarantee.
 
 I'd rather lose the job than lie to win it.
 
@@ -563,7 +563,7 @@ Get a free 3-point review of your website: easywurld.com.ng/free-review
 
 **First comment:** Ask anybody selling you results: who signs the guarantee? Watch the answer change.
 
-Strip labels: WON'T PROMISE · WON'T PROMISE · WILL STAND · PERSON PROMISE · RATHER LOSE
+Strip labels: WON'T PROMISE · WON'T PROMISE · WILL STAND · SOMEONE · RATHER LOSE
 
 ### JAN-05-S2 · 2027-01-05 Tuesday 10:00 — MARKETING INTELLIGENCE
 *Theme: The inconsistent marketing problem · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
@@ -2562,18 +2562,18 @@ Strip labels: MARKET LANE · TODAY'S BUILD · CONCEPT WORK · SITS INSIDE · STA
 
 ### JAN-21-S1 · 2027-01-21 Thursday 07:30 — THE STORY
 *Theme: If I were running your marketing strategy · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
-**Hook:** Ask am who dey sign the guarantee.
+**Hook:** Ask who signs the guarantee.
 
 **Script (voiceover beats):**
 1. If I were running your marketing strategy, the first rule is what I will not promise.
 2. No number-one-on-Google promises. No traffic figures. No millions.
 3. Strategy built on guarantees collapses at the first honest question.
-4. If person promise you millions, ask am who dey sign the guarantee.  *[pidgin — rust on screen]*
+4. So if someone promises you millions, ask who signs the guarantee.
 5. I would rather lose the job than lie to win it. Strategy starts with that sentence.
 
 **Caption (copy-paste):**
 
-Ask am who dey sign the guarantee.
+Ask who signs the guarantee.
 
 Strategy starts with what I will not promise.
 
@@ -2583,7 +2583,7 @@ Start here: easywurld.com.ng/free-review
 
 **First comment:** Start here — free 3-point review of your website: easywurld.com.ng/free-review
 
-Strip labels: WERE RUNNING · NUMBER-ONE-ON-GOOGLE · STRATEGY BUILT · PERSON PROMISE · WOULD RATHER
+Strip labels: WERE RUNNING · NUMBER-ONE-ON-GOOGLE · STRATEGY BUILT · SOMEONE · WOULD RATHER
 
 ### JAN-21-S2 · 2027-01-21 Thursday 10:00 — THE PRACTICAL CLASSROOM
 *Theme: If I were running your marketing strategy · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*

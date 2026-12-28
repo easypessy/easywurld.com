@@ -51,11 +51,11 @@ FORMAT = "9:16 cartoon video — founder character moves around the screen"
 
 # ------------------------------------------------------------- story arc
 STORY = [
-    ("I needed money", "No backup, no salary, one laptop. No be vision. Na need. Businesses pay for customers — marketing and sales.", FREE),
+    ("I needed money", "No backup, no salary, one laptop. It was not a vision. It was a need. Businesses pay for customers — marketing and sales.", FREE),
     ("Every business needs the same two things", "Customers coming in, money going out properly. Ikeja shop or VI company — same problem, different budget.", FREE),
     ("We started with posting", "Social media management was the work. Then the website, then content, then the thing behind content.", FREE),
     ("I'm still learning", "Founder in progress, not a case study. Research, check, verify — then tell you what I found.", FREE),
-    ("What I won't promise", "No number-one-on-Google promises. I stand behind the work handed over. Ask am who dey sign the guarantee.", FREE),
+    ("What I won't promise", "No number-one-on-Google promises. I stand behind the work handed over. Ask who signs the guarantee.", FREE),
     ("The site must work without us", "Domain and hosting in your name, tested, documented. If Easywurld disappears tomorrow, you're fine.", HANDOVER),
     ("Not just a social media agency", "Social was the door. Marketing, websites, content, systems — that's the room.", FREE),
     ("No salary waiting: how the month actually runs", "Work first, spend after. The boring order that keeps a one-laptop business alive.", FREE),
@@ -71,7 +71,7 @@ STORY = [
     ("What the free review actually checks", "Three points, in writing. What we look at, and what we will not pretend to fix.", FREE),
     ("Year two: the bill nobody warns you about", "Renewal costs and dates on the table from day one — that is handover point 9.", HANDOVER),
     ("If we disappear tomorrow", "Your domain, your hosting, your logins. The site runs without us. That is the design.", HANDOVER),
-    ("Ask am who dey sign the guarantee", "If person promise you millions, ask am who dey sign the guarantee. (Pidgin chapter.)", FREE),
+    ("Ask who signs the guarantee", "If someone promises you millions, ask who signs the guarantee.", FREE),
     ("No message lost: the system behind the counter", "Enquiries sorted the same day, every time — even when I am asleep.", FREE),
     ("Say what you do in ten seconds", "If a stranger cannot repeat it, the homepage is not finished.", FREE),
     ("Reports people actually finish", "Numbers in plain words, on pages a busy owner will read to the end.", FREE),

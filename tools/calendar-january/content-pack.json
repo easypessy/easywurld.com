@@ -20,8 +20,8 @@
     "pidgin": false
    },
    {
-    "text": "No be vision. Na need.",
-    "pidgin": true
+    "text": "It was not a vision. It was a need.",
+    "pidgin": false
    },
    {
     "text": "So I went looking for what businesses actually pay for.",
@@ -40,7 +40,7 @@
     "pidgin": false
    }
   ],
-  "caption": "I started Easywurld because I needed money.\n\nNo backup. No salary waiting. One laptop.\n\nNo be vision. Na need.\n\nI went looking for what businesses actually pay for. The answer was the same every time: customers. Marketing and sales.\n\nThat's the honest start. Whether it became something bigger — that's the rest of this week.\n\nStart with a free 3-point review of your website: easywurld.com.ng/free-review\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
+  "caption": "I started Easywurld because I needed money.\n\nNo backup. No salary waiting. One laptop.\n\nIt was not a vision. It was a need.\n\nI went looking for what businesses actually pay for. The answer was the same every time: customers. Marketing and sales.\n\nThat's the honest start. Whether it became something bigger — that's the rest of this week.\n\nStart with a free 3-point review of your website: easywurld.com.ng/free-review\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
   "first_comment": "Money first, mission second. That's the order I'll keep telling this story in.",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned (story script)",
@@ -61,7 +61,7 @@
    ],
    [
     "waiting",
-    "backup"
+    "salary"
    ],
    [
     "vision"
@@ -71,8 +71,8 @@
     "actually"
    ],
    [
-    "marketing",
-    "customers"
+    "customers",
+    "marketing"
    ],
    [
     "business",
@@ -83,9 +83,7 @@
     "whether"
    ]
   ],
-  "pidgin_beats": [
-   2
-  ],
+  "pidgin_beats": [],
   "element_plan": [
    {
     "type": "choreographed",
@@ -142,19 +140,19 @@
   "rust_words": [
    [
     "everything",
-    "fictional"
+    "rewriting"
    ],
    [
     "everything",
-    "fictional"
+    "teardown:"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
-    "communicating",
-    "understanding"
+    "understanding",
+    "communicating"
    ],
    [
     "obligation",
@@ -231,11 +229,11 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
-    "communicating",
-    "understanding"
+    "understanding",
+    "communicating"
    ],
    [
     "obligation",
@@ -315,8 +313,8 @@
     "business"
    ],
    [
-    "communicating",
-    "understanding"
+    "understanding",
+    "communicating"
    ],
    [
     "nine-point",
@@ -396,12 +394,12 @@
     "cannot"
    ],
    [
-    "communicating",
-    "understanding"
+    "understanding",
+    "communicating"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -541,12 +539,12 @@
   ],
   "rust_words": [
    [
-    "familiarity",
-    "recognition"
+    "recognition",
+    "familiarity"
    ],
    [
     "intelligence",
-    "familiarity"
+    "recognition"
    ],
    [
     "observation",
@@ -554,7 +552,7 @@
    ],
    [
     "visibility",
-    "problem"
+    "today's"
    ],
    [
     "obligation",
@@ -626,8 +624,8 @@
     "scattered"
    ],
    [
-    "recognizable",
-    "transformed:"
+    "transformed:",
+    "recognizable"
    ],
    [
     "hypothetical",
@@ -635,7 +633,7 @@
    ],
    [
     "visibility",
-    "problem"
+    "today's"
    ],
    [
     "obligation",
@@ -716,7 +714,7 @@
    ],
    [
     "visibility",
-    "problem"
+    "today's"
    ],
    [
     "nine-point",
@@ -797,7 +795,7 @@
    ],
    [
     "visibility",
-    "problem"
+    "today's"
    ],
    [
     "obligation",
@@ -963,7 +961,7 @@
    ],
    [
     "customer",
-    "enquiry"
+    "today's"
    ],
    [
     "obligation",
@@ -1031,20 +1029,20 @@
   ],
   "rust_words": [
    [
-    "questions",
-    "essential"
+    "essential",
+    "questions"
    ],
    [
-    "questions",
-    "essential"
+    "essential",
+    "questions"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "customer",
-    "enquiry"
+    "today's"
    ],
    [
     "obligation",
@@ -1102,7 +1100,7 @@
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "REVIEWING",
    "HERE TEARDOWN:",
@@ -1121,11 +1119,11 @@
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "customer",
-    "enquiry"
+    "today's"
    ],
    [
     "obligation",
@@ -1183,7 +1181,7 @@
   "first_comment": "All nine guides, from ₦5,000, each one complete: easywurld.com.ng/offers",
   "cta": "easywurld.com.ng/offers",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "MANY ENQUIRIES",
    "SWIPE THROUGH",
@@ -1206,11 +1204,11 @@
    ],
    [
     "customer",
-    "enquiry"
+    "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -1296,8 +1294,8 @@
     "everything"
    ],
    [
-    "person",
-    "rather"
+    "verify",
+    "person"
    ]
   ],
   "pidgin_beats": [],
@@ -1346,7 +1344,7 @@
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "BEAUTIFUL",
    "LOOK DIRECTLY:",
@@ -1360,16 +1358,16 @@
     "visitors"
    ],
    [
-    "beautiful",
-    "directly:"
+    "directly:",
+    "beautiful"
    ],
    [
     "finished",
     "nothing"
    ],
    [
-    "problem",
-    "website"
+    "website",
+    "today's"
    ],
    [
     "obligation",
@@ -1427,7 +1425,7 @@
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "ESSENTIAL",
    "WORK THING:",
@@ -1438,19 +1436,19 @@
   "rust_words": [
    [
     "essential",
-    "business"
+    "sections"
    ],
    [
     "essential",
     "sections"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
-    "problem",
-    "website"
+    "website",
+    "today's"
    ],
    [
     "obligation",
@@ -1508,7 +1506,7 @@
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "INCLUDED",
    "SERVICE",
@@ -1530,8 +1528,8 @@
     "actually"
    ],
    [
-    "problem",
-    "website"
+    "website",
+    "today's"
    ],
    [
     "obligation",
@@ -1589,7 +1587,7 @@
   "first_comment": "All nine guides, from ₦5,000, each one complete: easywurld.com.ng/offers",
   "cta": "easywurld.com.ng/offers",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "CURRENT",
    "SWIPE THROUGH",
@@ -1600,23 +1598,23 @@
   "rust_words": [
    [
     "visitors",
-    "website"
+    "current"
    ],
    [
     "visitors",
-    "helping"
+    "current"
    ],
    [
     "belong",
     "cannot"
    ],
    [
-    "problem",
-    "website"
+    "website",
+    "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -1658,15 +1656,15 @@
     "pidgin": false
    },
    {
-    "text": "If person promise you millions, ask am who dey sign the guarantee.",
-    "pidgin": true
+    "text": "If someone promises you millions, ask who signs the guarantee.",
+    "pidgin": false
    },
    {
     "text": "I'd rather lose the job than lie to win it.",
     "pidgin": false
    }
   ],
-  "caption": "I won't promise you number one on Google.\n\nI won't promise traffic figures or sales numbers. Nobody can honestly guarantee those.\n\nWhat I will stand behind: the work I hand you, and the quality of it.\n\nIf person promise you quick money, ask am who dey sign the guarantee.\n\nI'd rather lose the job than lie to win it.\n\nGet a free 3-point review of your website: easywurld.com.ng/free-review\n\n#HonestMarketing #LagosBusiness #SmallBusinessNigeria #Easywurld",
+  "caption": "I won't promise you number one on Google.\n\nI won't promise traffic figures, sales numbers, or millions. Nobody can guarantee those.\n\nWhat I will stand behind: the work I hand you, and the quality of it.\n\nIf someone promises you millions, ask who signs the guarantee.\n\nI'd rather lose the job than lie to win it.\n\nGet a free 3-point review of your website: easywurld.com.ng/free-review\n\n#HonestMarketing #LagosBusiness #SmallBusinessNigeria #Easywurld",
   "first_comment": "Ask anybody selling you results: who signs the guarantee? Watch the answer change.",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned (story script)",
@@ -1675,7 +1673,7 @@
    "WON'T PROMISE",
    "WON'T PROMISE",
    "WILL STAND",
-   "PERSON PROMISE",
+   "SOMEONE",
    "RATHER LOSE"
   ],
   "rust_words": [
@@ -1699,9 +1697,7 @@
     "rather"
    ]
   ],
-  "pidgin_beats": [
-   3
-  ],
+  "pidgin_beats": [],
   "element_plan": [
    {
     "type": "choreographed",
@@ -1747,7 +1743,7 @@
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "ROLE",
    "INTELLIGENCE",
@@ -1757,12 +1753,12 @@
   ],
   "rust_words": [
    [
-    "consistency",
-    "recognition"
+    "recognition",
+    "consistency"
    ],
    [
     "intelligence",
-    "consistency"
+    "recognition"
    ],
    [
     "observation",
@@ -1828,7 +1824,7 @@
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned — topic approved in December source",
-  "render_status": "script ready — awaiting voice batch",
+  "render_status": "rendered — professor style",
   "strip_labels": [
    "AUDITING",
    "HERE TEARDOWN:",
@@ -1847,7 +1843,7 @@
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "inconsistent",
@@ -1919,16 +1915,16 @@
   ],
   "rust_words": [
    [
-    "automating",
-    "repetitive"
+    "repetitive",
+    "automating"
    ],
    [
-    "automating",
-    "repetitive"
+    "repetitive",
+    "automating"
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "inconsistent",
@@ -2096,7 +2092,7 @@
    ],
    [
     "hosting",
-    "access"
+    "domain"
    ],
    [
     "finished",
@@ -2187,8 +2183,8 @@
     "nothing"
    ],
    [
-    "today's",
-    "problem"
+    "problem",
+    "today's"
    ],
    [
     "obligation",
@@ -2268,8 +2264,8 @@
     "business"
    ],
    [
-    "today's",
-    "problem"
+    "problem",
+    "today's"
    ],
    [
     "nine-point",
@@ -2349,8 +2345,8 @@
     "direction"
    ],
    [
-    "today's",
-    "problem"
+    "problem",
+    "today's"
    ],
    [
     "obligation",
@@ -2430,8 +2426,8 @@
     "actually"
    ],
    [
-    "today's",
-    "problem"
+    "problem",
+    "today's"
    ],
    [
     "obligation",
@@ -2505,7 +2501,7 @@
   "rust_words": [
    [
     "easywurld",
-    "agency"
+    "social"
    ],
    [
     "marketing",
@@ -2584,15 +2580,15 @@
   "rust_words": [
    [
     "documented",
-    "processes"
+    "automated"
    ],
    [
     "documented",
-    "processes"
+    "automated"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "operational",
@@ -2908,11 +2904,11 @@
   "rust_words": [
    [
     "customers",
-    "waiting"
+    "depends"
    ],
    [
-    "thinking",
-    "customer"
+    "customer",
+    "thinking"
    ],
    [
     "decoration",
@@ -2988,16 +2984,16 @@
   ],
   "rust_words": [
    [
-    "analyzing",
-    "fictional"
+    "different",
+    "analyzing"
    ],
    [
-    "analyzing",
-    "fictional"
+    "different",
+    "teardown:"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "understanding",
@@ -3069,8 +3065,8 @@
   ],
   "rust_words": [
    [
-    "recurring",
-    "questions"
+    "questions",
+    "recurring"
    ],
    [
     "repetitive",
@@ -3078,7 +3074,7 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "understanding",
@@ -3150,7 +3146,7 @@
   ],
   "rust_words": [
    [
-    "building",
+    "customer",
     "research"
    ],
    [
@@ -3247,8 +3243,8 @@
     "customers"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -3317,7 +3313,7 @@
    ],
    [
     "research",
-    "answer"
+    "needed"
    ],
    [
     "recognise",
@@ -3394,7 +3390,7 @@
   "rust_words": [
    [
     "distinctive",
-    "memory"
+    "assets"
    ],
    [
     "intelligence",
@@ -3640,7 +3636,7 @@
    ],
    [
     "copywriting",
-    "messaging"
+    "spotlight"
    ],
    [
     "spotlight",
@@ -3732,8 +3728,8 @@
     "everything"
    ],
    [
-    "thinking",
-    "applause"
+    "applause",
+    "thinking"
    ]
   ],
   "pidgin_beats": [],
@@ -3798,7 +3794,7 @@
   "rust_words": [
    [
     "strategically",
-    "active"
+    "social"
    ],
    [
     "strategically",
@@ -3886,8 +3882,8 @@
     "customer"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "strategy",
@@ -3960,15 +3956,15 @@
   "rust_words": [
    [
     "reorganizing",
-    "business's"
+    "categories"
    ],
    [
     "reorganizing",
-    "business's"
+    "categories"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "strategy",
@@ -4056,8 +4052,8 @@
     "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -4121,8 +4117,8 @@
   ],
   "rust_words": [
    [
-    "taught",
-    "almost"
+    "almost",
+    "taught"
    ],
    [
     "somebody",
@@ -4203,11 +4199,11 @@
   "rust_words": [
    [
     "visitors",
-    "website"
+    "without"
    ],
    [
     "directly:",
-    "visitors"
+    "anything"
    ],
    [
     "finished",
@@ -4283,16 +4279,16 @@
   ],
   "rust_words": [
    [
-    "decisions",
-    "structure"
+    "structure",
+    "decisions"
    ],
    [
-    "decisions",
-    "structure"
+    "structure",
+    "decisions"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "conversion",
@@ -4461,8 +4457,8 @@
     "strategy"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -4530,8 +4526,8 @@
     "before"
    ],
    [
-    "finished",
-    "included"
+    "included",
+    "finished"
    ],
    [
     "customer",
@@ -4539,7 +4535,7 @@
    ],
    [
     "agreements",
-    "unwritten"
+    "confusion"
    ],
    [
     "conversation"
@@ -4688,15 +4684,15 @@
   "rust_words": [
    [
     "description",
-    "fictional"
+    "rewriting"
    ],
    [
     "description",
-    "fictional"
+    "teardown:"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "communicates",
@@ -4777,7 +4773,7 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "communicates",
@@ -4942,8 +4938,8 @@
     "organise"
    ],
    [
-    "without",
-    "whoever"
+    "whoever",
+    "without"
    ],
    [
     "standard",
@@ -5016,7 +5012,7 @@
    ],
    [
     "identifying",
-    "directly:"
+    "resources"
    ],
    [
     "finished",
@@ -5097,7 +5093,7 @@
    ],
    [
     "documentation",
-    "knowledge"
+    "assistant"
    ],
    [
     "remembered",
@@ -5335,15 +5331,15 @@
   ],
   "rust_words": [
    [
-    "marketing",
-    "seriously"
+    "seriously",
+    "marketing"
    ],
    [
     "guaranteed",
     "overnight"
    ],
    [
-    "promises",
+    "survives",
     "business"
    ],
    [
@@ -5417,15 +5413,15 @@
   "rust_words": [
    [
     "professional",
-    "organize"
+    "business"
    ],
    [
     "professional",
-    "organize"
+    "business"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "documentation",
@@ -5740,8 +5736,8 @@
   ],
   "rust_words": [
    [
-    "stranger",
-    "managing"
+    "managing",
+    "stranger"
    ],
    [
     "sunlight",
@@ -5821,16 +5817,16 @@
   ],
   "rust_words": [
    [
-    "business's",
-    "rebuilding"
+    "rebuilding",
+    "business's"
    ],
    [
-    "business's",
-    "rebuilding"
+    "rebuilding",
+    "business's"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "managing",
@@ -5906,12 +5902,12 @@
     "workflow"
    ],
    [
-    "repetitive",
-    "automation"
+    "consistent",
+    "repetitive"
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "managing",
@@ -6068,7 +6064,7 @@
    ],
    [
     "through",
-    "filler"
+    "social"
    ],
    [
     "belong",
@@ -6079,8 +6075,8 @@
     "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -6145,11 +6141,11 @@
   "rust_words": [
    [
     "forty-nine",
-    "projects"
+    "labelled"
    ],
    [
-    "thinking",
-    "imagined"
+    "imagined",
+    "thinking"
    ],
    [
     "rewriting",
@@ -6157,7 +6153,7 @@
    ],
    [
     "sentence",
-    "second"
+    "people"
    ],
    [
     "forty-nine",
@@ -6226,7 +6222,7 @@
   "rust_words": [
    [
     "credible",
-    "specific"
+    "language"
    ],
    [
     "intelligence",
@@ -6472,12 +6468,12 @@
     "reception"
    ],
    [
-    "forty-nine:",
-    "after-hours"
+    "after-hours",
+    "forty-nine:"
    ],
    [
-    "labelled",
-    "standard"
+    "standard",
+    "labelled"
    ],
    [
     "rewriting",
@@ -6554,7 +6550,7 @@
    ],
    [
     "marketing",
-    "content"
+    "systems"
    ],
    [
     "redesigning",
@@ -6631,11 +6627,11 @@
   "rust_words": [
    [
     "complete",
-    "website"
+    "visitor"
    ],
    [
     "directly:",
-    "anything"
+    "complete"
    ],
    [
     "finished",
@@ -6711,16 +6707,16 @@
   ],
   "rust_words": [
    [
-    "business",
+    "sections",
     "actually"
    ],
    [
     "sections",
-    "business"
+    "actually"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "redesigning",
@@ -6797,11 +6793,11 @@
    ],
    [
     "diagnosing",
-    "fictional"
+    "teardown:"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "redesigning",
@@ -6889,8 +6885,8 @@
     "website"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -6958,12 +6954,12 @@
     "plainly"
    ],
    [
-    "seconds",
-    "whether"
+    "whether",
+    "seconds"
    ],
    [
-    "somewhere",
-    "enquiries"
+    "including",
+    "somewhere"
    ],
    [
     "receptionist",
@@ -7039,8 +7035,8 @@
     "quietly"
    ],
    [
-    "enquiries",
-    "directly:"
+    "directly:",
+    "enquiries"
    ],
    [
     "finished",
@@ -7124,8 +7120,8 @@
     "difference"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "receptionist",
@@ -7294,8 +7290,8 @@
     "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -7360,7 +7356,7 @@
   "rust_words": [
    [
     "renewals",
-    "nobody"
+    "about:"
    ],
    [
     "surprise",
@@ -7368,15 +7364,15 @@
    ],
    [
     "restructuring",
-    "writing"
+    "renewal"
    ],
    [
     "surprises",
     "feature"
    ],
    [
-    "handover",
-    "standard"
+    "standard",
+    "handover"
    ]
   ],
   "pidgin_beats": [],
@@ -7530,7 +7526,7 @@
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "restructuring",
@@ -7611,7 +7607,7 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "restructuring",
@@ -7776,8 +7772,8 @@
     "documents"
    ],
    [
-    "password",
-    "business"
+    "together",
+    "somebody"
    ],
    []
   ],
@@ -8009,7 +8005,7 @@
    ],
    [
     "transformed:",
-    "presentation"
+    "hypothetical"
    ],
    [
     "hypothetical",
@@ -8093,8 +8089,8 @@
     "assistant"
    ],
    [
-    "labelled",
-    "standard"
+    "standard",
+    "labelled"
    ],
    [
     "professional",
@@ -8129,7 +8125,7 @@
   "segment": "THE STORY",
   "phase": "W3 Demonstration",
   "day_theme": "If I were running your marketing strategy",
-  "hook": "Ask am who dey sign the guarantee.",
+  "hook": "Ask who signs the guarantee.",
   "beats": [
    {
     "text": "If I were running your marketing strategy, the first rule is what I will not promise.",
@@ -8144,15 +8140,15 @@
     "pidgin": false
    },
    {
-    "text": "If person promise you millions, ask am who dey sign the guarantee.",
-    "pidgin": true
+    "text": "So if someone promises you millions, ask who signs the guarantee.",
+    "pidgin": false
    },
    {
     "text": "I would rather lose the job than lie to win it. Strategy starts with that sentence.",
     "pidgin": false
    }
   ],
-  "caption": "Ask am who dey sign the guarantee.\n\nStrategy starts with what I will not promise.\n\nStart here: easywurld.com.ng/free-review\n\n#FounderStory #LagosBusiness #Easywurld",
+  "caption": "Ask who signs the guarantee.\n\nStrategy starts with what I will not promise.\n\nStart here: easywurld.com.ng/free-review\n\n#FounderStory #LagosBusiness #Easywurld",
   "first_comment": "Start here — free 3-point review of your website: easywurld.com.ng/free-review",
   "cta": "easywurld.com.ng/free-review",
   "status": "planned (story script)",
@@ -8161,7 +8157,7 @@
    "WERE RUNNING",
    "NUMBER-ONE-ON-GOOGLE",
    "STRATEGY BUILT",
-   "PERSON PROMISE",
+   "SOMEONE",
    "WOULD RATHER"
   ],
   "rust_words": [
@@ -8171,7 +8167,7 @@
    ],
    [
     "number-one-on-google",
-    "promises"
+    "millions"
    ],
    [
     "guarantees",
@@ -8182,17 +8178,15 @@
     "millions"
    ],
    [
-    "sentence",
-    "strategy"
+    "strategy",
+    "sentence"
    ]
   ],
-  "pidgin_beats": [
-   3
-  ],
+  "pidgin_beats": [],
   "element_plan": [
    {
     "type": "pill",
-    "text": "ask am who dey sign the guarantee",
+    "text": "ask who signs the guarantee",
     "at_frac": 0.3
    },
    {
@@ -8257,8 +8251,8 @@
     "monthly"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "marketing",
@@ -8334,8 +8328,8 @@
     "content"
    ],
    [
-    "strategy",
-    "standard"
+    "standard",
+    "strategy"
    ],
    [
     "standards",
@@ -8416,7 +8410,7 @@
    ],
    [
     "marketing",
-    "owners"
+    "thing:"
    ],
    [
     "properly",
@@ -8662,7 +8656,7 @@
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "quarter",
@@ -8735,7 +8729,7 @@
   "rust_words": [
    [
     "automation",
-    "holiday"
+    "setting"
    ],
    [
     "repetitive",
@@ -8743,7 +8737,7 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "quarter",
@@ -8900,8 +8894,8 @@
     "before"
    ],
    [
-    "january",
-    "through"
+    "through",
+    "january"
    ],
    [
     "belong",
@@ -8912,8 +8906,8 @@
     "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -8977,8 +8971,8 @@
   ],
   "rust_words": [
    [
-    "stranger",
-    "automate"
+    "automate",
+    "stranger"
    ],
    [
     "automation",
@@ -8989,8 +8983,8 @@
     "automate"
    ],
    [
-    "seconds",
-    "clarity"
+    "clarity",
+    "seconds"
    ],
    [
     "sentence",
@@ -9140,7 +9134,7 @@
   "rust_words": [
    [
     "documented",
-    "processes"
+    "scattered"
    ],
    [
     "transformed:",
@@ -9309,8 +9303,8 @@
     "estateflow"
    ],
    [
-    "labelled",
-    "standard"
+    "standard",
+    "labelled"
    ],
    [
     "automate",
@@ -9387,11 +9381,11 @@
    ],
    [
     "finishes",
-    "monthly"
+    "numbers"
    ],
    [
     "after-hours",
-    "problem"
+    "answer:"
    ],
    [
     "presence",
@@ -9468,7 +9462,7 @@
    ],
    [
     "after-hours",
-    "enquiries"
+    "directly:"
    ],
    [
     "finished",
@@ -9545,15 +9539,15 @@
   "rust_words": [
    [
     "voicemail",
-    "holiday"
+    "capture"
    ],
    [
     "voicemail",
-    "holiday"
+    "capture"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "after-hours",
@@ -9625,16 +9619,16 @@
   ],
   "rust_words": [
    [
-    "christmas",
+    "fictional",
+    "christmas"
+   ],
+   [
+    "teardown:",
     "fictional"
    ],
    [
-    "christmas",
-    "teardown:"
-   ],
-   [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "after-hours",
@@ -9722,8 +9716,8 @@
     "enquiries"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -9795,7 +9789,7 @@
    ],
    [
     "customer",
-    "should"
+    "button"
    ],
    [
     "quietest",
@@ -9955,8 +9949,8 @@
     "business"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "presence",
@@ -10125,8 +10119,8 @@
     "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -10193,8 +10187,8 @@
     "plainly"
    ],
    [
-    "simple",
-    "better"
+    "better",
+    "simple"
    ],
    [
     "sometimes",
@@ -10206,7 +10200,7 @@
    ],
    [
     "includes",
-    "advice"
+    "words:"
    ]
   ],
   "pidgin_beats": [],
@@ -10355,12 +10349,12 @@
     "business"
    ],
    [
-    "fictional",
-    "teardown:"
+    "teardown:",
+    "fictional"
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "actually",
@@ -10441,7 +10435,7 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "actually",
@@ -10603,7 +10597,7 @@
    ],
    [
     "outsource",
-    "question"
+    "yourself"
    ],
    [
     "whatever",
@@ -10925,8 +10919,8 @@
     "forty-nine:"
    ],
    [
-    "labelled",
-    "standard"
+    "standard",
+    "labelled"
    ],
    [
     "outsource",
@@ -10998,12 +10992,12 @@
   ],
   "rust_words": [
    [
-    "mission",
-    "changed"
+    "changed",
+    "mission"
    ],
    [
-    "enquiries",
-    "customers"
+    "customers",
+    "enquiries"
    ],
    [
     "passwords",
@@ -11086,12 +11080,12 @@
     "plainly"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "marketing",
-    "support"
+    "today's"
    ],
    [
     "obligation",
@@ -11171,7 +11165,7 @@
    ],
    [
     "marketing",
-    "support"
+    "today's"
    ],
    [
     "nine-point",
@@ -11244,7 +11238,7 @@
    ],
    [
     "marketing",
-    "owners"
+    "thing:"
    ],
    [
     "properly",
@@ -11252,7 +11246,7 @@
    ],
    [
     "marketing",
-    "support"
+    "today's"
    ],
    [
     "obligation",
@@ -11333,7 +11327,7 @@
    ],
    [
     "marketing",
-    "support"
+    "today's"
    ],
    [
     "obligation",
@@ -11489,11 +11483,11 @@
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "easywurld",
-    "today's"
+    "happens"
    ],
    [
     "obligation",
@@ -11561,8 +11555,8 @@
   ],
   "rust_words": [
    [
-    "without",
-    "updates"
+    "updates",
+    "without"
    ],
    [
     "repetitive",
@@ -11570,11 +11564,11 @@
    ],
    [
     "responsibility",
-    "person"
+    "always"
    ],
    [
     "easywurld",
-    "today's"
+    "happens"
    ],
    [
     "obligation",
@@ -11655,7 +11649,7 @@
    ],
    [
     "easywurld",
-    "today's"
+    "happens"
    ],
    [
     "nine-point",
@@ -11727,8 +11721,8 @@
     "process"
    ],
    [
-    "process",
-    "review:"
+    "through",
+    "process"
    ],
    [
     "belong",
@@ -11736,11 +11730,11 @@
    ],
    [
     "easywurld",
-    "today's"
+    "happens"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],
@@ -11813,7 +11807,7 @@
    ],
    [
     "follow-up",
-    "problem"
+    "systems"
    ],
    [
     "honestly:",
@@ -11821,7 +11815,7 @@
    ],
    [
     "chapters",
-    "drawing"
+    "started"
    ]
   ],
   "pidgin_beats": [],
@@ -11897,8 +11891,8 @@
     "opinion"
    ],
    [
-    "problem",
-    "today's"
+    "today's",
+    "service"
    ],
    [
     "obligation",
@@ -11977,8 +11971,8 @@
     "direction"
    ],
    [
-    "problem",
-    "today's"
+    "today's",
+    "service"
    ],
    [
     "obligation",
@@ -12058,8 +12052,8 @@
     "believe"
    ],
    [
-    "problem",
-    "today's"
+    "today's",
+    "service"
    ],
    [
     "nine-point",
@@ -12131,16 +12125,16 @@
     "concept"
    ],
    [
-    "forty-nine:",
-    "vendorreply"
+    "vendorreply",
+    "forty-nine:"
    ],
    [
-    "labelled",
-    "standard"
+    "standard",
+    "labelled"
    ],
    [
-    "problem",
-    "today's"
+    "today's",
+    "service"
    ],
    [
     "obligation",
@@ -12213,15 +12207,15 @@
    ],
    [
     "customers",
-    "replies"
+    "systems"
    ],
    [
     "february:",
-    "before"
+    "review"
    ],
    [
     "continues",
-    "labelled"
+    "february"
    ],
    [
     "chapter",
@@ -12289,7 +12283,7 @@
   ],
   "rust_words": [
    [
-    "working",
+    "enquiry",
     "without"
    ],
    [
@@ -12377,8 +12371,8 @@
     "thing:"
    ],
    [
-    "notebook",
-    "survives"
+    "survives",
+    "notebook"
    ],
    [
     "february",
@@ -12459,7 +12453,7 @@
    ],
    [
     "fictional",
-    "business"
+    "labelled"
    ],
    [
     "february",
@@ -12547,8 +12541,8 @@
     "today's"
    ],
    [
-    "thousand",
-    "complete"
+    "complete",
+    "thousand"
    ]
   ],
   "pidgin_beats": [],

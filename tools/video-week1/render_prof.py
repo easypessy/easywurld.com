@@ -74,7 +74,7 @@ def paper_bg():
 
 
 STRIP_LABELS = {
-    "S01": ["MONEY", "BACKUP", "NA NEED", "LOOKING", "CUSTOMERS", "START", "NEXT"],
+    "S01": ["MONEY", "BACKUP", "A NEED", "LOOKING", "CUSTOMERS", "START", "NEXT"],
     "S02": ["THE NEED", "IN + OUT", "SAME PROBLEM", "JUST TRUE", "EASYWURLD"],
     "S03": ["START", "THE WORK", "DAY ONE", "THEN THIS", "NOT POSTING", "WHEREVER"],
     "S04": ["LEARNING", "IN PROGRESS", "TOOLKIT", "FIND OUT", "NO PRETEND", "VERIFY"],
@@ -84,7 +84,7 @@ STRIP_LABELS = {
 }
 RUST_WORDS = {
     ("S01", 0): {"money"}, ("S01", 1): {"backup", "salary", "laptop"},
-    ("S01", 3): {"pay", "for"}, ("S01", 4): {"customers", "sales"},
+    ("S01", 2): {"vision", "need"}, ("S01", 3): {"pay", "for"}, ("S01", 4): {"customers", "sales"},
     ("S01", 5): {"business", "entered", "start"}, ("S01", 6): {"bigger", "next", "part"},
     ("S02", 0): {"things"}, ("S02", 1): {"customers", "properly"}, ("S02", 2): {"same", "problem"},
     ("S02", 3): {"true"}, ("S02", 4): {"sits"},
@@ -93,7 +93,7 @@ RUST_WORDS = {
     ("S04", 0): {"learning"}, ("S04", 1): {"case"}, ("S04", 2): {"guessing"},
     ("S04", 3): {"found"}, ("S04", 4): {"burned"}, ("S04", 5): {"verify"},
     ("S05", 0): {"google"}, ("S05", 1): {"millions"}, ("S05", 2): {"quality"},
-    ("S05", 4): {"job", "lie"},
+    ("S05", 3): {"millions", "guarantee"}, ("S05", 4): {"job", "lie"},
     ("S06", 0): {"standard"}, ("S06", 1): {"name"}, ("S06", 2): {"scope"},
     ("S06", 3): {"works"}, ("S06", 4): {"handed"}, ("S06", 5): {"us"}, ("S06", 6): {"fine"},
     ("S07", 0): {"agency"}, ("S07", 1): {"room"}, ("S07", 2): {"bigger"},
@@ -329,7 +329,7 @@ def elements_s05(idx):
                 (check_el(130), cx + 230, 700, 0.55),
                 (pill_el([("quality I stand behind", False)]), cx - 300, 1060, 0.75)]
     if idx == 3:
-        return [(pill_el([("who dey sign the ", False), ("guarantee?", True)]), 90, 840, 0.30)]
+        return [(pill_el([("who signs the ", False), ("guarantee?", True)]), 90, 840, 0.30)]
     if idx == 4:
         b = box_with_text(800, 180, [[("lose the job ", False), ("rather than lie", True), (" to win it", False)]], seed=93)
         return [(b, cx - b.width // 2, 840, 0.35)]
@@ -400,7 +400,7 @@ def beat_elements(story, idx):
             els.append((b, cx - b.width // 2, 790 + i * 185, 0.12 + i * 0.30))
         return els
     if idx == 2:
-        p1 = pill_el([("no be vision", False)])
+        p1 = pill_el([("not a ", False), ("vision", True)])
         p2 = pill_el([("na", False), ("need.", True)])
         return [(p1, 90, 820, 0.18), (p2, 520, 1010, 0.58)]
     if idx == 3:
@@ -491,18 +491,18 @@ def snap_starts(voice_path, starts, vo_dur):
 
 def timer_clamp(els, dur):
     """Timer scheduling: elements appear on a timed plan with a minimum gap
-    between builds and a guaranteed dwell (>=1.15s) for the last element."""
+    between builds and a guaranteed dwell (>=0.85s) for the last element."""
     if not els:
         return els
-    latest = dur - 1.15 if dur > 2.2 else dur - 0.5
+    latest = dur - 0.85 if dur > 2.2 else dur - 0.4
     apps = [e[3] for e in els]
     for i in range(1, len(apps)):
-        apps[i] = max(apps[i], apps[i - 1] + 0.30)
+        apps[i] = max(apps[i], apps[i - 1] + 0.22)
     if apps[-1] > latest:
         shift = apps[-1] - latest
         apps = [max(0.0, a - shift) for a in apps]
         for i in range(1, len(apps)):
-            apps[i] = max(apps[i], apps[i - 1] + 0.30)
+            apps[i] = max(apps[i], apps[i - 1] + 0.22)
     return [(e[0], e[1], e[2], apps[i], e[4], e[5]) for i, e in enumerate(els)]
 
 
@@ -510,13 +510,9 @@ def sentence_element(story, beat, idx):
     """Caption text as a transparent PNG so it can animate in (rise+fade)."""
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(canvas)
-    pidgin = beat.get("pidgin", False)
     if idx == 0:
         fnt = font("Inter-SemiBold.ttf", 82)
         draw_rich_text(d, beat["text"], 90, 300, fnt, 920, RUST_WORDS.get(0, set()))
-    elif pidgin:
-        fnt = font("Lora-Bold.ttf", 68)
-        draw_rich_text(d, beat["text"], 90, 310, fnt, 920, {"money"}, base=RUST)
     else:
         fnt = font("Lora-SemiBold.ttf", 62)
         draw_rich_text(d, beat["text"], 90, 310, fnt, 920, RUST_WORDS.get(idx, set()))
@@ -572,11 +568,11 @@ def render_story_prof(story, close, voice_path, music_path, workdir, outdir):
         s_img, sx, sy = sentence_element(story, beat, i)
         sent_p = frames_dir / f"beat-{i:02d}-sent.png"
         s_img.save(sent_p)
-        els.append((sent_p, sx, sy, 0.0, 0.30, 24))
+        els.append((sent_p, sx, sy, 0.0, 0.22, 40))
         for j, (elim, ex, ey, frac) in enumerate(beat_elements(story, i)):
             ep = frames_dir / f"beat-{i:02d}-el{j}.png"
             elim.save(ep)
-            els.append((ep, ex, ey, frac * dur, 0.45, 56))
+            els.append((ep, ex, ey, frac * dur, 0.35, 90))
         seg_specs.append((base_p, host_p, timer_clamp(els, dur), dur))
     end_p = frames_dir / "end.png"
     prof_end_frame(story, close).save(end_p)
@@ -605,7 +601,7 @@ def render_story_prof(story, close, voice_path, music_path, workdir, outdir):
         prev = f"{in_i}:v"; in_i += 1
         host_i = in_i; in_i += 1
         # anchor host with a gentle idle bob so the frame is always alive
-        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/2.2)*5'[hv{si}]")
+        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/1.6)*8'[hv{si}]")
         prev = f"hv{si}"
         for (ep, ex, ey, app, fd, rise) in els:
             filts.append(f"[{in_i}:v]format=rgba,fade=t=in:st={app:.3f}:d={fd:.2f}:alpha=1[el{el_cursor}]")

@@ -120,7 +120,7 @@ CHAPTERS = {
     21: (["If I were running your marketing strategy, the first rule is what I will not promise.",
           "No number-one-on-Google promises. No traffic figures. No millions.",
           "Strategy built on guarantees collapses at the first honest question.",
-          "If person promise you millions, ask am who dey sign the guarantee.",
+          "So if someone promises you millions, ask who signs the guarantee.",
           "I would rather lose the job than lie to win it. Strategy starts with that sentence."],
          "Strategy starts with what I will not promise."),
     22: (["This quarter, fix the lost messages first.",
@@ -184,7 +184,7 @@ CHAPTERS = {
           "Money first, mission second. See you in the next chapter."],
          "One check before February: run the free review and fix the first thing it flags."),
 }
-PIDGIN_CHAPTER_BEATS = {21: [3]}  # day -> beat indexes that are pidgin
+PIDGIN_CHAPTER_BEATS = {}  # pure English only (pidgin removed 2026-12-28)
 
 # ---------------------------------------------------------------- slot templates
 # (B2 pattern with {t}=topic phrase, B3 fixed standard line)

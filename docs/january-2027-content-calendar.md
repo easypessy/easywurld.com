@@ -150,7 +150,7 @@ Full captions, beats and cartoon actions are in the CSV.
 | 20 | 2027-01-20 | 13:00 | THE DOCUMENTATION DESK | The difference between a report, proposal, profile and presentation | easywurld.com.ng/handover |
 | 20 | 2027-01-20 | 16:30 | THE TRANSFORMATION | From unorganized notes to a presentation a client trusts | easywurld.com.ng/free-review |
 | 20 | 2027-01-20 | 20:00 | THE DOOR — ONE OF THE 49 | One of the 49: Market Lane Assistant (concept build) | easywurld.com.ng/free-review |
-| 21 | 2027-01-21 | 07:30 | THE STORY | Ask am who dey sign the guarantee | easywurld.com.ng/free-review |
+| 21 | 2027-01-21 | 07:30 | THE STORY | Ask who signs the guarantee | easywurld.com.ng/free-review |
 | 21 | 2027-01-21 | 10:00 | THE PRACTICAL CLASSROOM | How to build a simple monthly marketing plan | easywurld.com.ng/free-review |
 | 21 | 2027-01-21 | 13:00 | THE TRUST BUILDER | Why strategy should guide content, not the other way around | easywurld.com.ng/handover |
 | 21 | 2027-01-21 | 16:30 | SEARCH-LED QUESTION | What owners search when they need a marketing plan | easywurld.com.ng/free-review |

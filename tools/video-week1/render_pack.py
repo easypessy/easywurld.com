@@ -59,9 +59,6 @@ def sentence_png(post, beat, idx):
     if idx == 0:
         fnt = font("Inter-SemiBold.ttf", 76)
         rp.draw_rich_text(d, beat["text"], 90, 300, fnt, 920, rust)
-    elif beat.get("pidgin"):
-        fnt = font("Lora-Bold.ttf", 68)
-        rp.draw_rich_text(d, beat["text"], 90, 310, fnt, 920, {"money"}, base=rp.RUST)
     else:
         fnt = font("Lora-SemiBold.ttf", 60)
         rp.draw_rich_text(d, beat["text"], 90, 310, fnt, 920, rust)
@@ -121,11 +118,11 @@ def render_post(post, voice_base, music_path, workdir, outdir):
         s_img, sx, sy = sentence_png(post, beat, i)
         sent_p = frames_dir / f"beat-{i:02d}-sent.png"
         s_img.save(sent_p)
-        els.append((sent_p, sx, sy, 0.0, 0.30, 24))
+        els.append((sent_p, sx, sy, 0.0, 0.22, 40))
         for j, (elim, ex, ey, frac) in enumerate(post_elements(post, i)):
             ep = frames_dir / f"beat-{i:02d}-el{j}.png"
             elim.save(ep)
-            els.append((ep, ex, ey, frac * dur, 0.45, 56))
+            els.append((ep, ex, ey, frac * dur, 0.35, 90))
         seg_specs.append((base_p, host_p, rp.timer_clamp(els, dur), dur))
     end_p = frames_dir / "end.png"
     rp.prof_end_frame(pseudo, CLOSE).save(end_p)
@@ -150,7 +147,7 @@ def render_post(post, voice_base, music_path, workdir, outdir):
     for si, (base_p, host_p, els, dur) in enumerate(seg_specs):
         prev = f"{in_i}:v"; in_i += 1
         host_i = in_i; in_i += 1
-        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/2.2)*5'[hv{si}]")
+        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/1.6)*8'[hv{si}]")
         prev = f"hv{si}"
         for (ep, ex, ey, app, fd, rise) in els:
             filts.append(f"[{in_i}:v]format=rgba,fade=t=in:st={app:.3f}:d={fd:.2f}:alpha=1[el{el_cursor}]")
