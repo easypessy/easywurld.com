@@ -141,6 +141,17 @@ holds the Zoho volume limits, the tracker columns and the daily thirty minutes.
 The consent on the forms covers the enquiry only — leads are not a newsletter
 list.
 
+## What goes out, and when
+
+**[docs/content-calendar-2027-01.md](docs/content-calendar-2027-01.md)** is
+January, dated: 21 posts, four week themes, eight diagnoses, and the exact copy
+for each slot. It is built on the Brain's rule that a month's content comes from
+that month's diagnoses, so every post has a real business behind it and a demo
+to link — anonymised, never a claimed result. Four posts a week are mandatory
+(Tue video, Wed answer, Thu carousel, Sat offer); Friday's second video is
+optional on purpose. **[docs/video-consistency.md](docs/video-consistency.md)**
+is the standing system it plugs into.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a
