@@ -75,15 +75,34 @@ def paper_bg():
 
 STRIP_LABELS = {
     "S01": ["MONEY", "BACKUP", "NA NEED", "LOOKING", "CUSTOMERS", "START", "NEXT"],
+    "S02": ["THE NEED", "IN + OUT", "SAME PROBLEM", "JUST TRUE", "EASYWURLD"],
+    "S03": ["START", "THE WORK", "DAY ONE", "THEN THIS", "NOT POSTING", "WHEREVER"],
+    "S04": ["LEARNING", "IN PROGRESS", "TOOLKIT", "FIND OUT", "NO PRETEND", "VERIFY"],
+    "S05": ["NO PROMISES", "NO FIGURES", "THE WORK", "THE GUARANTEE", "LOSE THE JOB"],
+    "S06": ["THE STANDARD", "YOUR NAME", "WRITTEN", "TESTED", "HANDED OVER", "WITHOUT US", "YOU'RE FINE"],
+    "S07": ["NOT JUST SOCIAL", "THE ROOM", "BIGGER", "SOMEWHERE TO GO", "HONEST START", "AMBITIOUS"],
 }
 RUST_WORDS = {
-    0: {"money"},
-    1: {"backup", "salary", "laptop"},
-    3: {"pay", "for"},
-    4: {"customers", "sales"},
-    5: {"business", "entered", "start"},
-    6: {"bigger", "next", "part"},
+    ("S01", 0): {"money"}, ("S01", 1): {"backup", "salary", "laptop"},
+    ("S01", 3): {"pay", "for"}, ("S01", 4): {"customers", "sales"},
+    ("S01", 5): {"business", "entered", "start"}, ("S01", 6): {"bigger", "next", "part"},
+    ("S02", 0): {"things"}, ("S02", 1): {"customers", "properly"}, ("S02", 2): {"same", "problem"},
+    ("S02", 3): {"true"}, ("S02", 4): {"sits"},
+    ("S03", 0): {"management"}, ("S03", 1): {"work"}, ("S03", 2): {"pay"},
+    ("S03", 3): {"content"}, ("S03", 4): {"agency"}, ("S03", 5): {"support"},
+    ("S04", 0): {"learning"}, ("S04", 1): {"case"}, ("S04", 2): {"guessing"},
+    ("S04", 3): {"found"}, ("S04", 4): {"burned"}, ("S04", 5): {"verify"},
+    ("S05", 0): {"google"}, ("S05", 1): {"millions"}, ("S05", 2): {"quality"},
+    ("S05", 4): {"job", "lie"},
+    ("S06", 0): {"standard"}, ("S06", 1): {"name"}, ("S06", 2): {"scope"},
+    ("S06", 3): {"works"}, ("S06", 4): {"handed"}, ("S06", 5): {"us"}, ("S06", 6): {"fine"},
+    ("S07", 0): {"agency"}, ("S07", 1): {"room"}, ("S07", 2): {"bigger"},
+    ("S07", 3): {"resources"}, ("S07", 4): {"start"}, ("S07", 5): {"going"},
 }
+
+
+def rust_set(story_id, idx):
+    return RUST_WORDS.get((story_id, idx), set())
 
 
 def draw_strip(d, story, idx):
@@ -229,10 +248,147 @@ def arrow_down_el(w=60, h=84):
     return _trim(im)
 
 
-def beat_elements(story, idx):
-    """Return list of (image, x, y, appear_frac). S01 choreography; generic
-    fallback = one keyword pill synced to beat start."""
+def elements_s02(idx):
     cx = W // 2
+    if idx == 0:
+        return [(pill_el([("customers in", False), (" · money out", True)]), 90, 640, 0.55)]
+    if idx == 1:
+        b1 = box_with_text(600, 130, [[("customers ", False), ("in", True)]], seed=61)
+        b2 = box_with_text(600, 130, [[("money out ", False), ("properly", True)]], seed=62)
+        return [(b1, cx - b1.width // 2, 800, 0.15), (b2, cx - b2.width // 2, 990, 0.55)]
+    if idx == 2:
+        return [(pill_el([("a shop in Ikeja", False)]), 90, 800, 0.18),
+                (pill_el([("a company in Victoria Island", False)]), 90, 975, 0.45),
+                (box_with_text(680, 140, [[("same problem", True), (", different budget", False)]], dashed=True, seed=63),
+                 cx - 340, 1140, 0.70)]
+    if idx == 3:
+        return [(pill_el([("not clever — just ", False), ("true", True)]), 90, 840, 0.30),
+                (box_with_text(640, 150, ["most sellers forget it"], seed=64), cx - 320, 1040, 0.60)]
+    if idx == 4:
+        return [(box_with_text(680, 170, [[("EASYWURLD ", True), ("sits here", False)]], seed=65), cx - 340, 820, 0.30),
+                (pill_el([("marketing + sales", False)]), cx - 260, 1060, 0.65)]
+    return []
+
+
+def elements_s03(idx):
+    cx = W // 2
+    if idx == 1:
+        return [(pill_el([("posting", False)]), 90, 740, 0.12),
+                (pill_el([("captions", False)]), 90, 920, 0.40),
+                (pill_el([("answering DMs", False)]), 90, 1100, 0.68)]
+    if idx == 2:
+        b = box_with_text(760, 180, [[("what a business ", False), ("pays for", True)],
+                                     [("on day one", False)]], seed=71)
+        return [(b, cx - b.width // 2, 800, 0.30)]
+    if idx == 3:
+        els, bcx = [], cx + 110
+        for i, (txt, dashed) in enumerate([("the website", False), ("the content", False), ("the thing behind the content", True)]):
+            b = box_with_text(620, 140, [txt], dashed=dashed, seed=72 + i)
+            els.append((b, bcx - b.width // 2, 680 + i * 240, 0.12 + i * 0.30))
+            if i < 2:
+                a = arrow_down_el(h=64)
+                els.append((a, bcx - a.width // 2, 830 + i * 240, 0.28 + i * 0.30))
+        return els
+    if idx == 4:
+        return [(pill_el([("not just a ", False), ("posting agency", True)]), 90, 840, 0.35)]
+    if idx == 5:
+        b = box_with_text(780, 170, [[("wherever the business ", False), ("needs support", True)]], dashed=True, seed=76)
+        return [(b, cx - b.width // 2, 820, 0.40)]
+    return []
+
+
+def elements_s04(idx):
+    cx = W // 2
+    if idx == 1:
+        return [(box_with_text(640, 150, [[("founder in ", False), ("progress", True)]], seed=81), cx - 320, 800, 0.20),
+                (box_with_text(640, 150, ["not a case study"], dashed=True, seed=82), cx - 320, 990, 0.55)]
+    if idx == 2:
+        return [(pill_el([("research", False)]), 90, 720, 0.10),
+                (pill_el([("AI tools", False)]), 90, 880, 0.32),
+                (pill_el([("experimentation", False)]), 90, 1040, 0.54),
+                (pill_el([("checking, not guessing", False)]), 500, 1200, 0.76)]
+    if idx == 3:
+        return [(box_with_text(720, 170, [[("I find out. ", False), ("Then I tell you.", True)]], seed=83), cx - 360, 820, 0.30),
+                (pill_el([("what I found", False)]), cx - 200, 1060, 0.65)]
+    if idx == 4:
+        return [(pill_el([("pretending to know", False), (" burns clients", True)]), 90, 840, 0.35)]
+    if idx == 5:
+        return [(pill_el([("let me ", False), ("verify that", True)], size=52), 90, 860, 0.30)]
+    return []
+
+
+def elements_s05(idx):
+    cx = W // 2
+    if idx == 1:
+        return [(pill_el([("traffic figures", False)]), 90, 740, 0.12),
+                (pill_el([("sales numbers", False)]), 90, 920, 0.40),
+                (pill_el([("millions", True)]), 90, 1100, 0.68)]
+    if idx == 2:
+        b = box_with_text(680, 160, [[("the work I hand you", True)]], seed=91)
+        return [(b, cx - b.width // 2, 800, 0.25),
+                (check_el(130), cx + 230, 700, 0.55),
+                (pill_el([("quality I stand behind", False)]), cx - 300, 1060, 0.75)]
+    if idx == 3:
+        return [(pill_el([("who dey sign the ", False), ("guarantee?", True)]), 90, 840, 0.30)]
+    if idx == 4:
+        b = box_with_text(800, 180, [[("lose the job ", False), ("rather than lie", True), (" to win it", False)]], seed=93)
+        return [(b, cx - b.width // 2, 840, 0.35)]
+    return []
+
+
+def elements_s06(idx):
+    cx = W // 2
+    if idx == 1:
+        return [(pill_el([("domain in your name", False)]), 90, 740, 0.12),
+                (pill_el([("hosting in your name", False)]), 90, 920, 0.40),
+                (pill_el([("access only while we build", True)]), 90, 1100, 0.68)]
+    if idx == 2:
+        return [(box_with_text(560, 150, [[("written ", False), ("scope", True)]], seed=101), cx - 280, 820, 0.30),
+                (pill_el([("both sides know when it is finished", False)]), 90, 1060, 0.62)]
+    if idx == 3:
+        b = box_with_text(720, 170, [[("tested — ", False), ("it works", True)]], seed=103)
+        return [(b, cx - b.width // 2, 800, 0.25), (check_el(130), cx + 260, 700, 0.55)]
+    if idx == 4:
+        return [(pill_el([("logins", False)]), 90, 720, 0.10),
+                (pill_el([("documentation", False)]), 90, 890, 0.32),
+                (pill_el([("backup procedure", False)]), 90, 1060, 0.54),
+                (pill_el([("handed to ", False), ("you", True)]), 500, 1200, 0.76)]
+    if idx == 5:
+        b = box_with_text(760, 180, [[("your site must run ", False), ("without us", True)]], dashed=True, seed=105)
+        return [(b, cx - b.width // 2, 820, 0.35)]
+    if idx == 6:
+        return [(pill_el([("you are ", False), ("fine", True)], size=52), 90, 860, 0.30)]
+    return []
+
+
+def elements_s07(idx):
+    cx = W // 2
+    if idx == 1:
+        b1 = box_with_text(660, 150, [[("social media was ", False), ("the door", True)]], seed=111)
+        a = arrow_down_el(h=70)
+        b2 = box_with_text(840, 180, ["the room: marketing · websites · content · systems"], seed=112)
+        return [(b1, cx - b1.width // 2, 740, 0.15),
+                (a, cx - a.width // 2, 905, 0.40),
+                (b2, cx - b2.width // 2, 1000, 0.60)]
+    if idx == 2:
+        return [(pill_el([("bigger than ", False), ("one service", True)]), 90, 840, 0.35)]
+    if idx == 3:
+        return [(box_with_text(760, 170, [[("an idea + ", False), ("limited resources", True)]], seed=113), cx - 380, 800, 0.25),
+                (pill_el([("somewhere to go", True)]), cx - 220, 1060, 0.60)]
+    if idx == 4:
+        return [(pill_el([("honest about ", False), ("where it started", True)]), 90, 840, 0.35)]
+    if idx == 5:
+        return [(pill_el([("ambitious about where it is ", False), ("going", True)], size=48), 90, 840, 0.35)]
+    return []
+
+
+def beat_elements(story, idx):
+    """Return list of (image, x, y, appear_frac), choreographed per story."""
+    cx = W // 2
+    fn = {"S02": elements_s02, "S03": elements_s03, "S04": elements_s04,
+          "S05": elements_s05, "S06": elements_s06, "S07": elements_s07}.get(story["id"])
+    if fn:
+        return fn(idx)
     if story["id"] != "S01":
         return []
     if idx == 0:
@@ -286,6 +442,30 @@ def beat_elements(story, idx):
 
 
 # ---------------------------------------------------------------- timing aids
+def tighten_voice(src, dst, keep=0.22, mincut=0.45):
+    """Cut dead-air pauses longer than mincut down to `keep` seconds."""
+    out = subprocess.run(
+        [FFMPEG, "-i", str(src), "-af", "silencedetect=noise=-35dB:d=0.25",
+         "-f", "null", "-"], capture_output=True, text=True).stderr
+    sils = [(float(a), float(b)) for a, b in
+            re.findall(r"silence_start: ([\d.]+).*?silence_end: ([\d.]+)", out, re.S)]
+    dur = duration_of(src)
+    regions, pos = [], 0.0
+    for s, e in sils:
+        if e - s > mincut:
+            regions.append((pos, s + keep)); pos = e
+    regions.append((pos, dur))
+    filt = ";".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}]"
+                    for i, (a, b) in enumerate(regions))
+    filt += ";" + "".join(f"[a{i}]" for i in range(len(regions))) + f"concat=n={len(regions)}:v=0:a=1[vomix]"
+    r = subprocess.run([FFMPEG, "-y", "-i", str(src), "-filter_complex", filt,
+                        "-map", "[vomix]", "-c:a", "libmp3lame", "-q:a", "2", str(dst)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"tighten failed for {src}:\n{r.stderr[-1500:]}")
+    return dst
+
+
 def silence_midpoints(path):
     out = subprocess.run(
         [FFMPEG, "-i", str(path), "-af", "silencedetect=noise=-35dB:d=0.15",
@@ -491,13 +671,17 @@ def main():
     for story in data["stories"]:
         if wanted and story["id"] not in wanted:
             continue
-        voice = next((voice_dir / fn for fn in
-                      (f"{story['id']}-tight.mp3", f"{story['id']}.mp3",
-                       f"{story['id']}.wav", f"{story['id']}.m4a", f"{story['id']}.ogg")
-                      if (voice_dir / fn).exists()), None)
-        if voice is None:
+        base_voice = next((voice_dir / fn for fn in
+                           (f"{story['id']}.mp3", f"{story['id']}.wav",
+                            f"{story['id']}.m4a", f"{story['id']}.ogg")
+                           if (voice_dir / fn).exists()), None)
+        if base_voice is None:
             print(f"SKIP {story['id']}: no voice file in {voice_dir}", file=sys.stderr)
             continue
+        voice = voice_dir / f"{story['id']}-tight.mp3"
+        if not voice.exists():
+            tighten_voice(base_voice, voice)
+            print(f"tightened {story['id']} voice -> {voice.name}")
         dest, vo_dur = render_story_prof(story, data["close"], voice, music, workdir, outdir)
         made += 1
         print(f"OK {story['id']}  VO {vo_dur:.1f}s -> {dest} ({dest.stat().st_size // 1024} KB)")
