@@ -91,10 +91,13 @@ No frozen frames. Every element moves in on a timer:
 - **Timer scheduling:** builds are placed on a timed plan — minimum 0.22s
   between builds, and the last element of a beat is guaranteed ≥0.85s of dwell
   (`timer_clamp`).
+- **Transitions:** gentle 0.12s cream fade at each beat head/tail — smooth and
+  intentional, never flashy.
 - **Beat starts snapped to the voice:** beat boundaries land on natural VO
   pauses (stories ≤1.3s search window, pack ≤2.2s), never mid-phrase.
-- **Host idle bob:** continuous `sin(2π t / 1.6) × 8px` so the frame is always
-  alive, even between builds.
+- **Host idle bob:** continuous `sin(2π t / 1.8) × 6px` — subtle, so the frame breathes without
+  bouncing. Motion is maximum only where it carries meaning (synced entrances,
+  gestures, builds); idle motion stays gentle.
 
 ### Retired renderers — do not use
 
@@ -198,4 +201,15 @@ professor-style renders from `render_prof.py` / `render_pack.py` only.
   captions, host bob ×8px/1.6s, timer gaps 0.22s, last-element dwell ≥0.85s).
   Pidgin removed from S01/S05 scripts, captions, the January pack and both
   builders; S01/S05 re-rendered in pure English. Renders continue from the
-  index (`content-pack.json`): 17/155 done at adoption, batch 3 next.
+  index (`content-pack.json`): 17/155 done at adoption.
+- 2026-12-28 (later): **Batch rendering scrapped/paused by owner.** Production now
+  follows the Video Production Director workflow (`docs/video-director/`): creative
+  brief + storyboard → narration/production instructions → render → frame QC →
+  defect fixes → re-inspection → QC report — never "ready because it rendered".
+  Pilot S01 director's cut passed QC after fixes: caption rust-keyword lookup bug
+  (story captions rendered with NO rust keywords — now `rust_set(story_id, idx)`;
+  standing rule: scan caption zones for rust pixels on every render), pidgin pill
+  remnant ("na need." → "a need."), beat-6 clutter simplified, beat-0 pill replaced
+  with a hand-drawn laptop sketch, narration-synced host poses, cream beat fades,
+  idle bob refined to ±6px/1.8s (purposeful motion). Index marks reverted to 17/155;
+  catalogue preserved for one-film-at-a-time production, beginner → professional.

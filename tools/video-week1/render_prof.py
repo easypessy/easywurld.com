@@ -59,8 +59,8 @@ def host_sprite(name, height=680):
     return Image.open(p).convert("RGBA")
 
 
-HOST_POSE = {0: "neutral", 1: "neutral", 2: "point", 3: "point",
-             4: "present", 5: "present", 6: "point"}
+HOST_POSE = {0: "present", 1: "neutral", 2: "point", 3: "present",
+             4: "point", 5: "present", 6: "neutral"}
 
 # ---------------------------------------------------------------- background
 def paper_bg():
@@ -382,6 +382,25 @@ def elements_s07(idx):
     return []
 
 
+def laptop_el(w=440, h=300):
+    """Hand-drawn laptop sketch — a storytelling object, not a diagram."""
+    img = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    ink = (20, 23, 15, 255)
+    x0, y0, x1, y1 = 30, 20, w - 30, h - 70
+    for dx, dy in [(0, 0), (3, 2)]:
+        d.rounded_rectangle([x0 + dx, y0 + dy, x1 + dx, y1 + dy], radius=18, outline=ink, width=7)
+    for i in range(3):
+        yy = y0 + 45 + i * 42
+        d.line([x0 + 40, yy, x1 - 60 - i * 35, yy], fill=ink, width=6)
+    by = y1 + 6
+    pts = [(x0 - 18, by + 52), (x1 + 18, by + 52), (x1 - 34, by), (x0 + 34, by)]
+    for i in range(4):
+        d.line([pts[i], pts[(i + 1) % 4]], fill=ink, width=7)
+    d.line([x0 + 70, by + 26, x1 - 70, by + 26], fill=ink, width=5)
+    return img
+
+
 def beat_elements(story, idx):
     """Return list of (image, x, y, appear_frac), choreographed per story."""
     cx = W // 2
@@ -392,7 +411,8 @@ def beat_elements(story, idx):
     if story["id"] != "S01":
         return []
     if idx == 0:
-        return [(pill_el([("no salary · one laptop", False)]), 90, 640, 0.55)]
+        lap = laptop_el()
+        return [(lap, cx - lap.width // 2 + 80, 780, 0.55)]
     if idx == 1:
         els = []
         for i, (txt, dashed) in enumerate([("no backup", False), ("no salary waiting", False), ("ONE LAPTOP", True)]):
@@ -401,7 +421,7 @@ def beat_elements(story, idx):
         return els
     if idx == 2:
         p1 = pill_el([("not a ", False), ("vision", True)])
-        p2 = pill_el([("na", False), ("need.", True)])
+        p2 = pill_el([("a ", False), ("need.", True)])
         return [(p1, 90, 820, 0.18), (p2, 520, 1010, 0.58)]
     if idx == 3:
         b = box_with_text(720, 270, [[("what do businesses", False)],
@@ -430,14 +450,12 @@ def beat_elements(story, idx):
                 (chk, cx + 250, 700, 0.55),
                 (p, cx - p.width // 2, 1080, 0.78)]
     if idx == 6:
-        b1 = box_with_text(560, 140, ["honest start"], seed=51)
         arr = arrow_down_el(h=70)
         b2 = box_with_text(640, 170, [[("something ", False), ("bigger?", True)]], dashed=True, seed=53)
         p = pill_el([("that's the ", False), ("next part", True)])
-        return [(b1, cx - b1.width // 2, 730, 0.12),
-                (arr, cx - arr.width // 2, 885, 0.38),
-                (b2, cx - b2.width // 2, 985, 0.55),
-                (p, cx - p.width // 2, 1200, 0.78)]
+        return [(arr, cx - arr.width // 2, 760, 0.18),
+                (b2, cx - b2.width // 2, 920, 0.45),
+                (p, cx - p.width // 2, 1160, 0.68)]
     return []
 
 
@@ -512,10 +530,10 @@ def sentence_element(story, beat, idx):
     d = ImageDraw.Draw(canvas)
     if idx == 0:
         fnt = font("Inter-SemiBold.ttf", 82)
-        draw_rich_text(d, beat["text"], 90, 300, fnt, 920, RUST_WORDS.get(0, set()))
+        draw_rich_text(d, beat["text"], 90, 300, fnt, 920, rust_set(story["id"], 0))
     else:
         fnt = font("Lora-SemiBold.ttf", 62)
-        draw_rich_text(d, beat["text"], 90, 310, fnt, 920, RUST_WORDS.get(idx, set()))
+        draw_rich_text(d, beat["text"], 90, 310, fnt, 920, rust_set(story["id"], idx))
     bbox = canvas.getbbox()
     return canvas.crop(bbox), bbox[0], bbox[1]
 
@@ -601,7 +619,7 @@ def render_story_prof(story, close, voice_path, music_path, workdir, outdir):
         prev = f"{in_i}:v"; in_i += 1
         host_i = in_i; in_i += 1
         # anchor host with a gentle idle bob so the frame is always alive
-        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/1.6)*8'[hv{si}]")
+        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/1.8)*6'[hv{si}]")
         prev = f"hv{si}"
         for (ep, ex, ey, app, fd, rise) in els:
             filts.append(f"[{in_i}:v]format=rgba,fade=t=in:st={app:.3f}:d={fd:.2f}:alpha=1[el{el_cursor}]")
@@ -612,7 +630,9 @@ def render_story_prof(story, close, voice_path, music_path, workdir, outdir):
             prev = f"v{el_cursor}"
             el_cursor += 1
             in_i += 1
-        seg_outputs.append(f"[{prev}]")
+        fd = 0.12 if dur > 0.5 else 0.05
+        filts.append(f"[{prev}]fade=t=in:st=0:d={fd:.2f}:color=0xfbe7c5,fade=t=out:st={max(dur - fd, 0):.3f}:d={fd:.2f}:color=0xfbe7c5[seg{si}]")
+        seg_outputs.append(f"[seg{si}]")
     concat_in = "".join(seg_outputs)
     filts.append(f"{concat_in}concat=n={len(seg_outputs)}:v=1:a=0,fps=25[v]")
     cmd += ["-filter_complex", ";".join(filts),
