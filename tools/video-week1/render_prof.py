@@ -257,13 +257,14 @@ def beat_elements(story, idx):
                 (p, cx - p.width // 2, 1200, 0.66)]
     if idx == 4:
         els = []
-        ys = [700, 960, 1220]
+        ys = [660, 920, 1180]
+        bcx = cx + 110  # stack right of the host so builds never cross his face
         for i, (txt, dashed) in enumerate([("1 · customers", False), ("2 · marketing", False), ("3 · sales", True)]):
             b = box_with_text(640, 150, [txt], dashed=dashed, seed=31 + i)
-            els.append((b, cx - b.width // 2, ys[i], 0.10 + i * 0.34))
+            els.append((b, bcx - b.width // 2, ys[i], 0.10 + i * 0.34))
             if i < 2:
                 a = arrow_down_el(h=64)
-                els.append((a, cx - a.width // 2, ys[i] + 160, 0.24 + i * 0.34))
+                els.append((a, bcx - a.width // 2, ys[i] + 160, 0.24 + i * 0.34))
         return els
     if idx == 5:
         b = box_with_text(720, 180, [[("the business I ", False), ("entered", True)]], seed=41)
@@ -284,11 +285,51 @@ def beat_elements(story, idx):
     return []
 
 
-# ---------------------------------------------------------------- frames
-def prof_beat_base(story, beat, idx, total):
-    img = paper_bg()
-    d = ImageDraw.Draw(img)
-    draw_strip(d, story, idx)
+# ---------------------------------------------------------------- timing aids
+def silence_midpoints(path):
+    out = subprocess.run(
+        [FFMPEG, "-i", str(path), "-af", "silencedetect=noise=-35dB:d=0.15",
+         "-f", "null", "-"], capture_output=True, text=True).stderr
+    pairs = re.findall(r"silence_start: ([\d.]+).*?silence_end: ([\d.]+)", out, re.S)
+    return [(float(a) + float(b)) / 2 for a, b in pairs]
+
+
+def snap_starts(voice_path, starts, vo_dur):
+    """Snap beat starts to the nearest natural pause in the voiceover so text
+    changes land on phrase boundaries (smooth pacing, no dead air)."""
+    mids = silence_midpoints(voice_path)
+    snapped = [0.0]
+    for s in starts[1:]:
+        cands = [m for m in mids if abs(m - s) <= 1.3 and m > snapped[-1] + 0.8]
+        snapped.append(min(cands, key=lambda m: abs(m - s)) if cands else s)
+    for i in range(1, len(snapped)):
+        snapped[i] = max(snapped[i], snapped[i - 1] + 0.9)
+    if len(snapped) > 1:
+        snapped[-1] = min(snapped[-1], vo_dur - 1.0)
+    return snapped
+
+
+def timer_clamp(els, dur):
+    """Timer scheduling: elements appear on a timed plan with a minimum gap
+    between builds and a guaranteed dwell (>=1.15s) for the last element."""
+    if not els:
+        return els
+    latest = dur - 1.15 if dur > 2.2 else dur - 0.5
+    apps = [e[3] for e in els]
+    for i in range(1, len(apps)):
+        apps[i] = max(apps[i], apps[i - 1] + 0.30)
+    if apps[-1] > latest:
+        shift = apps[-1] - latest
+        apps = [max(0.0, a - shift) for a in apps]
+        for i in range(1, len(apps)):
+            apps[i] = max(apps[i], apps[i - 1] + 0.30)
+    return [(e[0], e[1], e[2], apps[i], e[4], e[5]) for i, e in enumerate(els)]
+
+
+def sentence_element(story, beat, idx):
+    """Caption text as a transparent PNG so it can animate in (rise+fade)."""
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(canvas)
     pidgin = beat.get("pidgin", False)
     if idx == 0:
         fnt = font("Inter-SemiBold.ttf", 82)
@@ -299,9 +340,15 @@ def prof_beat_base(story, beat, idx, total):
     else:
         fnt = font("Lora-SemiBold.ttf", 62)
         draw_rich_text(d, beat["text"], 90, 310, fnt, 920, RUST_WORDS.get(idx, set()))
-    # anchor host, bottom-left (bleeds off the bottom edge like the reference)
-    sp = host_sprite(HOST_POSE.get(idx, "neutral"))
-    img.paste(sp, (16, H - sp.height + 24), sp)
+    bbox = canvas.getbbox()
+    return canvas.crop(bbox), bbox[0], bbox[1]
+
+
+# ---------------------------------------------------------------- frames
+def prof_beat_base(story, beat, idx, total):
+    img = paper_bg()
+    d = ImageDraw.Draw(img)
+    draw_strip(d, story, idx)
     return img
 
 
@@ -316,9 +363,6 @@ def prof_end_frame(story, close):
     d.text((90, y + 84), close["url"], font=uf, fill=RUST)
     sf = font("Inter-Regular.ttf", 34)
     d.text((90, y + 160), "Free 3-point review of your website.", font=sf, fill=(70, 76, 64))
-    sp = host_sprite("point")
-    sp = sp.resize((int(sp.width * 1.28), int(sp.height * 1.28)), Image.LANCZOS)
-    img.paste(sp, (16, H - sp.height + 24), sp)
     return img
 
 
@@ -331,53 +375,63 @@ def render_story_prof(story, close, voice_path, music_path, workdir, outdir):
     last = beats[-1]
     last_est = max(story["nominalSeconds"] - last["at"], len(last["text"].split()) / 2.4, 2.5)
     scale = vo_dur / (last["at"] + last_est)
-    starts = [b["at"] * scale for b in beats]
+    starts = snap_starts(voice_path, [b["at"] * scale for b in beats], vo_dur)
     ends = starts[1:] + [vo_dur]
+    print("snapped starts:", [round(s, 2) for s in starts])
 
     frames_dir = (workdir / slug).resolve()
     frames_dir.mkdir(parents=True, exist_ok=True)
-    seg_specs = []  # (base_png, [(el_png, x, y, appear_abs)], dur, t0)
+    seg_specs = []  # (base_png, host_png, [(el_png, x, y, local_app, fade_d, rise_px)], dur)
     for i, (beat, start, end) in enumerate(zip(beats, starts, ends)):
         dur = max(0.4, end - start)
         base_p = frames_dir / f"beat-{i:02d}.png"
         prof_beat_base(story, beat, i, len(beats)).save(base_p)
+        host_p = frames_dir / f"beat-{i:02d}-host.png"
+        host_sprite(HOST_POSE.get(i, "neutral")).save(host_p)
         els = []
+        s_img, sx, sy = sentence_element(story, beat, i)
+        sent_p = frames_dir / f"beat-{i:02d}-sent.png"
+        s_img.save(sent_p)
+        els.append((sent_p, sx, sy, 0.0, 0.30, 24))
         for j, (elim, ex, ey, frac) in enumerate(beat_elements(story, i)):
             ep = frames_dir / f"beat-{i:02d}-el{j}.png"
             elim.save(ep)
-            els.append((ep, ex, ey, start + frac * dur))
-        seg_specs.append((base_p, els, dur))
+            els.append((ep, ex, ey, frac * dur, 0.45, 56))
+        seg_specs.append((base_p, host_p, timer_clamp(els, dur), dur))
     end_p = frames_dir / "end.png"
     prof_end_frame(story, close).save(end_p)
-    seg_specs.append((end_p, [], close["holdSeconds"]))
+    host_end = host_sprite("point")
+    host_end = host_end.resize((int(host_end.width * 1.28), int(host_end.height * 1.28)), Image.LANCZOS)
+    host_end_p = frames_dir / "end-host.png"
+    host_end.save(host_end_p)
+    seg_specs.append((end_p, host_end_p, [], close["holdSeconds"]))
 
     total_dur = vo_dur + close["holdSeconds"]
     silent = frames_dir / "silent.mp4"
-    inputs = []  # ordered list of (kind, payload)
-    for base_p, els, dur in seg_specs:
-        inputs.append(("base", (str(base_p), dur)))
-        for (ep, ex, ey, app) in els:
-            inputs.append(("el", (str(ep), dur, ex, ey, app)))
+    inputs = []  # (path, dur) per segment: base, host, then elements
+    for base_p, host_p, els, dur in seg_specs:
+        inputs.append((str(base_p), dur))
+        inputs.append((str(host_p), dur))
+        for (ep, ex, ey, app, fd, rise) in els:
+            inputs.append((str(ep), dur))
     cmd = [FFMPEG, "-y"]
-    for kind, pl in inputs:
-        cmd += ["-loop", "1", "-t", f"{pl[1]:.3f}", "-i", pl[0]]
+    for path, dur in inputs:
+        cmd += ["-loop", "1", "-t", f"{dur:.3f}", "-i", path]
     filts = []
-    cur = 0
     el_cursor = 0
     seg_outputs = []
     in_i = 0
-    for si, (base_p, els, dur) in enumerate(seg_specs):
-        prev = f"{in_i}:v"
-        in_i += 1
-        for (ep, ex, ey, app) in els:
-            fade_st = app - 0  # element input timeline starts at segment 0
-            # local appear time within this segment:
-            local_app = app - sum(s[2] for s in seg_specs[:si])
+    for si, (base_p, host_p, els, dur) in enumerate(seg_specs):
+        prev = f"{in_i}:v"; in_i += 1
+        host_i = in_i; in_i += 1
+        # anchor host with a gentle idle bob so the frame is always alive
+        filts.append(f"[{prev}][{host_i}:v]overlay=16:'H-h+24+sin(2*PI*t/2.2)*5'[hv{si}]")
+        prev = f"hv{si}"
+        for (ep, ex, ey, app, fd, rise) in els:
+            filts.append(f"[{in_i}:v]format=rgba,fade=t=in:st={app:.3f}:d={fd:.2f}:alpha=1[el{el_cursor}]")
+            yexpr = f"{ey} + {rise}*pow(1-clip((t-{app:.3f})/{fd:.2f},0,1),3)"
             filts.append(
-                f"[{in_i}:v]format=rgba,fade=t=in:st={local_app:.3f}:d=0.30:alpha=1[el{el_cursor}]"
-            )
-            filts.append(
-                f"[{prev}][el{el_cursor}]overlay={ex}:{ey}:enable='between(t,{local_app:.3f},{dur:.3f})'[v{el_cursor}]"
+                f"[{prev}][el{el_cursor}]overlay={ex}:'{yexpr}':enable='between(t,{max(app - 0.02, 0):.3f},{dur:.3f})'[v{el_cursor}]"
             )
             prev = f"v{el_cursor}"
             el_cursor += 1
@@ -437,8 +491,10 @@ def main():
     for story in data["stories"]:
         if wanted and story["id"] not in wanted:
             continue
-        voice = next((voice_dir / f"{story['id']}.{e}" for e in ("mp3", "wav", "m4a", "ogg")
-                      if (voice_dir / f"{story['id']}.{e}").exists()), None)
+        voice = next((voice_dir / fn for fn in
+                      (f"{story['id']}-tight.mp3", f"{story['id']}.mp3",
+                       f"{story['id']}.wav", f"{story['id']}.m4a", f"{story['id']}.ogg")
+                      if (voice_dir / fn).exists()), None)
         if voice is None:
             print(f"SKIP {story['id']}: no voice file in {voice_dir}", file=sys.stderr)
             continue

@@ -32,6 +32,19 @@ grammar adapted to our 9:16). Supersedes both the sprite-over-photo proof
    rule, `easywurld.com.ng/free-review`, held 2.5s. Progress strip shows all
    segments complete.
 
+## Motion + timing (user feedback 2026-12-27: "it should move")
+
+- **Element entrances animate**: slide-rise (56px, ease-out cubic) + fade over
+  0.45s; caption sentence rises 24px + fades 0.3s at each beat start.
+- **Host idle bob**: gentle ±5px sine sway (2.2s period) via overlay
+  expression — frame is never fully static. Pose swaps still cut per beat.
+- **Timer scheduling** (`timer_clamp`): builds appear on a timed plan —
+  minimum 0.30s between builds, last element guaranteed ≥1.15s dwell on
+  screen before the beat cuts.
+- **Voice pacing**: VO silences >0.45s tightened to 0.22s (`S01-tight.mp3`,
+  25.5s→22.7s), and beat starts snap to the nearest natural phrase pause in
+  the voiceover (`snap_starts`) so text changes land with the speech.
+
 ## Production
 
 - Renderer: `tools/video-week1/render_prof.py` — beat timings scaled from
