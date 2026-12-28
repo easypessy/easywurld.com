@@ -191,3 +191,19 @@ This loop is how a beginner becomes a master: not talent, compounding memory.
   director. Editors execute; directors decide. Your decision points are:
   topic (Stage 1) → feeling (2) → pictures (3) → voice (4) → final watch (6–7).
   Everything between is my machinery, and I show you frames at each gate.
+
+---
+
+## Audit addendum (28 Dec 2026) — utilization verdict
+
+Full audit: `drive-audit-improvement-plan.md`. Verdict: the materials across
+the 8 Drive folders are advanced; my utilization of them was beginner level.
+Revised Stage 1 reading: **materials L3-rich, utilization L1** — the fix is
+routing discipline (AI Routing Index v2 §3: open the routed file per task),
+not more research. S01 director's cut scored **18/24 = REVISION REQUIRED**
+on the Director quality scorecard (no blockers). The improvement path is the
+Skill Ladders Course 09 gate sequence: L1 evidence task = S01 v2 cycle
+(storyboard → voice → render → QC → score, owner-reviewed), then L2 across
+three businesses. Owner decisions flagged: accent palette (rust vs old-gold),
+body font confirmation, CTA grammar (URL door vs WhatsApp-first), January
+cadence (5/day vs Routing 12/day + 36-topic pool).

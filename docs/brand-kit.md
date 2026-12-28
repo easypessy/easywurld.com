@@ -213,3 +213,38 @@ professor-style renders from `render_prof.py` / `render_pack.py` only.
   with a hand-drawn laptop sketch, narration-synced host poses, cream beat fades,
   idle bob refined to ±6px/1.8s (purposeful motion). Index marks reverted to 17/155;
   catalogue preserved for one-film-at-a-time production, beginner → professional.
+
+## 11. Director skill & routing rules (adopted 2026-12-28)
+
+- **Governing skill:** `docs/video-director/skill/SKILL.md` with the 24-point
+  quality scorecard (`references/quality-scorecard.md`). Statuses: DRAFT /
+  REVISION REQUIRED / READY FOR USER REVIEW / APPROVED (owner approval only,
+  never self-approved). Every render is scored; blockers (invented claims,
+  misleading CTA, unintelligible narration, unreadable text, uninspected
+  final render) stop release regardless of score.
+- **Routing Index v2 (EW-IDX-1226-A):** read the routed file per task (§3
+  routing table) before inventing anything. The word "AI" appears in public
+  copy only in The Everyday AI Prompt Desk (owner ruling 3). Banned words:
+  delve, testament, beacon, tapestry, revolutionize, unlock, game-changer,
+  seamless, elevate. Never invent results, clients, testimonials or numbers;
+  demos labelled concept/sample.
+- **Audio chain:** cut rumble below ~90 Hz, trim boxiness near 250 Hz, lift
+  clarity near 4 kHz, de-ess, gentle compression; music 12–18 dB under
+  speech; −14 LUFS, −1 dBTP. AI disclosure and sample labels ON.
+- **Voice Direction Standard 01:** punctuation is a timing control (em-dash
+  ≈0.7s held beat before reveals, ellipsis ≈0.5s); write for the ear —
+  contractions, sentences under 12 words, one idea per sentence; 7-second
+  opening test (announcer-like = regenerate); delivery notation
+  Line/Pace/Direction per line. Renderer tightening revised: only silences
+  >1.0s are cut (to ~0.6s) so deliberate held beats survive.
+- **Skill Ladders governance:** L1 Basic → L2 Intermediate → L3 Advanced →
+  L4 Expert per course, owner gate tests, AI never self-rates. Course 09
+  (production) current level: L1 — evidence task = S01 v2 full cycle under
+  owner review. Known L1 errors to remove first: text-only visuals, repeated
+  scenes, unmastered audio, approving because it rendered.
+- **Open owner decisions (flagged 2026-12-28):** accent palette (site rust
+  #9e4e2c vs Director-skill old gold #D4AF37 vs Routing Index palette without
+  accent); body font confirmation (Inter per ruling 4 vs Nunito Sans per
+  Routing Index); CTA grammar (URL door vs WhatsApp-first per Video 01);
+  January cadence (current 5/day vs Routing 12/day + 36-topic pool);
+  Video A vs B reference (Routing Index: none approved yet).
