@@ -40,7 +40,7 @@ Start with a free 3-point review of your website: easywurld.com.ng/free-review
 Strip labels: STARTED · BACKUP SALARY · VISION NEED · WENT LOOKING · ANSWER SAME · THAT'S · WHETHER BECAME
 
 ### JAN-01-S2 · 2027-01-01 Friday 10:00 — THE BUSINESS TEARDOWN
-*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** Rewriting a fictional business bio that says everything except what the business does.
 
 **Script (voiceover beats):**
@@ -65,7 +65,7 @@ Start here: easywurld.com.ng/free-review
 Strip labels: REWRITING · HERE TEARDOWN: · FICTIONAL · SITS INSIDE · START FREE
 
 ### JAN-01-S3 · 2027-01-01 Friday 13:00 — THE AI & AUTOMATION DESK
-*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** Why an automated receptionist still needs clear business information.
 
 **Script (voiceover beats):**
@@ -90,7 +90,7 @@ Start here: easywurld.com.ng/free-review
 Strip labels: AUTOMATED · AUTOMATION · DRAFTS CHECKS · SITS INSIDE · START FREE
 
 ### JAN-01-S4 · 2027-01-01 Friday 16:30 — THE DOCUMENTATION DESK
-*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/handover · Render: script ready — awaiting voice batch*
+*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/handover · Render: rendered — professor style*
 **Hook:** How to organize your business information into a professional company profile.
 
 **Script (voiceover beats):**
@@ -115,7 +115,7 @@ Start here: easywurld.com.ng/handover
 Strip labels: ORGANIZE · DOCUMENTATION · WRITTEN BEATS · SITS INSIDE · NINE-POINT
 
 ### JAN-01-S5 · 2027-01-01 Friday 20:00 — THE COMMERCIAL CAROUSEL
-*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/offers · Render: script ready — awaiting voice batch*
+*Theme: Your business is communicating, but is anyone understanding? · CTA: easywurld.com.ng/offers · Render: rendered — professor style*
 **Hook:** Is your business difficult to understand? Let's identify the communication gaps.
 
 **Script (voiceover beats):**
@@ -171,7 +171,7 @@ Think your website is doing its share? Get a free 3-point review: easywurld.com.
 Strip labels: EVERY BUSINESS · CUSTOMERS · SIZE DOESN'T · THAT'S CLEVER · THAT'S WHERE
 
 ### JAN-02-S2 · 2027-01-02 Saturday 10:00 — MARKETING INTELLIGENCE
-*Theme: The visibility problem · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: The visibility problem · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** Familiarity bias and why repeated exposure can influence customer recognition.
 
 **Script (voiceover beats):**
@@ -196,7 +196,7 @@ Start here: easywurld.com.ng/free-review
 Strip labels: FAMILIARITY · INTELLIGENCE · OBSERVATION · SITS INSIDE · START FREE
 
 ### JAN-02-S3 · 2027-01-02 Saturday 13:00 — THE TRANSFORMATION
-*Theme: The visibility problem · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: The visibility problem · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** Turning a scattered social media presence into a recognizable brand presence.
 
 **Script (voiceover beats):**
@@ -221,7 +221,7 @@ Start here: easywurld.com.ng/free-review
 Strip labels: TURNING · IMAGINE · HYPOTHETICAL · SITS INSIDE · START FREE
 
 ### JAN-02-S4 · 2027-01-02 Saturday 16:30 — THE TRUST BUILDER
-*Theme: The visibility problem · CTA: easywurld.com.ng/handover · Render: script ready — awaiting voice batch*
+*Theme: The visibility problem · CTA: easywurld.com.ng/handover · Render: rendered — professor style*
 **Hook:** Why we don't define marketing success by follower count alone.
 
 **Script (voiceover beats):**
@@ -246,7 +246,7 @@ Start here: easywurld.com.ng/handover
 Strip labels: DON'T DEFINE · TRUST BUILT · STANDARDS · SITS INSIDE · NINE-POINT
 
 ### JAN-02-S5 · 2027-01-02 Saturday 20:00 — THE SERVICE SPOTLIGHT
-*Theme: The visibility problem · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: The visibility problem · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** What a digital marketing strategy should establish before content production.
 
 **Script (voiceover beats):**
@@ -303,7 +303,7 @@ Start with a free 3-point review: easywurld.com.ng/free-review
 Strip labels: EASYWURLD · POSTING · BECAUSE DREAM · THEY ASKED · FOLLOWED WORK · WE'RE WHEREVER
 
 ### JAN-03-S2 · 2027-01-03 Sunday 10:00 — THE BUSINESS DIAGNOSIS
-*Theme: The customer enquiry problem · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: The customer enquiry problem · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** Why some businesses lose potential customers during the enquiry process.
 
 **Script (voiceover beats):**
@@ -328,7 +328,7 @@ Start here: easywurld.com.ng/free-review
 Strip labels: SOME · LOOK DIRECTLY: · FAULT TIME · SITS INSIDE · START FREE
 
 ### JAN-03-S3 · 2027-01-03 Sunday 13:00 — THE PRACTICAL CLASSROOM
-*Theme: The customer enquiry problem · CTA: easywurld.com.ng/free-review · Render: script ready — awaiting voice batch*
+*Theme: The customer enquiry problem · CTA: easywurld.com.ng/free-review · Render: rendered — professor style*
 **Hook:** Seven essential questions every business enquiry process should address.
 
 **Script (voiceover beats):**

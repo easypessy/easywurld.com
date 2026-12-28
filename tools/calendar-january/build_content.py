@@ -288,6 +288,12 @@ def main():
     rows = list(csv.DictReader(open(CAL)))
     stories = {s["id"]: s for s in json.load(open(STORIES))["stories"]}
     story_by_day = {i + 1: stories[f"S0{i+1}"] for i in range(7)}
+    old_status = {}
+    if OUT_JSON.exists():
+        try:
+            old_status = {p["id"]: p.get("render_status", "") for p in json.load(open(OUT_JSON))}
+        except Exception:
+            pass
 
     pack = []
     for r in rows:
@@ -350,6 +356,10 @@ def main():
             ] if not (seg == "THE STORY" and day <= 7) else
             [{"type": "choreographed", "text": "see render_prof.py beat_elements for S0%d" % day, "at_frac": 0}],
         })
+
+    for p in pack:
+        if old_status.get(p["id"], "").startswith("rendered"):
+            p["render_status"] = old_status[p["id"]]
 
     assert len(pack) == 155, len(pack)
     assert all(len(p["beats"]) >= 4 for p in pack)
