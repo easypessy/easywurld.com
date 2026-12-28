@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Professor-style renderer (copies the AhaTok pro.glitch grammar studied from
+Dropbox): dotted cream paper background, anchor host bust bottom-left with
+occasional pose swaps, numbered progress strip on top, big captions with rust
+keywords in the upper zone, hand-drawn sketch elements that BUILD piece by
+piece mid-beat (timed fades), screenshot-style inserts. Easywurld founder is
+the host. Same VO timing/music/close chain as render_2d.py.
+
+Usage:
+    .venv-video/bin/python tools/video-week1/render_prof.py \
+        --voice-dir tmp/voice --out tmp/prof-proof --only S01
+"""
+import argparse
+import json
+import random
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from render import (  # noqa: E402
+    FFMPEG, W, H, CREAM, PAPER, INK, GREEN, GREEN_DEEP, RUST, LINE,
+    font, wrap, cover_crop, duration_of, make_music, srt_time,
+)
+from PIL import Image, ImageDraw  # noqa: E402
+
+IMAGES_DIR = HERE / "images"
+HOST_DIR = IMAGES_DIR / "sprites-host"
+DOT = (233, 227, 212)
+DIM = (150, 155, 140)
+WHITE = (253, 252, 247)
+
+# ---------------------------------------------------------------- host sprites
+def key_cream(im):
+    """Key a solid-cream-background portrait to transparency (border median)."""
+    import numpy as np
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    h, w = a.shape[:2]
+    border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]).reshape(-1, 3)
+    bg = np.median(border, axis=0)
+    dist = np.abs(a - bg).sum(axis=2)
+    alpha = np.clip((dist - 16) / (42 - 16), 0, 1) * 255
+    out = im.convert("RGBA").copy()
+    out.putalpha(Image.fromarray(alpha.astype("uint8")))
+    bbox = out.getbbox()
+    return out.crop(bbox) if bbox else out
+
+
+def host_sprite(name, height=680):
+    HOST_DIR.mkdir(exist_ok=True)
+    p = HOST_DIR / f"{name}.png"
+    if not p.exists():
+        im = Image.open(IMAGES_DIR / f"host-{name}.jpg")
+        sp = key_cream(im)
+        sp = sp.resize((height * sp.width // sp.height, height), Image.LANCZOS)
+        sp.save(p)
+    return Image.open(p).convert("RGBA")
+
+
+HOST_POSE = {0: "neutral", 1: "neutral", 2: "point", 3: "point",
+             4: "present", 5: "present", 6: "point"}
+
+# ---------------------------------------------------------------- background
+def paper_bg():
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    step = 38
+    for yy in range(step // 2, H, step):
+        for xx in range(step // 2, W, step):
+            d.ellipse([xx - 2, yy - 2, xx + 2, yy + 2], fill=DOT)
+    return img
+
+
+STRIP_LABELS = {
+    "S01": ["MONEY", "BACKUP", "NA NEED", "LOOKING", "CUSTOMERS", "START", "NEXT"],
+}
+RUST_WORDS = {
+    0: {"money"},
+    1: {"backup", "salary", "laptop"},
+    3: {"pay", "for"},
+    4: {"customers", "sales"},
+    5: {"business", "entered", "start"},
+    6: {"bigger", "next", "part"},
+}
+
+
+def draw_strip(d, story, idx):
+    labels = STRIP_LABELS.get(story["id"]) or [str(i + 1) for i in range(len(story["beats"]))]
+    n = len(labels)
+    x0, x1, y0, y1 = 48, W - 48, 40, 112
+    d.rounded_rectangle([x0, y0, x1, y1], radius=20, fill=INK)
+    gap = 8
+    seg_w = (x1 - x0 - gap * (n + 1)) / n
+    fnt = font("Inter-SemiBold.ttf", 20)
+    for i, lab in enumerate(labels):
+        sx = x0 + gap + i * (seg_w + gap)
+        if i < idx:
+            fill, tc = GREEN, CREAM
+        elif i == idx:
+            fill, tc = RUST, (255, 255, 255)
+        else:
+            fill, tc = None, DIM
+        if fill:
+            d.rounded_rectangle([sx, y0 + 8, sx + seg_w, y1 - 8], radius=12, fill=fill)
+        tw = d.textlength(lab, font=fnt)
+        d.text((sx + (seg_w - tw) / 2, y0 + 26), lab, font=fnt, fill=tc)
+    # small brand wordmark under the strip, right aligned
+    bf = font("Inter-SemiBold.ttf", 26)
+    bw = d.textlength("EASYWURLD", font=bf)
+    d.text((W - 48 - bw, 126), "EASYWURLD", font=bf, fill=GREEN)
+
+
+# ---------------------------------------------------------------- text helpers
+def core(word):
+    return word.lower().strip(".,!?—-—\"'")
+
+
+def draw_rich_text(d, text, x, y, fnt, max_w, rust_set, base=INK, line_gap=1.18):
+    """Word-wrap with per-word rust highlighting. Returns end y."""
+    space_w = d.textlength(" ", font=fnt)
+    lines, cur, cur_w = [], [], 0
+    for word in text.split():
+        ww = d.textlength(word, font=fnt)
+        if cur and cur_w + space_w + ww > max_w:
+            lines.append(cur); cur, cur_w = [], 0
+        cur.append(word); cur_w += ww + (space_w if len(cur) > 1 else 0)
+    if cur:
+        lines.append(cur)
+    line_h = int(fnt.size * line_gap)
+    for line in lines:
+        cx = x
+        for word in line:
+            col = RUST if core(word) in rust_set else base
+            d.text((cx, y), word, font=fnt, fill=col)
+            cx += d.textlength(word, font=fnt) + space_w
+        y += line_h
+    return y
+
+
+# ---------------------------------------------------------------- elements
+def _trim(im, pad=10):
+    bbox = im.getbbox()
+    if not bbox:
+        return im
+    x0 = max(0, bbox[0] - pad); y0 = max(0, bbox[1] - pad)
+    x1 = min(im.width, bbox[2] + pad); y1 = min(im.height, bbox[3] + pad)
+    return im.crop((x0, y0, x1, y1))
+
+
+def pill_el(segments, size=40):
+    """Black pill with white text; segments = [(text, rust?), ...]."""
+    fnt = font("Inter-SemiBold.ttf", size)
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    tw = sum(tmp.textlength(t, font=fnt) for t, _ in segments)
+    tw += tmp.textlength(" ", font=fnt) * max(0, len(segments) - 1)
+    w, h = int(tw + 72), size + 44
+    im = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([12, 12, 12 + w, 12 + h], radius=h // 2, fill=INK + (255,))
+    cx = 12 + 36
+    for t, rust in segments:
+        d.text((cx, 12 + (h - size) // 2 - 4), t, font=fnt,
+               fill=RUST + (255,) if rust else CREAM + (255,))
+        cx += tmp.textlength(t, font=fnt) + tmp.textlength(" ", font=fnt)
+    return _trim(im)
+
+
+def sketch_box(w, h, dashed=False, seed=7):
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = 12, 12, 12 + w, 12 + h
+    d.rounded_rectangle([x0, y0, x1, y1], radius=14, fill=WHITE + (255,))
+    col = RUST if dashed else INK
+    for k in range(2):
+        jx, jy = rng.randint(-2, 2), rng.randint(-2, 2)
+        box = [x0 + jx, y0 + jy, x1 + jx, y1 + jy]
+        if dashed:
+            # dashed perimeter
+            pts = []
+            for xx in range(box[0], box[2], 26): pts.append((xx, box[1])); pts.append((xx, box[3]))
+            for yy in range(box[1], box[3], 26): pts.append((box[0], yy)); pts.append((box[2], yy))
+            for (px, py) in pts:
+                d.line([px, py, px + 14, py + (0 if py in (box[1], box[3]) else 0) + (14 if px in (box[0], box[2]) else 0)], fill=col + (255,), width=4)
+        else:
+            d.rounded_rectangle(box, radius=14, outline=col + (255,), width=3)
+    return im, (12, 12)
+
+
+def box_with_text(w, h, lines, dashed=False, seed=7, text_size=44, align="center"):
+    """Sketch box with centered text lines [(text, rust?)...] or plain strings."""
+    im, (ox, oy) = sketch_box(w, h, dashed, seed)
+    d = ImageDraw.Draw(im)
+    fnt = font("Lora-SemiBold.ttf", text_size)
+    line_h = int(text_size * 1.3)
+    total = line_h * len(lines)
+    y = oy + (h - total) // 2
+    for ln in lines:
+        if isinstance(ln, str):
+            segs = [(ln, False)]
+        else:
+            segs = ln
+        tw = sum(d.textlength(t, font=fnt) for t, _ in segs) + d.textlength(" ", font=fnt) * (len(segs) - 1)
+        cx = ox + (w - tw) // 2 if align == "center" else ox + 36
+        for t, rust in segs:
+            d.text((cx, y), t, font=fnt, fill=RUST if rust else INK)
+            cx += d.textlength(t, font=fnt) + d.textlength(" ", font=fnt)
+        y += line_h
+    return _trim(im)
+
+
+def check_el(size=110):
+    im = Image.new("RGBA", (size + 24, size + 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    pts = [(14, size * 0.58), (size * 0.42, size * 0.82), (size + 8, size * 0.16)]
+    for off in (0, 3):
+        d.line([(x + off, y + off) for x, y in pts], fill=GREEN + (255,), width=13, joint="curve")
+    return _trim(im)
+
+
+def arrow_down_el(w=60, h=84):
+    im = Image.new("RGBA", (w + 20, h + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx = (w + 20) // 2
+    d.line([cx, 8, cx, h - 6], fill=INK + (255,), width=6)
+    d.polygon([(cx - 20, h - 24), (cx + 20, h - 24), (cx, h + 6)], fill=INK + (255,))
+    return _trim(im)
+
+
+def beat_elements(story, idx):
+    """Return list of (image, x, y, appear_frac). S01 choreography; generic
+    fallback = one keyword pill synced to beat start."""
+    cx = W // 2
+    if story["id"] != "S01":
+        return []
+    if idx == 0:
+        return [(pill_el([("no salary · one laptop", False)]), 90, 640, 0.55)]
+    if idx == 1:
+        els = []
+        for i, (txt, dashed) in enumerate([("no backup", False), ("no salary waiting", False), ("ONE LAPTOP", True)]):
+            b = box_with_text(600, 118, [txt], dashed=dashed, seed=11 + i)
+            els.append((b, cx - b.width // 2, 790 + i * 185, 0.12 + i * 0.30))
+        return els
+    if idx == 2:
+        p1 = pill_el([("no be vision", False)])
+        p2 = pill_el([("na", False), ("need.", True)])
+        return [(p1, 90, 820, 0.18), (p2, 520, 1010, 0.58)]
+    if idx == 3:
+        b = box_with_text(720, 270, [[("what do businesses", False)],
+                                     [("actually ", False), ("pay for?", True)]], seed=23)
+        arr = arrow_down_el()
+        p = pill_el([("I went looking", False)])
+        return [(b, cx - b.width // 2, 780, 0.15),
+                (arr, cx - arr.width // 2, 1090, 0.50),
+                (p, cx - p.width // 2, 1200, 0.66)]
+    if idx == 4:
+        els = []
+        ys = [700, 960, 1220]
+        for i, (txt, dashed) in enumerate([("1 · customers", False), ("2 · marketing", False), ("3 · sales", True)]):
+            b = box_with_text(640, 150, [txt], dashed=dashed, seed=31 + i)
+            els.append((b, cx - b.width // 2, ys[i], 0.10 + i * 0.34))
+            if i < 2:
+                a = arrow_down_el(h=64)
+                els.append((a, cx - a.width // 2, ys[i] + 160, 0.24 + i * 0.34))
+        return els
+    if idx == 5:
+        b = box_with_text(720, 180, [[("the business I ", False), ("entered", True)]], seed=41)
+        chk = check_el(120)
+        p = pill_el([("honest ", False), ("start", True)])
+        return [(b, cx - b.width // 2, 800, 0.15),
+                (chk, cx + 250, 700, 0.55),
+                (p, cx - p.width // 2, 1080, 0.78)]
+    if idx == 6:
+        b1 = box_with_text(560, 140, ["honest start"], seed=51)
+        arr = arrow_down_el(h=70)
+        b2 = box_with_text(640, 170, [[("something ", False), ("bigger?", True)]], dashed=True, seed=53)
+        p = pill_el([("that's the ", False), ("next part", True)])
+        return [(b1, cx - b1.width // 2, 730, 0.12),
+                (arr, cx - arr.width // 2, 885, 0.38),
+                (b2, cx - b2.width // 2, 985, 0.55),
+                (p, cx - p.width // 2, 1200, 0.78)]
+    return []
+
+
+# ---------------------------------------------------------------- frames
+def prof_beat_base(story, beat, idx, total):
+    img = paper_bg()
+    d = ImageDraw.Draw(img)
+    draw_strip(d, story, idx)
+    pidgin = beat.get("pidgin", False)
+    if idx == 0:
+        fnt = font("Inter-SemiBold.ttf", 82)
+        draw_rich_text(d, beat["text"], 90, 300, fnt, 920, RUST_WORDS.get(0, set()))
+    elif pidgin:
+        fnt = font("Lora-Bold.ttf", 68)
+        draw_rich_text(d, beat["text"], 90, 310, fnt, 920, {"money"}, base=RUST)
+    else:
+        fnt = font("Lora-SemiBold.ttf", 62)
+        draw_rich_text(d, beat["text"], 90, 310, fnt, 920, RUST_WORDS.get(idx, set()))
+    # anchor host, bottom-left (bleeds off the bottom edge like the reference)
+    sp = host_sprite(HOST_POSE.get(idx, "neutral"))
+    img.paste(sp, (16, H - sp.height + 24), sp)
+    return img
+
+
+def prof_end_frame(story, close):
+    img = paper_bg()
+    d = ImageDraw.Draw(img)
+    draw_strip(d, story, len(story["beats"]))  # all segments done
+    fnt = font("Inter-SemiBold.ttf", 96)
+    y = draw_rich_text(d, close["line"], 90, 400, fnt, 920, set())
+    d.rectangle([90, y + 36, 310, y + 50], fill=RUST)
+    uf = font("Inter-SemiBold.ttf", 54)
+    d.text((90, y + 84), close["url"], font=uf, fill=RUST)
+    sf = font("Inter-Regular.ttf", 34)
+    d.text((90, y + 160), "Free 3-point review of your website.", font=sf, fill=(70, 76, 64))
+    sp = host_sprite("point")
+    sp = sp.resize((int(sp.width * 1.28), int(sp.height * 1.28)), Image.LANCZOS)
+    img.paste(sp, (16, H - sp.height + 24), sp)
+    return img
+
+
+# ---------------------------------------------------------------- render
+def render_story_prof(story, close, voice_path, music_path, workdir, outdir):
+    slug = f"{story['id'].lower()}-{story['title'].lower().replace(' ', '-').replace(chr(39), '')}"
+    slug = re.sub(r"[^a-z0-9-]", "", slug)
+    vo_dur = duration_of(voice_path)
+    beats = story["beats"]
+    last = beats[-1]
+    last_est = max(story["nominalSeconds"] - last["at"], len(last["text"].split()) / 2.4, 2.5)
+    scale = vo_dur / (last["at"] + last_est)
+    starts = [b["at"] * scale for b in beats]
+    ends = starts[1:] + [vo_dur]
+
+    frames_dir = (workdir / slug).resolve()
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    seg_specs = []  # (base_png, [(el_png, x, y, appear_abs)], dur, t0)
+    for i, (beat, start, end) in enumerate(zip(beats, starts, ends)):
+        dur = max(0.4, end - start)
+        base_p = frames_dir / f"beat-{i:02d}.png"
+        prof_beat_base(story, beat, i, len(beats)).save(base_p)
+        els = []
+        for j, (elim, ex, ey, frac) in enumerate(beat_elements(story, i)):
+            ep = frames_dir / f"beat-{i:02d}-el{j}.png"
+            elim.save(ep)
+            els.append((ep, ex, ey, start + frac * dur))
+        seg_specs.append((base_p, els, dur))
+    end_p = frames_dir / "end.png"
+    prof_end_frame(story, close).save(end_p)
+    seg_specs.append((end_p, [], close["holdSeconds"]))
+
+    total_dur = vo_dur + close["holdSeconds"]
+    silent = frames_dir / "silent.mp4"
+    inputs = []  # ordered list of (kind, payload)
+    for base_p, els, dur in seg_specs:
+        inputs.append(("base", (str(base_p), dur)))
+        for (ep, ex, ey, app) in els:
+            inputs.append(("el", (str(ep), dur, ex, ey, app)))
+    cmd = [FFMPEG, "-y"]
+    for kind, pl in inputs:
+        cmd += ["-loop", "1", "-t", f"{pl[1]:.3f}", "-i", pl[0]]
+    filts = []
+    cur = 0
+    el_cursor = 0
+    seg_outputs = []
+    in_i = 0
+    for si, (base_p, els, dur) in enumerate(seg_specs):
+        prev = f"{in_i}:v"
+        in_i += 1
+        for (ep, ex, ey, app) in els:
+            fade_st = app - 0  # element input timeline starts at segment 0
+            # local appear time within this segment:
+            local_app = app - sum(s[2] for s in seg_specs[:si])
+            filts.append(
+                f"[{in_i}:v]format=rgba,fade=t=in:st={local_app:.3f}:d=0.30:alpha=1[el{el_cursor}]"
+            )
+            filts.append(
+                f"[{prev}][el{el_cursor}]overlay={ex}:{ey}:enable='between(t,{local_app:.3f},{dur:.3f})'[v{el_cursor}]"
+            )
+            prev = f"v{el_cursor}"
+            el_cursor += 1
+            in_i += 1
+        seg_outputs.append(f"[{prev}]")
+    concat_in = "".join(seg_outputs)
+    filts.append(f"{concat_in}concat=n={len(seg_outputs)}:v=1:a=0,fps=25[v]")
+    cmd += ["-filter_complex", ";".join(filts),
+            "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-pix_fmt", "yuv420p", str(silent)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{story['id']} silent render failed:\n{r.stderr[-3000:]}")
+
+    outdir.mkdir(parents=True, exist_ok=True)
+    dest = outdir / f"{slug}-prof.mp4"
+    fade_out_at = max(0.0, total_dur - 1.6)
+    filt = (
+        f"[1:a]aresample=44100,asplit=2[vo_sc][vo_mix];"
+        f"[2:a]aresample=44100,atrim=0:{total_dur:.2f},"
+        f"afade=t=in:st=0:d=1.2,afade=t=out:st={fade_out_at:.2f}:d=1.6,volume=0.85[mus0];"
+        f"[mus0][vo_sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=250[mus];"
+        f"[mus][vo_mix]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]"
+    )
+    r = subprocess.run(
+        [FFMPEG, "-y", "-i", str(silent), "-i", str(voice_path), "-i", str(music_path),
+         "-filter_complex", filt, "-map", "0:v", "-map", "[aout]",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{total_dur:.2f}",
+         "-movflags", "+faststart", str(dest)],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        raise RuntimeError(f"{story['id']} mix failed:\n{r.stderr[-2000:]}")
+    srt = [f"{i}\n{srt_time(s)} --> {srt_time(e)}\n{b['text']}\n"
+           for i, (b, s, e) in enumerate(zip(beats, starts, ends), 1)]
+    (outdir / f"{slug}-prof.srt").write_text("\n".join(srt) + "\n")
+    print("beat mids:", [round((s + e) / 2, 2) for s, e in zip(starts, ends)])
+    return dest, vo_dur
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--voice-dir", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--only", default=None)
+    args = ap.parse_args()
+    data = json.loads((HERE / "stories.json").read_text())
+    voice_dir, outdir = Path(args.voice_dir), Path(args.out)
+    outdir.mkdir(parents=True, exist_ok=True)
+    workdir = outdir / "_frames"
+    workdir.mkdir(exist_ok=True)
+    music = workdir / "music-bed.wav"
+    if not music.exists():
+        make_music(music)
+    wanted = set(args.only.split(",")) if args.only else None
+    made = 0
+    for story in data["stories"]:
+        if wanted and story["id"] not in wanted:
+            continue
+        voice = next((voice_dir / f"{story['id']}.{e}" for e in ("mp3", "wav", "m4a", "ogg")
+                      if (voice_dir / f"{story['id']}.{e}").exists()), None)
+        if voice is None:
+            print(f"SKIP {story['id']}: no voice file in {voice_dir}", file=sys.stderr)
+            continue
+        dest, vo_dur = render_story_prof(story, data["close"], voice, music, workdir, outdir)
+        made += 1
+        print(f"OK {story['id']}  VO {vo_dur:.1f}s -> {dest} ({dest.stat().st_size // 1024} KB)")
+    return 0 if made else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
