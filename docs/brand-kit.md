@@ -248,3 +248,19 @@ professor-style renders from `render_prof.py` / `render_pack.py` only.
   Routing Index); CTA grammar (URL door vs WhatsApp-first per Video 01);
   January cadence (current 5/day vs Routing 12/day + 36-topic pool);
   Video A vs B reference (Routing Index: none approved yet).
+
+## 12. BRAIN keyword protocol (adopted 2026-12-28)
+
+- **"brain"** (owner, any chat) → open `docs/video-director/job-router.md`
+  (the BRAIN master routing) first, then the routed files for the job, and
+  name what was opened before starting.
+- **"check the drive"** → search Drive first (Dropbox too when footage or
+  references live there) before writing/building; report findings.
+- **Voice work:** governed by the Voice Performance Director skill
+  (`docs/video-director/skill-voice/SKILL.md` + references; Drive zip
+  `1nNP2326ByJSGMFkT-9fhc7ael5EUhpg3`) together with Voice Direction
+  Standard 01 and the measured targets in
+  `docs/video-director/voice-analysis-dropbox-ref.md` (−14 LUFS, scaled
+  gaps median ≈0.2s, held beats only where mapped, bed ≈−40 dBFS).
+  Performance map per line before generation; engine identified before any
+  markup; never claim a voice fix without listening.

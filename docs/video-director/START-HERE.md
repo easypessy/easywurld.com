@@ -68,3 +68,11 @@ to open first, which finished tool to reuse, and which QC gate applies.
 Rule: classify → open routed files → name them → reuse → QC. No building
 from scratch. Voice targets measured from the Dropbox professors:
 `voice-analysis-dropbox-ref.md` (same folder).
+
+## BRAIN v2 (28 Dec 2026, evening)
+`job-router.md` is now the **BRAIN** — master routing. Owner keywords:
+say **"brain"** in any chat → open JOB-ROUTER/BRAIN first, then the routed
+files; say **"check the drive"** → search Drive/Dropbox before building.
+Voice row rebuilt around the new Voice Performance Director skill
+(`skill-voice/`, Drive zip in Easywurld Brain) + measured targets.
+January restart begins in a fresh chat FROM RESEARCH (BRAIN row 5).
