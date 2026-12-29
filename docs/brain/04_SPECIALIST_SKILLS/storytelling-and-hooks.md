@@ -5,9 +5,34 @@ existed and was being used. It did not; this is it.
 
 **Applies to:** every film, caption and carousel in the January pack, and anything after it.
 
+**Where it sits:** this is the **storytelling part of the marketing skill**, not a separate
+discipline. The chain it belongs to runs Course 01 (marketing strategy) → Course 06 M4 and
+M13 (copywriting: headline, six-line story) → Course 05 M6 (captions and hooks) → Course 09
+M4 (video beats). This file is the working page that those modules are applied from.
+
+**What was missing, and is still missing elsewhere.** Six courses cite *Addendum B —
+Storytelling, Engagement and Design*, approved on 26 December 2026. **No file for Addendum B
+exists in this repository.** This skill is Part 1 of it: story, hook, retention. Part 2
+(engagement and format) and Part 3 (design) are still unwritten, and the courses that cite
+them are citing something that is not there. That is recorded, not hidden.
+
 **Sources:** Dropbox was checked first (search for "hook", "storytelling" — no matches; the
 only folder there is the January calendar). Everything below comes from outside research,
 listed at §8 with what is *measured* and what is *industry lore* kept apart.
+
+**What this file consists of**
+
+| § | Contents |
+| - | -------- |
+| 1 | The platform rule — muted autoplay, and the second-3 screenshot test |
+| 2 | Five story frames, and the five rules that hold across all of them |
+| 3 | Six hook types, and the 10–14 word limit |
+| 4 | The retention shape of a 25–40 second film, beat by beat |
+| 5 | Topic selection — what this audience stops for, and the never-list |
+| 6 | The fields a story sheet must show, and why each one exists |
+| 7 | The seven checks run before a sheet is sent to the owner |
+| 8 | Sources, split into measured, lore, structure and platform practice |
+| 9 | What is still missing — stated plainly |
 
 ---
 
@@ -188,3 +213,10 @@ record for this reason.
 - **No retention data of our own yet.** Everything above is somebody else's study. The first
   five films are the start of our own sample: record 3-second hold and completion for each.
 - **No hook rotation log.** Needed so the same formula is not used five days running.
+- **Addendum B Parts 2 and 3 do not exist.** Part 1 is this file. Part 2 (engagement and
+  format) and Part 3 (design) are cited by Courses 02, 03, 05, 06, 08, 09 and 12 and have no
+  source document in this repository.
+- **Course 01 — marketing strategy has no story module at all.** Grep of the file returns no
+  mention of story, narrative or hook. Strategy decides the story before the copy exists, so
+  the omission is real — but writing a module into an approved course is the owner's call,
+  not mine, and is not done here.
