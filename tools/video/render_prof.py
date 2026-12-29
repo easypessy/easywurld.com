@@ -343,7 +343,7 @@ def render(record, out_path, poster_only=False, timings=None, audio=None):
     for name in ("neutral", "point", "present"):
         hp = os.path.join(ROOT, "video", "host", f"host-{name}.png")
         if os.path.exists(hp):
-            seq = mouth.variants(load_host(hp))         # draw at 1248x832
+            seq = mouth.variants(load_host(hp), name)   # draw at 1248x832, per-pose box
             hosts[name] = [v.resize((int(v.width * 760 / v.height), 760), Image.LANCZOS)
                            for v in seq]
     host = hosts.get("neutral")

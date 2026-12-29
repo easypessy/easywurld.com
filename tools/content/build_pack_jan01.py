@@ -85,7 +85,7 @@ PACK = [
         "seconds is. Ask me where you lose people.",
         "easywurld.com.ng/free-review",
         ["STARTED", "NEEDED MONEY", "ONE LAPTOP", "THE QUESTION", "CUSTOMERS",
-         "NOT THE HARD PART", "40 MILLION", "SEEN IS CHEAP", "UNDERSTOOD"],
+         "HARD PART", "40 MILLION", "SEEN IS CHEAP", "UNDERSTOOD"],
         [["easywurld", "romantic"], ["money"], ["laptop"], ["pay"],
          ["customers"], ["hard part"], ["forty million", "six in ten"],
          ["cheap"], ["understood", "ten seconds"]],

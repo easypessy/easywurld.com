@@ -22,24 +22,31 @@ import subprocess
 
 from PIL import Image, ImageDraw
 
-# measured from video/host/host-neutral.png (1248x832), shared by all poses
-X0, X1, TOP = 658, 742, 358
+# Measured per pose from the artwork (1248x832). The three busts are not framed
+# identically — the pointing pose is closer to camera — so each needs its own
+# aperture box or the mouth lands beside the face.
+MOUTH = {
+    "neutral": (658, 742, 358),
+    "point":   (508, 590, 340),
+    "present": (592, 692, 320),
+}
 LEVELS = 6              # closed + 5 openings
-GATE_DB = -34.0         # below this it is bed, not speech
+GATE_DB = -30.0         # below this it is the music bed, not speech (bed peaks ≈ -32)
 FULL_DB = -10.0         # at or above this the mouth is wide open (voice median sits ≈ -19)
 
 
-def _shape(openness):
-    bottom = TOP + 4 + 21 * openness
-    return X0, TOP, X1, bottom
+def _shape(openness, pose="neutral"):
+    x0, x1, top = MOUTH.get(pose, MOUTH["neutral"])
+    bottom = top + 4 + 21 * openness
+    return x0, top, x1, bottom
 
 
-def draw_mouth(img, openness):
+def draw_mouth(img, openness, pose="neutral"):
     """Return a copy of img with the mouth at `openness` (0 closed .. 1 wide)."""
     out = img.copy()
     if openness <= 0.02:
         return out
-    x0, top, x1, bottom = _shape(openness)
+    x0, top, x1, bottom = _shape(openness, pose)
     d = ImageDraw.Draw(out)
     d.rounded_rectangle([x0, top, x1, bottom], radius=(bottom - top) / 2,
                         fill=(38, 19, 16, 255), outline=(15, 11, 10, 255), width=4)
@@ -52,9 +59,9 @@ def draw_mouth(img, openness):
     return out
 
 
-def variants(img):
+def variants(img, pose="neutral"):
     """One image per mouth level, closed first. Built once, swapped per frame."""
-    return [draw_mouth(img, i / (LEVELS - 1)) for i in range(LEVELS)]
+    return [draw_mouth(img, i / (LEVELS - 1), pose) for i in range(LEVELS)]
 
 
 def envelope(audio_path, fps, rate=16000):

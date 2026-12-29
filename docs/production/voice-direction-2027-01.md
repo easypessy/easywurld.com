@@ -73,6 +73,27 @@ Music sits **12–18 dB under voice**, sidechain-ducked; nothing limits harder t
 
 ---
 
+## 4a. Change of voice, 29 December 2026 (T07)
+
+The owner asked for a **male voice** and picked it in an audition on the re-cut opening
+line of S1. `voice-01` is now the resident voice — a real pick, made in this session, not an
+auto-default. `voice-00` (the previous resident, whose pacing and pitch were approved on
+28 Dec) is **retained as the control** for the T07 paired test, not deleted.
+
+The change is not free, and this is the measured cost:
+
+| Reading | voice-00 (control) | voice-01 (resident) |
+| ------- | ------------------ | ------------------- |
+| Speech for the same 9 beats | 18.16 s | **27.35 s** |
+| Delivery rate | ≈244 wpm | **≈197 wpm** |
+| Longest single beat | 3.2 s | **4.55 s** (the close) |
+| Film length | 23.4 s | **33.0 s** |
+
+`voice-01` reads slower and holds longer inside a line — better for a story with a withheld
+turn, worse for the 20-second habit the 28 Dec films were cut for. The gap plan was re-cut
+for the new rhythm and short lines now take the **longer** hold ("I needed money." sits on
+0.42 s of silence, not 0.20 s).
+
 ## 5. Measured result, JAN-01-S1 (29 Dec 2026)
 
 Built by `tools/video/build_audio.py` from nine per-beat clips, one per beat, so the film's
@@ -80,16 +101,19 @@ timing is measured from the voice:
 
 | Reading | Value | Target | Verdict |
 | ------- | ----- | ------ | ------- |
-| Integrated loudness (film master) | **−14.54 LUFS** | −14 ±0.5 | pass (peak-limited) |
-| True peak | **−1.24 dBTP** | ≤ −1.0 | pass |
-| Voice time | 18.16 s over 9 beats (was 21.45 s before trimming) | — | pass |
-| Pauses >0.15 s (voice stem) | 11, median **0.30 s** | ≈0.20 s, varied | closer, still long |
+| Integrated loudness (film master) | **−14.11 LUFS** | −14 ±0.5 | pass |
+| True peak | **−1.18 dBTP** | ≤ −1.0 | pass |
+| Voice time | 27.35 s over 9 beats (voice-01) | — | long, deliberate |
+| Pauses >0.15 s (voice stem) | 16, median **0.40 s** | varied, none metronomic | pass |
 | Music bed | **12 dB under the voice**, −30.1 LUFS target | 12–18 dB under | pass |
 | Quiet frames | **−32 dB RMS** in the pauses, never digital zero | present, never in front | pass |
 
-The master lands 0.54 LU shy of −14.0 because the true-peak ceiling arrives first: the
-corrective pass will not buy loudness by breaking −1 dBTP. That is the honest reading, and
-0.5 LU is inaudible on every platform that will re-normalise the file anyway.
+**Getting to −14.0 took a second fix.** With `voice-01` the first cuts sat at **−14.91 LUFS**
+and would not move: the corrective pass is peak-bound, so any gain it added hit the −1 dBTP
+ceiling and was thrown away. The cause was the voice's own transients, not the music or the
+SFX (lowering the SFX by 3 dB changed nothing). A peak-taming `alimiter` at 0.45 before the
+master bought back **0.8 LU**; the film now measures −14.11 LUFS at −1.18 dBTP. Recorded here
+because the obvious explanation — "the bed is too loud" — was wrong.
 
 **What the first attempt got wrong, and the fix:** TTS ships each clip with 0.34–0.55 s of
 tail. Placed on my authored gaps it doubled every pause — median 0.53 s. Trimming both ends

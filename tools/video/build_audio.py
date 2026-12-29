@@ -26,7 +26,9 @@ OUT = os.path.join(ROOT, "docs", "renders")
 
 # gap in seconds AFTER each beat, authored per storyboard:
 # default phrase breaths 0.18-0.30; marked holds 0.5-0.9 before a reveal.
-GAPS = [0.26, 0.20, 0.28, 0.20, 0.34, 0.20, 0.18, 0.42, 0.70]
+# re-cut 29 Dec for the new script's rhythm: short lines get the longer hold
+# ("I needed money." lands harder with silence after it than with speed).
+GAPS = [0.30, 0.42, 0.26, 0.24, 0.40, 0.30, 0.26, 0.34, 0.70]
 END_HOLD = 2.5
 FLOOR_DB = -52.0          # noise floor: gaps never hit digital zero
 TARGET_I, TARGET_TP, TARGET_LRA = -14.0, -1.0, 9.0
@@ -43,7 +45,9 @@ SFX = {
                "highpass=f=600,lowpass=f=4600,afade=t=in:st=0:d=0.16,"
                "afade=t=out:st=0.20:d=0.40,volume=0.9"),
 }
-SFX_LEVEL = {"tick": 0.055, "whoosh": 0.075}
+# kept low: a transient tick sets the true peak of the whole mix, and a peak-led
+# mix cannot be pushed to -14 LUFS without breaking the -1 dBTP ceiling.
+SFX_LEVEL = {"tick": 0.038, "whoosh": 0.055}
 
 
 def ffmpeg():
@@ -174,7 +178,10 @@ def main():
         "highpass=f=90,"
         "equalizer=f=250:width_type=q:w=1.0:g=-2,"
         "equalizer=f=4000:width_type=q:w=1.2:g=2,"
-        "acompressor=threshold=-18dB:ratio=3:attack=12:release=180:makeup=2"
+        "acompressor=threshold=-18dB:ratio=3:attack=12:release=180:makeup=2,"
+        # peak-taming before the master: the voice's own transients are what stop
+        # the mix reaching -14 LUFS while -1 dBTP holds.
+        "alimiter=limit=0.45:attack=5:release=50:level=false"
     )
     filters.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,{route}[voice]")
     filters.append(

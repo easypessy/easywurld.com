@@ -81,6 +81,27 @@ settling by the time the voice reaches the line it illustrates. Motion leads, vo
 
 ---
 
+## 3a. Lip sync
+
+The host talks. The mouth is **drawn into the existing artwork**, never regenerated: the same
+flat ink, the same teeth and tongue colours, opening in the band between the upper lip line
+and the smile line. Face, eyes, hair and shirt are untouched, so there is no drift between
+frames and no second character.
+
+**How it is driven** (`tools/video/mouth.py`):
+
+1. The finished mix is decoded to mono PCM and measured in windows exactly one frame long
+   (40 ms at 25 fps), so frame *N* always sees the sound at frame *N*.
+2. Each window becomes an RMS level, mapped between a gate at **−30 dB** (below it is the
+   piano bed, so the mouth closes in pauses) and **−10 dB** (wide open).
+3. Six mouth levels are pre-rendered per pose and swapped per frame.
+
+**Per-pose geometry.** The three busts are not framed identically — the pointing pose is
+closer to camera — so each pose carries its own aperture box. Getting this wrong put a dark
+blob beside the pointing hand; it is measured from the artwork, not assumed.
+
+Measured on S1: **827 frames** driven, 64 silent frames closed, all six levels in use.
+
 ## 4. What is still not in the film
 
 - **SRT captions** — the burns are in-frame, but muted autoplay needs a subtitle file.

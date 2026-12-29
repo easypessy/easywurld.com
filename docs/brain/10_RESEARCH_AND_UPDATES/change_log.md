@@ -434,6 +434,15 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 - `docs/production/film-sound-and-motion-2027-01.md` added — the bed, the SFX map and the motion table, so S2–S5 follow it instead of reinventing it.
 - `docs/renders/JAN-01-S1.mp4` re-cut with music, SFX and motion: 23.4 s, 1.6 MB.
 
+## 29 December 2026 — a male voice that talks, and a story that withholds something
+
+- **Male voice, picked by the owner.** `voice-01`, chosen in an audition on the re-cut opening of S1. `voice-00` is kept as the T07 control, not deleted. The measured cost is recorded in `voice-direction-2027-01.md` §4a: **197 wpm against 244**, 27.35 s of speech against 18.16 s, film **33.0 s** against 23.4 s. Slower, and better suited to a story with a turn in it.
+- **The host's mouth moves, and it is the same host.** `tools/video/mouth.py` draws the aperture into the existing artwork — same ink, same teeth and tongue — so the face never drifts. Six levels per pose, driven by the finished mix decoded to one window per video frame with a −30 dB gate, so the mouth closes in the piano pauses instead of flapping through them. Each pose carries its own measured aperture box: the pointing bust is closer to camera, and assuming one box put a dark blob beside the hand.
+- **The script was re-cut, and this is the honest reason.** The previous S1 was a list of statements: no withheld answer, no turn, nothing the viewer had to wait for. It is now built on **Course 06 M13** (six-line story: who, wanted, obstacle, tried, changed, means now) and **Course 09 M4** (three beats, write the last line first, one breath per line, on-screen text must work muted): a blunt confession, a question left hanging, an answer, a second question, then the turn — *"Being seen is cheap now. You can buy it."* — and a thesis instead of a summary. The headline passes Course 06 M4's three tests: you can picture it, it comes with a source, and it is only about a business that is being seen but not understood.
+- **No invented biography.** The founder facts are the ones already on the record (needed money, no salary, one laptop). The numbers are sourced (NBS/SMEDAN; NCC October 2026) and the on-screen boxes say so.
+- **Loudness, honestly:** the first male-cut masters sat at −14.91 LUFS and would not move, because they were peak-bound. Dropping the SFX changed nothing — the transients were the voice's. A pre-master `alimiter` at 0.45 bought 0.8 LU: **−14.11 LUFS at −1.18 dBTP**.
+- `docs/renders/JAN-01-S1.mp4` re-rendered: 33.0 s, 2.2 MB. Opening ear-test re-cut with the male read.
+
 ---
 
 ## Decisions awaiting the owner
