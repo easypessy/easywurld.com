@@ -81,26 +81,33 @@ settling by the time the voice reaches the line it illustrates. Motion leads, vo
 
 ---
 
-## 3a. Lip sync
+## 3a. Lip sync — generated, not drawn
 
-The host talks. The mouth is **drawn into the existing artwork**, never regenerated: the same
-flat ink, the same teeth and tongue colours, opening in the band between the upper lip line
-and the smile line. Face, eyes, hair and shirt are untouched, so there is no drift between
-frames and no second character.
+The host's mouth is **AI-generated artwork**, not a shape drawn over the portrait.
 
-**How it is driven** (`tools/video/mouth.py`):
+**How the states are made.** Each pose is generated **once, as a strip of three copies**
+of the same character in a single image — mouth closed, part-open, wide — on white, with
+gaps between them. Generating the three states *together* is the whole trick: the model
+holds the face identical inside one drawing. Generating them separately re-draws the head
+every time (measured: 1 % scale drift, fuller lips, different beard edge), and swapping
+those would morph him frame to frame.
 
-1. The finished mix is decoded to mono PCM and measured in windows exactly one frame long
-   (40 ms at 25 fps), so frame *N* always sees the sound at frame *N*.
-2. Each window becomes an RMS level, mapped between a gate at **−30 dB** (below it is the
-   piano bed, so the mouth closes in pauses) and **−10 dB** (wide open).
-3. Six mouth levels are pre-rendered per pose and swapped per frame.
+`tools/video/build_host_strips.py` then cuts the strip into three states and aligns each to
+the closed one, anchored on the **head box**, not on the whole panel. Whole-panel matching
+left 2–6 px of lateral drift, which is invisible in a still and reads as a twitch at 25 fps.
+After head-anchored alignment all three states share one head box exactly.
 
-**Per-pose geometry.** The three busts are not framed identically — the pointing pose is
-closer to camera — so each pose carries its own aperture box. Getting this wrong put a dark
-blob beside the pointing hand; it is measured from the artwork, not assumed.
+**How it is driven** (`tools/video/mouth.py`): the finished mix is decoded to mono PCM and
+measured in windows exactly one frame long (40 ms at 25 fps), so frame *N* sees the sound at
+frame *N*. Each window becomes an RMS level between a gate at **−30 dB** (below it is the
+piano bed, so the mouth closes in pauses) and **−10 dB** (wide open). Three states, no
+interpolation, no morph.
 
-Measured on S1: **827 frames** driven, 64 silent frames closed, all six levels in use.
+**Asset set:** `video/host/host-{neutral,point,present}-m{0,1,2}.png` — nine images, three
+poses × three mouths, one character. Old single-state portraits remain as the fallback if a
+strip is missing.
+
+Measured on S1: **827 frames** driven, silent frames closed, all three states in use.
 
 ## 4. What is still not in the film
 

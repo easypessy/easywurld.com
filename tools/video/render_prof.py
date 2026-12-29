@@ -341,11 +341,14 @@ def render(record, out_path, poster_only=False, timings=None, audio=None):
     card = end_card()
     hosts = {}
     for name in ("neutral", "point", "present"):
-        hp = os.path.join(ROOT, "video", "host", f"host-{name}.png")
-        if os.path.exists(hp):
-            seq = mouth.variants(load_host(hp), name)   # draw at 1248x832, per-pose box
-            hosts[name] = [v.resize((int(v.width * 760 / v.height), 760), Image.LANCZOS)
-                           for v in seq]
+        # three generated mouth states per pose (build_host_strips.py), never a drawn lip
+        seq = mouth.states(name, 760)
+        if not seq:
+            hp = os.path.join(ROOT, "video", "host", f"host-{name}.png")
+            if os.path.exists(hp):
+                seq = [load_host(hp, 760)]
+        if seq:
+            hosts[name] = seq
     host = hosts.get("neutral")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 

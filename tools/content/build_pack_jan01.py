@@ -97,138 +97,148 @@ PACK = [
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",
-        "Rewriting a fictional business bio that says everything except what the business does.",
+        "Read this with me. Then tell me what the business does.",
         [
-            "Read this bio. Then tell me what the business does.",
-            '"A dynamic, customer-centric solutions provider."',
-            "Three adjectives. No sentence.",
-            "What do you sell? Who for? What happens next?",
-            'So: "We install solar inverters in Lekki and Ajah."',
-            "One line. Now somebody can decide.",
-            "Fictional business. Labelled on screen.",
+            "Read this with me. Then tell me what the business does.",
+            "A dynamic, customer-centric solutions provider.",
+            "Take your time.",
+            "Nothing. Three adjectives are not a sentence.",
+            "It never says what is sold, to whom, or what happens next.",
+            "Here is the same business, said properly.",
+            "We install solar inverters in Lekki and Ajah.",
+            "Now somebody can say yes, or no, and mean it.",
+            "That first bio is invented. Yours is not, and it is free to check.",
         ],
-        "Read a bio like this one and you still cannot say what the business does.\n\n"
-        '"A dynamic, customer-centric solutions provider." Three adjectives, no sentence.\n\n'
-        "Three questions do the work: what do you sell, who is it for, what happens next. Answer "
-        'them in that order and the paragraph collapses into one line — "We install solar '
-        'inverters in Lekki and Ajah."\n\n'
-        "Fictional business, labelled on screen. No client named, no result claimed.\n\n"
-        "Free three-point review: easywurld.com.ng/free-review\n\n"
+        "Read that again: \u201cA dynamic, customer-centric solutions provider.\u201d Now tell me what "
+        "the business does.\n\n"
+        "Three adjectives are not a sentence. The line never says what is sold, to whom, or what "
+        "happens next, and a customer cannot say yes to something they cannot picture.\n\n"
+        "The same business, said properly: \u201cWe install solar inverters in Lekki and Ajah.\u201d One "
+        "line. Now somebody can decide.\n\n"
+        "The first bio is an invented example, on screen and in the film. Yours is real, and the "
+        "three-point review is free: easywurld.com.ng/free-review\n\n"
+        "No client work is quoted anywhere in this post.\n\n"
         "#LagosBusiness #SmallBusinessNigeria #Easywurld",
-        "The three questions, in order: what · who · next. That order is the whole fix.",
+        "The test is simple: read your own bio, then ask what you sell, who for, and what happens "
+        "after they send. If that takes more than one line, the customer is guessing.",
         "easywurld.com.ng/free-review",
-        ["READ THIS BIO", "DYNAMIC", "NO SENTENCE", "WHAT WHO NEXT", "REWRITE",
-         "NOW DECIDE", "FICTIONAL"],
-        [["bio"], ["dynamic", "solutions"], ["three adjectives"], ["sell", "who", "next"],
-         ["solar", "lekki"], ["decide"], ["fictional"]],
-        [("box", "FICTIONAL BUSINESS", 0.0),
-         ("pill", "DYNAMIC · CUSTOMER-CENTRIC · SOLUTIONS", 0.18),
-         ("box", "WHAT / WHO / NEXT", 0.52),
-         ("pill", "ONE LINE", 0.78),
-         ("box", "SAMPLE BUILD", 0.9)],
+        ["READ WITH ME", "THE BIO", "TAKE TIME", "NOTHING", "NEVER SAYS",
+         "SAID RIGHT", "SOLAR LEKKI", "YES OR NO", "FREE CHECK"],
+        [["easywurld"], ["dynamic", "customer-centric"], [],
+         ["adjectives"], ["never says"], ["properly"], ["solar", "lekki"],
+         ["yes"], ["invented", "free"]],
+        [("pill", "INVENTED EXAMPLE", 0.06),
+         ("box", "WHAT? WHO FOR? THEN WHAT?", 0.38),
+         ("box", "SOLAR INVERTERS \u00b7 LEKKI \u00b7 AJAH", 0.66),
+         ("pill", "ONE LINE", 0.82)],
+        ["neutral", "neutral", "present", "point", "neutral", "present", "point", "present", "point"],
     ),
     rec(
         3, "13:00", "THE AI & AUTOMATION DESK",
-        "Why an automated receptionist still needs clear business information.",
+        "Your phone answered the same question again today.",
         [
-            "Your phone answers the same question all day.",
-            "What is the price? Do you deliver? Where are you?",
-            "That is not a receptionist. That is a queue.",
-            "Four in ten informal businesses earn under ten thousand naira a day.",
-            "Every hour retyping an answer comes out of that.",
-            "Write the answer once. Save it.",
-            "The judgement stays with a person.",
+            "Your phone answered the same question again today.",
+            "How much? Do you deliver? Where exactly are you?",
+            "Nobody is being rude. Everybody is waiting.",
+            "That is not a receptionist. That is a queue with your name on it.",
+            "Four in ten informal businesses earn under ten thousand a day.",
+            "Every answer you retype comes out of that.",
+            "So write it once: price, delivery, address, hours.",
+            "Automate the repeating. Keep the judgement with a person.",
+            "That is the difference between a robot and a business that answers.",
         ],
-        "Every business answers the same five questions all day. Price. Delivery. Location. "
-        "Opening hours. Do you take small jobs.\n\n"
-        "Answering them by hand is not service. It is a queue — and the queue is expensive. "
-        "Moniepoint's 2025 informal-economy report found 38% of informal operators earning under "
-        "₦10,000 a day.\n\n"
-        "Write each answer once, save it, send it in one tap. The repeating part can be automated. "
-        "The judgement stays with a person — the odd request, the discount, the complaint.\n\n"
-        "One hour to set up. It stays set up.\n\n"
+        "Your phone answered the same three questions again today: how much, do you deliver, "
+        "where exactly are you.\n\n"
+        "Nobody is being rude. Everybody is waiting, and a queue is not a receptionist.\n\n"
+        "Moniepoint's 2025 Nigerian Informal Economy Report found 38% of informal businesses "
+        "earning under \u20a610,000 a day \u2014 so every retyped answer is paid for out of that.\n\n"
+        "Write the answers once. Automate the repeating. Keep the judgement with a person.\n\n"
         "Free three-point review: easywurld.com.ng/free-review\n\n"
         "Source: Moniepoint, 2025 Nigerian Informal Economy Report\n\n"
         "#LagosBusiness #SmallBusinessNigeria #Easywurld",
-        "Write the five answers down first. Automating a bad answer just makes the queue faster.",
+        "Automation is not a robot receptionist. It is the four answers you keep retyping, "
+        "written down once and answered in the same minute, every time.",
         "easywurld.com.ng/free-review",
-        ["SAME QUESTION", "ALL DAY", "NOT SERVICE", "A QUEUE", "TEN THOUSAND",
-         "WRITE ONCE", "A PERSON DECIDES"],
-        [["same question"], ["price", "deliver", "where"], ["queue"], ["four in ten"],
-         ["comes out of that"], ["once"], ["judgement", "person"]],
-        [("box", "THE AUTOMATION DESK", 0.0),
-         ("pill", "THE QUEUE", 0.42),
-         ("box", "38 IN 100 · UNDER ₦10,000 A DAY", 0.55),
-         ("box", "SAVED REPLY", 0.78)],
+        ["SAME QUESTION", "HOW MUCH", "WAITING", "A QUEUE", "FOUR IN TEN",
+         "PAID FROM THAT", "WRITE ONCE", "KEEP JUDGEMENT", "ANSWERS"],
+        [["same question"], ["how much", "deliver"], ["waiting"], ["queue"],
+         ["four in ten", "ten thousand"], ["retype"], ["write it once"],
+         ["judgement"], ["answers"]],
+        [("box", "MONIEPOINT 2025 \u00b7 38% UNDER \u20a610,000/DAY", 0.44),
+         ("pill", "WRITE IT ONCE", 0.66),
+         ("pill", "KEEP THE JUDGEMENT", 0.84)],
+        ["neutral", "present", "neutral", "point", "neutral", "present", "point", "present", "point"],
     ),
     rec(
         4, "16:30", "THE DOCUMENTATION DESK",
-        "How to organize your business information into a professional company profile.",
+        "If it is not written down, it did not happen.",
         [
-            "If it is not written, it did not happen.",
-            "Most businesses keep their details in one person's head.",
-            "That person travels. The details go with them.",
-            "Address. Hours. Prices. What you do not do.",
-            "Three in four only trust the last three months.",
-            "Our nine-point handover is public.",
-            "Read it before you pay anyone. Including us.",
+            "If it is not written down, it did not happen.",
+            "Most businesses keep everything in one person's head.",
+            "That person travels. Or resigns.",
+            "Then the address, the hours, the prices go with them.",
+            "So the handover is the business.",
+            "Ours is nine points. Public. Free to read.",
+            "A US survey found three in four trust only the last three months.",
+            "Read ours before you pay anybody.",
+            "Including us.",
         ],
-        "If it is not written, it did not happen.\n\n"
-        "Most Lagos businesses carry their address, hours, prices and boundaries in one person's "
-        "head. When that person travels, the business cannot answer a stranger.\n\n"
-        "Records go stale the way reviews do. In BrightLocal's 2026 survey of 1,002 US adults, "
-        "74% said they only trust reviews written in the last three months — which is a sentence "
-        "about maintenance, not marketing. A profile last touched in March is already old.\n\n"
-        "Four facts on one page, changed the day they change, will outlast any memory in the "
-        "building. Our nine-point handover is public: easywurld.com.ng/handover\n\n"
-        "Read it before you pay anyone, including us.\n\n"
+        "If it is not written down, it did not happen.\n\n"
+        "Most businesses keep the address, the hours, the prices and the promises in one person's "
+        "head. That person travels, or resigns, and the business leaves with them.\n\n"
+        "So the handover is the business. Ours is nine points, public and free to read.\n\n"
+        "In BrightLocal's 2026 survey of 1,002 US adults, 74% said they only trust reviews from "
+        "the last three months \u2014 which is why a document you cannot check is worth less than one "
+        "you can.\n\n"
+        "Read ours before you pay anybody. Including us.\n\n"
         "Source: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n"
         "#LagosBusiness #SmallBusinessNigeria #Easywurld",
-        "The nine points, in writing, before money moves: easywurld.com.ng/handover",
-        "easywurld.com.ng/handover",
-        ["NOT WRITTEN", "ONE HEAD", "GOES WITH THEM", "FOUR FACTS", "LAST THREE MONTHS",
-         "NINE POINTS", "BEFORE YOU PAY"],
-        [["written"], ["one person's head"], ["travels"], ["address", "hours"],
-         ["last three months"], ["nine-point"], ["including us"]],
-        [("box", "THE DOCUMENTATION DESK", 0.0),
-         ("box", "ADDRESS · HOURS · PRICES · BOUNDARIES", 0.42),
-         ("box", "12 MONTHS · 9 GREYED", 0.58),
-         ("pill", "9 POINTS", 0.82)],
+        "The nine-point handover is public on purpose. If a supplier will not show you theirs "
+        "before you pay, that is the answer.",
+        "easywurld.com.ng/free-review",
+        ["WRITTEN DOWN", "ONE HEAD", "TRAVELS", "GOES WITH THEM", "THE HANDOVER",
+         "NINE POINTS", "THREE IN FOUR", "READ OURS", "INCLUDING US"],
+        [["written down"], ["one person"], ["resigns"], ["prices"],
+         ["handover"], ["nine points"], ["three in four"], ["read"], ["including us"]],
+        [("box", "9-POINT HANDOVER \u00b7 PUBLIC \u00b7 FREE", 0.58),
+         ("box", "BRIGHTLOCAL \u00b7 US \u00b7 2026 \u00b7 74%", 0.70),
+         ("pill", "INCLUDING US", 0.88)],
+        ["neutral", "neutral", "point", "present", "point", "present", "neutral", "point", "neutral"],
     ),
     rec(
         5, "20:00", "THE COMMERCIAL CAROUSEL",
-        "Is your business difficult to understand? Let's identify the communication gaps.",
+        "Ten seconds. That is all a stranger gives you.",
         [
             "Ten seconds. That is all a stranger gives you.",
+            "Not because they are unkind. Because there are forty million of you.",
+            "So answer four things before they scroll.",
             "One. What you sell, in one line.",
-            "Two. The price. Or why there isn't one.",
+            "Two. The price, or why there isn't one.",
             "Three. What happens after they send.",
             "Four. Where you actually work.",
-            "Half of them check your website next.",
-            "That is where the decision is lost.",
-            "The January guides take one gap each. Five thousand naira.",
+            "In a US survey, half of them checked the website next.",
+            "Five thousand naira, one gap each. That is the January guides.",
         ],
         "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\n"
+        "Answer four things: what you sell, in one line; the price, or why there isn't one; what "
+        "happens after they send; and where you actually work.\n\n"
         "The path is longer than most owners think. In BrightLocal's 2026 survey of 1,002 US "
-        "adults, 54% visited the business's website after reading positive reviews — up from 32% "
+        "adults, 54% visited the business's website after reading positive reviews \u2014 up from 32% "
         "in 2019. The review earns the click. The page has to keep it.\n\n"
-        "What they check: what you sell, what it costs, what happens after they send, where you "
-        "work, and who you are not for. Most pages answer one of the five.\n\n"
-        "The January guides take one gap each and close it. ₦5,000, complete. All nine: "
+        "The January guides take one gap each and close it. \u20a65,000, complete. All nine: "
         "easywurld.com.ng/offers\n\n"
         "Source: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n"
         "#LagosBusiness #SmallBusinessNigeria #Easywurld",
-        "All nine guides, ₦5,000 each, nothing hidden: easywurld.com.ng/offers",
+        "All nine guides, \u20a65,000 each, nothing hidden: easywurld.com.ng/offers",
         "easywurld.com.ng/offers",
-        ["TEN SECONDS", "WHAT YOU SELL", "THE PRICE", "AFTER SEND", "WHERE",
-         "HALF CHECK", "LOST HERE", "FIVE THOUSAND"],
-        [["ten seconds"], ["one line"], ["price"], ["after"], ["where"], ["half"],
-         ["decision"], ["5,000"]],
-        [("box", "CARD 1 — TEN SECONDS", 0.0),
-         ("box", "CARD 6 — THE OFFER", 0.88),
-         ("choreographed",
-          "cards 2-5 build one line each; beat 6: phone-in-hand card plus source strip "
-          "BRIGHTLOCAL · US · 2026; beat 7: five boxes, one crossed; beat 8: price card", 0.0)],
+        ["TEN SECONDS", "FORTY MILLION", "FOUR THINGS", "WHAT YOU SELL", "THE PRICE",
+         "AFTER SEND", "WHERE", "HALF CHECK", "FIVE THOUSAND"],
+        [["ten seconds"], ["forty million"], ["four things"], ["one line"], ["price"],
+         ["after"], ["where"], ["half"], ["five thousand"]],
+        [("box", "WHAT \u00b7 PRICE \u00b7 THEN WHAT \u00b7 WHERE", 0.30),
+         ("box", "BRIGHTLOCAL \u00b7 US \u00b7 2026 \u00b7 54%", 0.78),
+         ("pill", "5,000 NAIRA EACH", 0.90)],
+        ["neutral", "neutral", "present", "point", "present", "point", "present", "neutral", "point"],
     ),
 ]
 

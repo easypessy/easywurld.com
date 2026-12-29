@@ -1,77 +1,64 @@
 #!/usr/bin/env python3
-"""Mouth shapes and voice envelope for the cartoon host.
+"""Lip sync for the host: generated mouth states, driven by the voice.
 
-The host is a flat-shaded illustration, so the mouth is drawn into the same
-artwork rather than regenerated: an open aperture in the same ink, teeth and
-tongue at the same flat colours. Facial identity is untouched — only the band
-between the upper lip line (y≈357) and the smile line (y≈388) changes.
+The mouth is **not drawn on top of the portrait**. Each pose has three whole
+illustrations generated together in one character strip — closed, part-open,
+wide — so the face is the same drawing in all three and the swap cannot morph
+him. `tools/video/build_host_strips.py` cuts and aligns those states; this module
+only chooses between them.
 
-Two functions do the work:
-
-    variants(img)            -> [closed, ..., wide] six levels of one pose
+    states(pose)             -> [closed, part-open, wide] images for one pose
     envelope(audio, fps)     -> openness 0..1 for every video frame
 
-The envelope comes from the actual voiceover, so the mouth is driven by the
-sound, not by a guessed loop. Silence reads as a closed mouth because the gate
-sits above the music bed.
+The envelope comes from the actual voiceover, so the mouth follows the sound
+rather than a guessed loop. The gate sits above the piano bed, so the mouth
+closes in the pauses instead of flapping through them.
 """
 
 import array
 import math
+import os
+import shutil
 import subprocess
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
-# Measured per pose from the artwork (1248x832). The three busts are not framed
-# identically — the pointing pose is closer to camera — so each needs its own
-# aperture box or the mouth lands beside the face.
-MOUTH = {
-    "neutral": (658, 742, 358),
-    "point":   (508, 590, 340),
-    "present": (592, 692, 320),
-}
-LEVELS = 6              # closed + 5 openings
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
+HOST = os.path.join(ROOT, "video", "host")
+
+LEVELS = 3              # closed, part-open, wide
 GATE_DB = -30.0         # below this it is the music bed, not speech (bed peaks ≈ -32)
-FULL_DB = -10.0         # at or above this the mouth is wide open (voice median sits ≈ -19)
+FULL_DB = -10.0         # at or above this the mouth is wide open (voice median ≈ -19)
 
 
-def _shape(openness, pose="neutral"):
-    x0, x1, top = MOUTH.get(pose, MOUTH["neutral"])
-    bottom = top + 4 + 21 * openness
-    return x0, top, x1, bottom
-
-
-def draw_mouth(img, openness, pose="neutral"):
-    """Return a copy of img with the mouth at `openness` (0 closed .. 1 wide)."""
-    out = img.copy()
-    if openness <= 0.02:
-        return out
-    x0, top, x1, bottom = _shape(openness, pose)
-    d = ImageDraw.Draw(out)
-    d.rounded_rectangle([x0, top, x1, bottom], radius=(bottom - top) / 2,
-                        fill=(38, 19, 16, 255), outline=(15, 11, 10, 255), width=4)
-    if openness > 0.45:     # a hint of upper teeth, never a white bar
-        d.rounded_rectangle([x0 + 14, top + 4, x1 - 14, top + 9], radius=2,
-                            fill=(176, 163, 148, 255))
-    if bottom - top > 15:
-        d.ellipse([x0 + 22, bottom - (bottom - top) * 0.40, x1 - 22, bottom - 4],
-                  fill=(120, 55, 49, 255))
+def states(pose="neutral", height=760):
+    """The three generated mouth states of one pose, keyed and scaled."""
+    out = []
+    for i in range(LEVELS):
+        path = os.path.join(HOST, f"host-{pose}-m{i}.png")
+        if not os.path.exists(path):
+            return []
+        out.append(_key_and_scale(Image.open(path).convert("RGBA"), height))
     return out
 
 
-def variants(img, pose="neutral"):
-    """One image per mouth level, closed first. Built once, swapped per frame."""
-    return [draw_mouth(img, i / (LEVELS - 1), pose) for i in range(LEVELS)]
+def _key_and_scale(img, height):
+    """Flat white background becomes transparent; bust scaled to `height`."""
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, _ = px[x, y]
+            if r > 244 and g > 244 and b > 244:
+                px[x, y] = (r, g, b, 0)
+            elif r > 236 and g > 236 and b > 236:
+                px[x, y] = (r, g, b, int(255 * (244 - max(r, g, b)) / 8))
+    ratio = height / img.height
+    return img.resize((int(img.width * ratio), height), Image.LANCZOS)
 
 
 def envelope(audio_path, fps, rate=16000):
-    """Per-frame openness 0..1 read from the finished mix.
-
-    The film's own audio is decoded to mono PCM and measured in windows the
-    length of one video frame, so frame N always sees the sound at frame N.
-    """
-    import shutil
-
+    """Per-frame openness 0..1 read from the finished mix."""
     ff = shutil.which("ffmpeg")
     if not ff:
         import imageio_ffmpeg
@@ -93,10 +80,9 @@ def envelope(audio_path, fps, rate=16000):
             break
         rms = math.sqrt(sum(s * s for s in chunk) / len(chunk)) / 32768.0
         db = 20 * math.log10(rms + 1e-9)
-        level = (db - GATE_DB) / (FULL_DB - GATE_DB)
-        levels.append(min(max(level, 0.0), 1.0))
+        levels.append(min(max((db - GATE_DB) / (FULL_DB - GATE_DB), 0.0), 1.0))
 
-    # light smoothing: one frame of lead-in so the mouth is open when the sound lands
+    # one frame of lead-in so the mouth is already open when the sound lands
     smoothed = []
     for i, v in enumerate(levels):
         nxt = levels[i + 1] if i + 1 < len(levels) else v

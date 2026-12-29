@@ -141,114 +141,124 @@
     "slot": 2,
     "time_wat": "10:00",
     "segment": "THE BUSINESS TEARDOWN",
-    "hook": "Rewriting a fictional business bio that says everything except what the business does.",
+    "hook": "Read this with me. Then tell me what the business does.",
     "beats": [
       {
-        "text": "Read this bio. Then tell me what the business does.",
+        "text": "Read this with me. Then tell me what the business does.",
         "pidgin": false
       },
       {
-        "text": "\"A dynamic, customer-centric solutions provider.\"",
+        "text": "A dynamic, customer-centric solutions provider.",
         "pidgin": false
       },
       {
-        "text": "Three adjectives. No sentence.",
+        "text": "Take your time.",
         "pidgin": false
       },
       {
-        "text": "What do you sell? Who for? What happens next?",
+        "text": "Nothing. Three adjectives are not a sentence.",
         "pidgin": false
       },
       {
-        "text": "So: \"We install solar inverters in Lekki and Ajah.\"",
+        "text": "It never says what is sold, to whom, or what happens next.",
         "pidgin": false
       },
       {
-        "text": "One line. Now somebody can decide.",
+        "text": "Here is the same business, said properly.",
         "pidgin": false
       },
       {
-        "text": "Fictional business. Labelled on screen.",
+        "text": "We install solar inverters in Lekki and Ajah.",
+        "pidgin": false
+      },
+      {
+        "text": "Now somebody can say yes, or no, and mean it.",
+        "pidgin": false
+      },
+      {
+        "text": "That first bio is invented. Yours is not, and it is free to check.",
         "pidgin": false
       }
     ],
-    "caption": "Read a bio like this one and you still cannot say what the business does.\n\n\"A dynamic, customer-centric solutions provider.\" Three adjectives, no sentence.\n\nThree questions do the work: what do you sell, who is it for, what happens next. Answer them in that order and the paragraph collapses into one line — \"We install solar inverters in Lekki and Ajah.\"\n\nFictional business, labelled on screen. No client named, no result claimed.\n\nFree three-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
-    "first_comment": "The three questions, in order: what · who · next. That order is the whole fix.",
+    "caption": "Read that again: “A dynamic, customer-centric solutions provider.” Now tell me what the business does.\n\nThree adjectives are not a sentence. The line never says what is sold, to whom, or what happens next, and a customer cannot say yes to something they cannot picture.\n\nThe same business, said properly: “We install solar inverters in Lekki and Ajah.” One line. Now somebody can decide.\n\nThe first bio is an invented example, on screen and in the film. Yours is real, and the three-point review is free: easywurld.com.ng/free-review\n\nNo client work is quoted anywhere in this post.\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "The test is simple: read your own bio, then ask what you sell, who for, and what happens after they send. If that takes more than one line, the customer is guessing.",
     "cta": "easywurld.com.ng/free-review",
     "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
-      "READ THIS BIO",
-      "DYNAMIC",
-      "NO SENTENCE",
-      "WHAT WHO NEXT",
-      "REWRITE",
-      "NOW DECIDE",
-      "FICTIONAL"
+      "READ WITH ME",
+      "THE BIO",
+      "TAKE TIME",
+      "NOTHING",
+      "NEVER SAYS",
+      "SAID RIGHT",
+      "SOLAR LEKKI",
+      "YES OR NO",
+      "FREE CHECK"
     ],
     "rust_words": [
       [
-        "bio"
+        "easywurld"
       ],
       [
         "dynamic",
-        "solutions"
+        "customer-centric"
+      ],
+      [],
+      [
+        "adjectives"
       ],
       [
-        "three adjectives"
+        "never says"
       ],
       [
-        "sell",
-        "who",
-        "next"
+        "properly"
       ],
       [
         "solar",
         "lekki"
       ],
       [
-        "decide"
+        "yes"
       ],
       [
-        "fictional"
+        "invented",
+        "free"
       ]
     ],
     "pidgin_beats": [],
     "element_plan": [
       {
-        "type": "box",
-        "text": "FICTIONAL BUSINESS",
-        "at_frac": 0.0
-      },
-      {
         "type": "pill",
-        "text": "DYNAMIC · CUSTOMER-CENTRIC · SOLUTIONS",
-        "at_frac": 0.18
+        "text": "INVENTED EXAMPLE",
+        "at_frac": 0.06
       },
       {
         "type": "box",
-        "text": "WHAT / WHO / NEXT",
-        "at_frac": 0.52
+        "text": "WHAT? WHO FOR? THEN WHAT?",
+        "at_frac": 0.38
+      },
+      {
+        "type": "box",
+        "text": "SOLAR INVERTERS · LEKKI · AJAH",
+        "at_frac": 0.66
       },
       {
         "type": "pill",
         "text": "ONE LINE",
-        "at_frac": 0.78
-      },
-      {
-        "type": "box",
-        "text": "SAMPLE BUILD",
-        "at_frac": 0.9
+        "at_frac": 0.82
       }
     ],
     "poses": [
       "neutral",
       "neutral",
+      "present",
+      "point",
       "neutral",
-      "neutral",
-      "neutral",
-      "neutral",
-      "neutral"
+      "present",
+      "point",
+      "present",
+      "point"
     ]
   },
   {
@@ -261,108 +271,120 @@
     "slot": 3,
     "time_wat": "13:00",
     "segment": "THE AI & AUTOMATION DESK",
-    "hook": "Why an automated receptionist still needs clear business information.",
+    "hook": "Your phone answered the same question again today.",
     "beats": [
       {
-        "text": "Your phone answers the same question all day.",
+        "text": "Your phone answered the same question again today.",
         "pidgin": false
       },
       {
-        "text": "What is the price? Do you deliver? Where are you?",
+        "text": "How much? Do you deliver? Where exactly are you?",
         "pidgin": false
       },
       {
-        "text": "That is not a receptionist. That is a queue.",
+        "text": "Nobody is being rude. Everybody is waiting.",
         "pidgin": false
       },
       {
-        "text": "Four in ten informal businesses earn under ten thousand naira a day.",
+        "text": "That is not a receptionist. That is a queue with your name on it.",
         "pidgin": false
       },
       {
-        "text": "Every hour retyping an answer comes out of that.",
+        "text": "Four in ten informal businesses earn under ten thousand a day.",
         "pidgin": false
       },
       {
-        "text": "Write the answer once. Save it.",
+        "text": "Every answer you retype comes out of that.",
         "pidgin": false
       },
       {
-        "text": "The judgement stays with a person.",
+        "text": "So write it once: price, delivery, address, hours.",
+        "pidgin": false
+      },
+      {
+        "text": "Automate the repeating. Keep the judgement with a person.",
+        "pidgin": false
+      },
+      {
+        "text": "That is the difference between a robot and a business that answers.",
         "pidgin": false
       }
     ],
-    "caption": "Every business answers the same five questions all day. Price. Delivery. Location. Opening hours. Do you take small jobs.\n\nAnswering them by hand is not service. It is a queue — and the queue is expensive. Moniepoint's 2025 informal-economy report found 38% of informal operators earning under ₦10,000 a day.\n\nWrite each answer once, save it, send it in one tap. The repeating part can be automated. The judgement stays with a person — the odd request, the discount, the complaint.\n\nOne hour to set up. It stays set up.\n\nFree three-point review: easywurld.com.ng/free-review\n\nSource: Moniepoint, 2025 Nigerian Informal Economy Report\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
-    "first_comment": "Write the five answers down first. Automating a bad answer just makes the queue faster.",
+    "caption": "Your phone answered the same three questions again today: how much, do you deliver, where exactly are you.\n\nNobody is being rude. Everybody is waiting, and a queue is not a receptionist.\n\nMoniepoint's 2025 Nigerian Informal Economy Report found 38% of informal businesses earning under ₦10,000 a day — so every retyped answer is paid for out of that.\n\nWrite the answers once. Automate the repeating. Keep the judgement with a person.\n\nFree three-point review: easywurld.com.ng/free-review\n\nSource: Moniepoint, 2025 Nigerian Informal Economy Report\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "Automation is not a robot receptionist. It is the four answers you keep retyping, written down once and answered in the same minute, every time.",
     "cta": "easywurld.com.ng/free-review",
     "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "SAME QUESTION",
-      "ALL DAY",
-      "NOT SERVICE",
+      "HOW MUCH",
+      "WAITING",
       "A QUEUE",
-      "TEN THOUSAND",
+      "FOUR IN TEN",
+      "PAID FROM THAT",
       "WRITE ONCE",
-      "A PERSON DECIDES"
+      "KEEP JUDGEMENT",
+      "ANSWERS"
     ],
     "rust_words": [
       [
         "same question"
       ],
       [
-        "price",
-        "deliver",
-        "where"
+        "how much",
+        "deliver"
+      ],
+      [
+        "waiting"
       ],
       [
         "queue"
       ],
       [
-        "four in ten"
+        "four in ten",
+        "ten thousand"
       ],
       [
-        "comes out of that"
+        "retype"
       ],
       [
-        "once"
+        "write it once"
       ],
       [
-        "judgement",
-        "person"
+        "judgement"
+      ],
+      [
+        "answers"
       ]
     ],
     "pidgin_beats": [],
     "element_plan": [
       {
         "type": "box",
-        "text": "THE AUTOMATION DESK",
-        "at_frac": 0.0
+        "text": "MONIEPOINT 2025 · 38% UNDER ₦10,000/DAY",
+        "at_frac": 0.44
       },
       {
         "type": "pill",
-        "text": "THE QUEUE",
-        "at_frac": 0.42
+        "text": "WRITE IT ONCE",
+        "at_frac": 0.66
       },
       {
-        "type": "box",
-        "text": "38 IN 100 · UNDER ₦10,000 A DAY",
-        "at_frac": 0.55
-      },
-      {
-        "type": "box",
-        "text": "SAVED REPLY",
-        "at_frac": 0.78
+        "type": "pill",
+        "text": "KEEP THE JUDGEMENT",
+        "at_frac": 0.84
       }
     ],
     "poses": [
       "neutral",
+      "present",
       "neutral",
+      "point",
       "neutral",
-      "neutral",
-      "neutral",
-      "neutral",
-      "neutral"
+      "present",
+      "point",
+      "present",
+      "point"
     ]
   },
   {
@@ -375,70 +397,85 @@
     "slot": 4,
     "time_wat": "16:30",
     "segment": "THE DOCUMENTATION DESK",
-    "hook": "How to organize your business information into a professional company profile.",
+    "hook": "If it is not written down, it did not happen.",
     "beats": [
       {
-        "text": "If it is not written, it did not happen.",
+        "text": "If it is not written down, it did not happen.",
         "pidgin": false
       },
       {
-        "text": "Most businesses keep their details in one person's head.",
+        "text": "Most businesses keep everything in one person's head.",
         "pidgin": false
       },
       {
-        "text": "That person travels. The details go with them.",
+        "text": "That person travels. Or resigns.",
         "pidgin": false
       },
       {
-        "text": "Address. Hours. Prices. What you do not do.",
+        "text": "Then the address, the hours, the prices go with them.",
         "pidgin": false
       },
       {
-        "text": "Three in four only trust the last three months.",
+        "text": "So the handover is the business.",
         "pidgin": false
       },
       {
-        "text": "Our nine-point handover is public.",
+        "text": "Ours is nine points. Public. Free to read.",
         "pidgin": false
       },
       {
-        "text": "Read it before you pay anyone. Including us.",
+        "text": "A US survey found three in four trust only the last three months.",
+        "pidgin": false
+      },
+      {
+        "text": "Read ours before you pay anybody.",
+        "pidgin": false
+      },
+      {
+        "text": "Including us.",
         "pidgin": false
       }
     ],
-    "caption": "If it is not written, it did not happen.\n\nMost Lagos businesses carry their address, hours, prices and boundaries in one person's head. When that person travels, the business cannot answer a stranger.\n\nRecords go stale the way reviews do. In BrightLocal's 2026 survey of 1,002 US adults, 74% said they only trust reviews written in the last three months — which is a sentence about maintenance, not marketing. A profile last touched in March is already old.\n\nFour facts on one page, changed the day they change, will outlast any memory in the building. Our nine-point handover is public: easywurld.com.ng/handover\n\nRead it before you pay anyone, including us.\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
-    "first_comment": "The nine points, in writing, before money moves: easywurld.com.ng/handover",
-    "cta": "easywurld.com.ng/handover",
+    "caption": "If it is not written down, it did not happen.\n\nMost businesses keep the address, the hours, the prices and the promises in one person's head. That person travels, or resigns, and the business leaves with them.\n\nSo the handover is the business. Ours is nine points, public and free to read.\n\nIn BrightLocal's 2026 survey of 1,002 US adults, 74% said they only trust reviews from the last three months — which is why a document you cannot check is worth less than one you can.\n\nRead ours before you pay anybody. Including us.\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "The nine-point handover is public on purpose. If a supplier will not show you theirs before you pay, that is the answer.",
+    "cta": "easywurld.com.ng/free-review",
     "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
-      "NOT WRITTEN",
+      "WRITTEN DOWN",
       "ONE HEAD",
+      "TRAVELS",
       "GOES WITH THEM",
-      "FOUR FACTS",
-      "LAST THREE MONTHS",
+      "THE HANDOVER",
       "NINE POINTS",
-      "BEFORE YOU PAY"
+      "THREE IN FOUR",
+      "READ OURS",
+      "INCLUDING US"
     ],
     "rust_words": [
       [
-        "written"
+        "written down"
       ],
       [
-        "one person's head"
+        "one person"
       ],
       [
-        "travels"
+        "resigns"
       ],
       [
-        "address",
-        "hours"
+        "prices"
       ],
       [
-        "last three months"
+        "handover"
       ],
       [
-        "nine-point"
+        "nine points"
+      ],
+      [
+        "three in four"
+      ],
+      [
+        "read"
       ],
       [
         "including us"
@@ -448,32 +485,29 @@
     "element_plan": [
       {
         "type": "box",
-        "text": "THE DOCUMENTATION DESK",
-        "at_frac": 0.0
-      },
-      {
-        "type": "box",
-        "text": "ADDRESS · HOURS · PRICES · BOUNDARIES",
-        "at_frac": 0.42
-      },
-      {
-        "type": "box",
-        "text": "12 MONTHS · 9 GREYED",
+        "text": "9-POINT HANDOVER · PUBLIC · FREE",
         "at_frac": 0.58
       },
       {
+        "type": "box",
+        "text": "BRIGHTLOCAL · US · 2026 · 74%",
+        "at_frac": 0.7
+      },
+      {
         "type": "pill",
-        "text": "9 POINTS",
-        "at_frac": 0.82
+        "text": "INCLUDING US",
+        "at_frac": 0.88
       }
     ],
     "poses": [
       "neutral",
       "neutral",
+      "point",
+      "present",
+      "point",
+      "present",
       "neutral",
-      "neutral",
-      "neutral",
-      "neutral",
+      "point",
       "neutral"
     ]
   },
@@ -487,10 +521,18 @@
     "slot": 5,
     "time_wat": "20:00",
     "segment": "THE COMMERCIAL CAROUSEL",
-    "hook": "Is your business difficult to understand? Let's identify the communication gaps.",
+    "hook": "Ten seconds. That is all a stranger gives you.",
     "beats": [
       {
         "text": "Ten seconds. That is all a stranger gives you.",
+        "pidgin": false
+      },
+      {
+        "text": "Not because they are unkind. Because there are forty million of you.",
+        "pidgin": false
+      },
+      {
+        "text": "So answer four things before they scroll.",
         "pidgin": false
       },
       {
@@ -498,7 +540,7 @@
         "pidgin": false
       },
       {
-        "text": "Two. The price. Or why there isn't one.",
+        "text": "Two. The price, or why there isn't one.",
         "pidgin": false
       },
       {
@@ -510,36 +552,39 @@
         "pidgin": false
       },
       {
-        "text": "Half of them check your website next.",
+        "text": "In a US survey, half of them checked the website next.",
         "pidgin": false
       },
       {
-        "text": "That is where the decision is lost.",
-        "pidgin": false
-      },
-      {
-        "text": "The January guides take one gap each. Five thousand naira.",
+        "text": "Five thousand naira, one gap each. That is the January guides.",
         "pidgin": false
       }
     ],
-    "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nThe path is longer than most owners think. In BrightLocal's 2026 survey of 1,002 US adults, 54% visited the business's website after reading positive reviews — up from 32% in 2019. The review earns the click. The page has to keep it.\n\nWhat they check: what you sell, what it costs, what happens after they send, where you work, and who you are not for. Most pages answer one of the five.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nAnswer four things: what you sell, in one line; the price, or why there isn't one; what happens after they send; and where you actually work.\n\nThe path is longer than most owners think. In BrightLocal's 2026 survey of 1,002 US adults, 54% visited the business's website after reading positive reviews — up from 32% in 2019. The review earns the click. The page has to keep it.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "All nine guides, ₦5,000 each, nothing hidden: easywurld.com.ng/offers",
     "cta": "easywurld.com.ng/offers",
     "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "TEN SECONDS",
+      "FORTY MILLION",
+      "FOUR THINGS",
       "WHAT YOU SELL",
       "THE PRICE",
       "AFTER SEND",
       "WHERE",
       "HALF CHECK",
-      "LOST HERE",
       "FIVE THOUSAND"
     ],
     "rust_words": [
       [
         "ten seconds"
+      ],
+      [
+        "forty million"
+      ],
+      [
+        "four things"
       ],
       [
         "one line"
@@ -557,39 +602,37 @@
         "half"
       ],
       [
-        "decision"
-      ],
-      [
-        "5,000"
+        "five thousand"
       ]
     ],
     "pidgin_beats": [],
     "element_plan": [
       {
         "type": "box",
-        "text": "CARD 1 — TEN SECONDS",
-        "at_frac": 0.0
+        "text": "WHAT · PRICE · THEN WHAT · WHERE",
+        "at_frac": 0.3
       },
       {
         "type": "box",
-        "text": "CARD 6 — THE OFFER",
-        "at_frac": 0.88
+        "text": "BRIGHTLOCAL · US · 2026 · 54%",
+        "at_frac": 0.78
       },
       {
-        "type": "choreographed",
-        "text": "cards 2-5 build one line each; beat 6: phone-in-hand card plus source strip BRIGHTLOCAL · US · 2026; beat 7: five boxes, one crossed; beat 8: price card",
-        "at_frac": 0.0
+        "type": "pill",
+        "text": "5,000 NAIRA EACH",
+        "at_frac": 0.9
       }
     ],
     "poses": [
       "neutral",
       "neutral",
+      "present",
+      "point",
+      "present",
+      "point",
+      "present",
       "neutral",
-      "neutral",
-      "neutral",
-      "neutral",
-      "neutral",
-      "neutral"
+      "point"
     ]
   }
 ]

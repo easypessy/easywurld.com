@@ -443,6 +443,14 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 - **Loudness, honestly:** the first male-cut masters sat at −14.91 LUFS and would not move, because they were peak-bound. Dropping the SFX changed nothing — the transients were the voice's. A pre-master `alimiter` at 0.45 bought 0.8 LU: **−14.11 LUFS at −1.18 dBTP**.
 - `docs/renders/JAN-01-S1.mp4` re-rendered: 33.0 s, 2.2 MB. Opening ear-test re-cut with the male read.
 
+## 29 December 2026 — the mouth is generated, and day one is written
+
+- **The drawn mouth is gone.** The first lip-sync pass painted an aperture onto the portrait; the owner rejected it, correctly — it was a workaround, not the character. Replaced with **AI-generated mouth states**: each pose is generated once as a strip of three copies of the same man (closed, part-open, wide) in a single image, because generating them separately re-draws the head (measured 1% scale drift, fuller lips, different beard) and swapping those morphs him. `tools/video/build_host_strips.py` cuts and aligns the states on the **head box**; whole-panel matching left 2–6 px of drift, which reads as a twitch at 25 fps.
+- **Nine assets, one character:** `video/host/host-{neutral,point,present}-m{0,1,2}.png`.
+- **Day one is rewritten, all five records.** S2–S5 now follow the same standard as the re-cut S1 — a withheld answer, a turn, sourced numbers with geography on screen, and a next step. S5 was eight beats with a `choreographed` element the renderer does not draw; it is nine beats of real elements now. Every record is nine beats, so one gap plan and one timeline still build them all.
+- **Evidence kept honest:** the BrightLocal figures are spoken as "in a US survey", not as Nigerian rates, per register limit L-3. The teardown's bad bio is labelled invented on screen and in the film.
+- `docs/renders/JAN-01-S1.mp4` re-rendered with generated lip sync.
+
 ---
 
 ## Decisions awaiting the owner
