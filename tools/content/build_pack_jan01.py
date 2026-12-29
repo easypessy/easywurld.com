@@ -23,6 +23,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import story_rules
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "docs", "january-2027-pack-jan01.json")
 BANNED = "ai"  # matched as a whole word, case-insensitive
@@ -38,7 +41,8 @@ DAY = dict(
 
 def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip, rust, elements,
         poses=None, premise="", turn="", six=None, retell="", approved=False,
-        frame="", hook_type="", hook_line="", loop="", payoff_at="", interrupt=""):
+        frame="", hook_type="", hook_line="", loop="", payoff_at="", interrupt="",
+        micro_hooks="", payload=""):
     return {
         "id": f"JAN-01-S{slot}",
         **DAY,
@@ -65,6 +69,8 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
             "loop": loop,
             "payoff_at": payoff_at,
             "interrupt": interrupt,
+            "micro_hooks": micro_hooks,
+            "payload": payload,
         },
         "render_status": ("BLOCKED — awaiting owner approval of the story sheet"
                           if not approved else "approved — may be voiced and rendered"),
@@ -124,10 +130,12 @@ PACK = [
              "means now: forty million businesses, six in ten online, clarity is the scarce thing"],
         retell="A broke founder looked for what people always pay for, found customers, and "
                "discovered the real shortage is being understood in ten seconds.",
-        frame="six-sentence", hook_type="blunt confession",
+        frame="six-sentence", hook_type="contradiction of self",
         hook_line="I started Easywurld for the least romantic reason possible.",
         loop="why would a founder admit that, and what did it teach him?",
         payoff_at="beat 6 of 9 (~67%)", interrupt="the reversal: being seen is cheap",
+        micro_hooks="cut at 4s (laptop), new number at 8s (40M), reversal at 8s, close at 9",
+        payload="A: the reversal corrected — being seen is cheap, being understood is scarce",
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",
@@ -176,10 +184,12 @@ PACK = [
              "changed: said it plainly, we install solar inverters in Lekki and Ajah",
              "means now: one line, and a customer can say yes or no"],
         retell="A vague bio hides what the business sells, until one plain sentence replaces it.",
-        frame="cold open", hook_type="direct question",
+        frame="cold open", hook_type="question trap",
         hook_line="Read this with me. Then tell me what the business does.",
         loop="can you tell what this business sells? (you cannot)",
         payoff_at="beat 4 of 9 (~44%)", interrupt="the plain sentence that replaces it",
+        micro_hooks="bio appears at 3s, the failed read at 6s, plain line at 11s, swap at 14s",
+        payload="D: the plain sentence that answers it, shown on screen",
     ),
     rec(
         3, "13:00", "THE AI & AUTOMATION DESK",
@@ -230,6 +240,8 @@ PACK = [
         hook_line="Your phone answered the same question again today.",
         loop="how many times, and what is that costing?",
         payoff_at="beat 5 of 9 (~55%)", interrupt="the queue line, then the fix",
+        micro_hooks="question repeats at 4s, count climbs at 9s, saved reply at 16s",
+        payload="C: the same question answered once, written down, shown",
     ),
     rec(
         4, "16:30", "THE DOCUMENTATION DESK",
@@ -276,10 +288,12 @@ PACK = [
              "means now: the business survives the person leaving"],
         retell="If the details live in one head, the business leaves when that person does, so "
                "write the handover down.",
-        frame="ABT", hook_type="contradiction",
+        frame="ABT", hook_type="belief flip",
         hook_line="If it is not written down, it did not happen.",
         loop="what happens when the one person who knows leaves?",
         payoff_at="beat 5 of 9 (~55%)", interrupt="the handover is the business",
+        micro_hooks="the empty chair at 5s, the folder at 11s, the handover page at 18s",
+        payload="A: the belief reversed — the business is the written handover, not the person",
     ),
     rec(
         5, "20:00", "THE COMMERCIAL CAROUSEL",
@@ -325,10 +339,12 @@ PACK = [
              "means now: the page decides, not the advert"],
         retell="A stranger gives ten seconds and four questions, then checks the website, which "
                "is where the decision is won or lost.",
-        frame="six-sentence", hook_type="unreasonable number",
+        frame="six-sentence", hook_type="data drop",
         hook_line="Ten seconds. That is all a stranger gives you.",
         loop="what four things must be answered inside ten seconds?",
         payoff_at="beat 7 of 9 (~78%)", interrupt="half of them check the website next",
+        micro_hooks="the four questions land one per beat, the phone check at 8s, site at 20s",
+        payload="D: the four questions, named and answered, not sold",
     ),
 ]
 
@@ -350,11 +366,10 @@ def check(records):
         public = " ".join(b["text"] for b in r["beats"]) + " " + r["caption"] \
             + " " + r["first_comment"] + " " + " ".join(r["strip_labels"]) \
             + " " + " ".join(e["text"] for e in r["element_plan"])
-        # storytelling-and-hooks.md §6/§7 — enforced, not suggested
+        # storytelling-and-hooks.md §6/§7 — enforced, not suggested.
+        # Frame and hook must exist in tools/content/story_rules.py, which mirrors the skill.
         st = r.get("story", {})
-        for field in ("frame", "hook_type", "hook_line", "loop", "payoff_at", "interrupt"):
-            if not st.get(field):
-                problems.append(f"{r['id']}: story sheet missing {field}")
+        problems.extend(story_rules.check_sheet(r["id"], st))
         if st and st.get("hook_line"):
             words = len(st["hook_line"].split())
             if words > 14:

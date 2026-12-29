@@ -66,11 +66,13 @@
       "retell_in_one_sentence": "A broke founder looked for what people always pay for, found customers, and discovered the real shortage is being understood in ten seconds.",
       "approved": false,
       "frame": "six-sentence",
-      "hook_type": "blunt confession",
+      "hook_type": "contradiction of self",
       "hook_line": "I started Easywurld for the least romantic reason possible.",
       "loop": "why would a founder admit that, and what did it teach him?",
       "payoff_at": "beat 6 of 9 (~67%)",
-      "interrupt": "the reversal: being seen is cheap"
+      "interrupt": "the reversal: being seen is cheap",
+      "micro_hooks": "cut at 4s (laptop), new number at 8s (40M), reversal at 8s, close at 9",
+      "payload": "A: the reversal corrected — being seen is cheap, being understood is scarce"
     },
     "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
@@ -218,11 +220,13 @@
       "retell_in_one_sentence": "A vague bio hides what the business sells, until one plain sentence replaces it.",
       "approved": false,
       "frame": "cold open",
-      "hook_type": "direct question",
+      "hook_type": "question trap",
       "hook_line": "Read this with me. Then tell me what the business does.",
       "loop": "can you tell what this business sells? (you cannot)",
       "payoff_at": "beat 4 of 9 (~44%)",
-      "interrupt": "the plain sentence that replaces it"
+      "interrupt": "the plain sentence that replaces it",
+      "micro_hooks": "bio appears at 3s, the failed read at 6s, plain line at 11s, swap at 14s",
+      "payload": "D: the plain sentence that answers it, shown on screen"
     },
     "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
@@ -372,7 +376,9 @@
       "hook_line": "Your phone answered the same question again today.",
       "loop": "how many times, and what is that costing?",
       "payoff_at": "beat 5 of 9 (~55%)",
-      "interrupt": "the queue line, then the fix"
+      "interrupt": "the queue line, then the fix",
+      "micro_hooks": "question repeats at 4s, count climbs at 9s, saved reply at 16s",
+      "payload": "C: the same question answered once, written down, shown"
     },
     "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
@@ -514,11 +520,13 @@
       "retell_in_one_sentence": "If the details live in one head, the business leaves when that person does, so write the handover down.",
       "approved": false,
       "frame": "ABT",
-      "hook_type": "contradiction",
+      "hook_type": "belief flip",
       "hook_line": "If it is not written down, it did not happen.",
       "loop": "what happens when the one person who knows leaves?",
       "payoff_at": "beat 5 of 9 (~55%)",
-      "interrupt": "the handover is the business"
+      "interrupt": "the handover is the business",
+      "micro_hooks": "the empty chair at 5s, the folder at 11s, the handover page at 18s",
+      "payload": "A: the belief reversed — the business is the written handover, not the person"
     },
     "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
@@ -658,11 +666,13 @@
       "retell_in_one_sentence": "A stranger gives ten seconds and four questions, then checks the website, which is where the decision is won or lost.",
       "approved": false,
       "frame": "six-sentence",
-      "hook_type": "unreasonable number",
+      "hook_type": "data drop",
       "hook_line": "Ten seconds. That is all a stranger gives you.",
       "loop": "what four things must be answered inside ten seconds?",
       "payoff_at": "beat 7 of 9 (~78%)",
-      "interrupt": "half of them check the website next"
+      "interrupt": "half of them check the website next",
+      "micro_hooks": "the four questions land one per beat, the phone check at 8s, site at 20s",
+      "payload": "D: the four questions, named and answered, not sold"
     },
     "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
