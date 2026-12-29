@@ -157,7 +157,10 @@ is the audit behind it: the five engines (found, feed, direct WhatsApp, direct
 email, repeat), the funnel as it is actually coded — including the fact that
 nothing between "post" and "paid" is measured — and what to build in what order.
 Its §5 is the answer to posting five times a day: one new idea, four reformats,
-three channels, 45 minutes.
+three channels, 45 minutes. **[docs/january-2027-topics-5x.md](docs/january-2027-topics-5x.md)**
+is the topic supply under that cadence: all 155 slots dated, tagged and sourced
+from live research (28 Dec 2026) rather than from the internal pack, with the CSV
+next to it for the scheduler.
 
 **LinkedIn** is its own track, because the buyer behaves differently there:
 **[docs/linkedin-funnel-2027.md](docs/linkedin-funnel-2027.md)** is the research

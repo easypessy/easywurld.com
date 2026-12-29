@@ -77,6 +77,13 @@ into five daily posts. Full reasoning and the arithmetic are in
 Five posts, one idea, 45 minutes. Same file to Instagram, Facebook, TikTok and
 Shorts — do not re-edit per platform.
 
+**The topics themselves are now dated elsewhere.**
+[docs/january-2027-topics-5x.md](january-2027-topics-5x.md) fills all 155 slots
+with a research-based topic each, at the Drive index times
+(07:30 / 10:00 / 13:00 / 16:30 / 20:00), with a CSV beside it for the scheduler.
+The times in the table above are the older `fb-scheduler` set — one of the two
+has to go, and that choice is open item 1 in that file.
+
 **How the grid maps onto this calendar.** Slots 1–3 _are_ the hero posts already
 dated below (Tue video, Wed answer, Thu carousel, Sat offer). Slots 4–5 are not
 new work; they are the same week's diagnosis in two smaller formats. So the
