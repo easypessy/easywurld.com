@@ -9,73 +9,71 @@
     "slot": 1,
     "time_wat": "07:30",
     "segment": "THE STORY",
-    "hook": "I started Easywurld because I needed money.",
+    "hook": "I started Easywurld for the least romantic reason possible.",
     "beats": [
       {
-        "text": "I started Easywurld because I needed money.",
+        "text": "I started Easywurld for the least romantic reason possible.",
         "pidgin": false
       },
       {
-        "text": "No salary waiting. No backup. One laptop.",
+        "text": "I needed money.",
         "pidgin": false
       },
       {
-        "text": "It was not a vision. It was a need.",
+        "text": "No salary waiting. One laptop. Nothing else.",
         "pidgin": false
       },
       {
-        "text": "So I looked for what businesses pay for.",
+        "text": "So I went looking for the thing people will always pay for.",
         "pidgin": false
       },
       {
-        "text": "Every time, the same answer: customers.",
+        "text": "Customers. Every single time, customers.",
         "pidgin": false
       },
       {
-        "text": "There are about forty million small businesses here.",
+        "text": "Then I found out that getting them was never the hard part.",
         "pidgin": false
       },
       {
-        "text": "Six in ten people are now on broadband.",
+        "text": "Forty million small businesses here. Six in ten on broadband.",
         "pidgin": false
       },
       {
-        "text": "So attention is not the problem any more.",
+        "text": "Being seen is cheap now. You can buy it.",
         "pidgin": false
       },
       {
-        "text": "Being understood in ten seconds is.",
+        "text": "Being understood in ten seconds is scarce. That is all I work on.",
         "pidgin": false
       }
     ],
-    "caption": "I started Easywurld because I needed money.\n\nNo salary waiting. No backup. One laptop. It was not a vision, it was a need — so I went looking for what businesses actually pay for. The answer was always the same: customers.\n\nHere is what changed since I started. Nigeria has about forty million small businesses (NBS/SMEDAN), and six in ten people now have broadband, per the NCC's October 2026 statistics. Attention is no longer the scarce thing.\n\nBeing understood in ten seconds is. That is the only thing I work on now.\n\nFree three-point review of your website, no call needed: easywurld.com.ng/free-review\n\nSources: NCC Industry Statistics, October 2026 · NBS/SMEDAN MSME survey\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
-    "first_comment": "Money first, mission second. I will keep telling it in that order.",
+    "caption": "I did not start Easywurld to change the internet. I started it because I needed money.\n\nNo salary waiting. One laptop. Nothing else. So I went looking for the one thing people will always pay for. Customers — every single time, customers.\n\nThen I found out that getting them was never the hard part. Nigeria has about forty million small businesses (NBS/SMEDAN) and six in ten people now have broadband (NCC, October 2026). Being seen is cheap. You can buy it.\n\nBeing understood in ten seconds is what is scarce — and it is the only thing I work on.\n\nFree three-point review of your website, no call needed: easywurld.com.ng/free-review\n\nSources: NCC Industry Statistics, October 2026 · NBS/SMEDAN MSME survey\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
+    "first_comment": "The part people skip: getting attention was never the problem. Keeping it past ten seconds is. Ask me where you lose people.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
+    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "STARTED",
-      "NO SALARY",
+      "NEEDED MONEY",
       "ONE LAPTOP",
-      "NO VISION",
-      "SAME ANSWER",
+      "THE QUESTION",
+      "CUSTOMERS",
+      "NOT THE HARD PART",
       "40 MILLION",
-      "SIX IN TEN",
-      "NOT PROBLEM",
+      "SEEN IS CHEAP",
       "UNDERSTOOD"
     ],
     "rust_words": [
       [
         "easywurld",
+        "romantic"
+      ],
+      [
         "money"
       ],
       [
-        "salary",
-        "backup"
-      ],
-      [
-        "vision",
-        "need"
+        "laptop"
       ],
       [
         "pay"
@@ -84,39 +82,41 @@
         "customers"
       ],
       [
-        "forty million"
+        "hard part"
       ],
       [
+        "forty million",
         "six in ten"
       ],
       [
-        "not the problem"
+        "cheap"
       ],
       [
-        "understood"
+        "understood",
+        "ten seconds"
       ]
     ],
     "pidgin_beats": [],
     "element_plan": [
       {
         "type": "box",
-        "text": "40,000,000 SMALL BUSINESSES",
-        "at_frac": 0.56
+        "text": "40,000,000 SMALL BUSINESSES · NBS/SMEDAN",
+        "at_frac": 0.62
       },
       {
         "type": "box",
         "text": "6 IN 10 ON BROADBAND · NCC OCT 2026",
-        "at_frac": 0.69
+        "at_frac": 0.7
       },
       {
         "type": "pill",
-        "text": "ATTENTION IS NOT THE PROBLEM",
-        "at_frac": 0.81
+        "text": "SEEN IS CHEAP",
+        "at_frac": 0.78
       },
       {
         "type": "pill",
-        "text": "TEN SECONDS",
-        "at_frac": 0.9
+        "text": "UNDERSTOOD IN 10 SECONDS",
+        "at_frac": 0.88
       }
     ],
     "poses": [
@@ -124,9 +124,9 @@
       "neutral",
       "point",
       "present",
-      "present",
       "point",
       "present",
+      "neutral",
       "neutral",
       "point"
     ]
@@ -175,7 +175,7 @@
     "caption": "Read a bio like this one and you still cannot say what the business does.\n\n\"A dynamic, customer-centric solutions provider.\" Three adjectives, no sentence.\n\nThree questions do the work: what do you sell, who is it for, what happens next. Answer them in that order and the paragraph collapses into one line — \"We install solar inverters in Lekki and Ajah.\"\n\nFictional business, labelled on screen. No client named, no result claimed.\n\nFree three-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "The three questions, in order: what · who · next. That order is the whole fix.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
+    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "READ THIS BIO",
@@ -295,7 +295,7 @@
     "caption": "Every business answers the same five questions all day. Price. Delivery. Location. Opening hours. Do you take small jobs.\n\nAnswering them by hand is not service. It is a queue — and the queue is expensive. Moniepoint's 2025 informal-economy report found 38% of informal operators earning under ₦10,000 a day.\n\nWrite each answer once, save it, send it in one tap. The repeating part can be automated. The judgement stays with a person — the odd request, the discount, the complaint.\n\nOne hour to set up. It stays set up.\n\nFree three-point review: easywurld.com.ng/free-review\n\nSource: Moniepoint, 2025 Nigerian Informal Economy Report\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "Write the five answers down first. Automating a bad answer just makes the queue faster.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
+    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "SAME QUESTION",
@@ -409,7 +409,7 @@
     "caption": "If it is not written, it did not happen.\n\nMost Lagos businesses carry their address, hours, prices and boundaries in one person's head. When that person travels, the business cannot answer a stranger.\n\nRecords go stale the way reviews do. In BrightLocal's 2026 survey of 1,002 US adults, 74% said they only trust reviews written in the last three months — which is a sentence about maintenance, not marketing. A profile last touched in March is already old.\n\nFour facts on one page, changed the day they change, will outlast any memory in the building. Our nine-point handover is public: easywurld.com.ng/handover\n\nRead it before you pay anyone, including us.\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "The nine points, in writing, before money moves: easywurld.com.ng/handover",
     "cta": "easywurld.com.ng/handover",
-    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
+    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "NOT WRITTEN",
@@ -525,7 +525,7 @@
     "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nThe path is longer than most owners think. In BrightLocal's 2026 survey of 1,002 US adults, 54% visited the business's website after reading positive reviews — up from 32% in 2019. The review earns the click. The page has to keep it.\n\nWhat they check: what you sell, what it costs, what happens after they send, where you work, and who you are not for. Most pages answer one of the five.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "All nine guides, ₦5,000 each, nothing hidden: easywurld.com.ng/offers",
     "cta": "easywurld.com.ng/offers",
-    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
+    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "TEN SECONDS",

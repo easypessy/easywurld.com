@@ -33,6 +33,11 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import mouth  # noqa: E402  (local helper: mouth shapes + voice envelope)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 FONTS = os.path.join(ROOT, "tools", "render", "fonts")
@@ -98,7 +103,7 @@ def paper_layer():
     return img
 
 
-def load_host(path, height):
+def load_host(path, height=None):
     """Key the flat white background out of the generated bust and scale it."""
     img = Image.open(path).convert("RGBA")
     px = img.load()
@@ -111,6 +116,8 @@ def load_host(path, height):
                 px[x, y] = (r, g, b, 0)
             elif r > 236 and g > 236 and b > 236:
                 px[x, y] = (r, g, b, int(255 * (244 - lum) / 8))
+    if not height:
+        return img          # mouth is drawn in source coordinates, before scaling
     ratio = height / img.height
     return img.resize((int(img.width * ratio), height), Image.LANCZOS)
 
@@ -232,6 +239,7 @@ def ease_out(t):
 
 RECORD_FILM_LEN = {}
 BEAT_STARTS = {}
+MOUTH_ENV = []          # openness per rendered frame, from the finished mix
 
 
 def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, hosts=None):
@@ -241,7 +249,15 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
     if hosts:
         poses = record.get("poses") or []
         which = poses[beat_i] if beat_i < len(poses) else "neutral"
-        host = hosts.get(which) or hosts.get("neutral")
+        seq = hosts.get(which) or hosts.get("neutral")
+        if isinstance(seq, list):   # lip sync: pick the mouth level for this frame
+            fi = int(round(t_film * FPS))
+            level = 0
+            if MOUTH_ENV and fi < len(MOUTH_ENV):
+                level = mouth.level_index(MOUTH_ENV[fi])
+            host = seq[level]
+        else:
+            host = seq
     if host is not None:
         bob = 5 * math.sin(2 * math.pi * t_film / 2.2)
         img.paste(host, (-60, int(H - host.height + 150 + bob)), host)
@@ -306,7 +322,7 @@ def end_card():
     return img
 
 
-def render(record, out_path, poster_only=False, timings=None):
+def render(record, out_path, poster_only=False, timings=None, audio=None):
     beats = record["beats"]
     n = len(beats)
     beat_len = 3.0
@@ -327,15 +343,21 @@ def render(record, out_path, poster_only=False, timings=None):
     for name in ("neutral", "point", "present"):
         hp = os.path.join(ROOT, "video", "host", f"host-{name}.png")
         if os.path.exists(hp):
-            hosts[name] = load_host(hp, 760)
+            seq = mouth.variants(load_host(hp))         # draw at 1248x832
+            hosts[name] = [v.resize((int(v.width * 760 / v.height), 760), Image.LANCZOS)
+                           for v in seq]
     host = hosts.get("neutral")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     if poster_only:
-        img = build_frame(base, record, 0, 1.0, beat_len, 1.0, host, hosts)
+        img = build_frame(base, record, 0, 1.0, beat_len, 1.0, host, hosts)  # mouth closed: MOUTH_ENV empty
         img.save(out_path.replace(".mp4", "-poster.png"))
         card.save(out_path.replace(".mp4", "-end.png"))
         return out_path.replace(".mp4", "-poster.png")
+
+    if audio:
+        MOUTH_ENV[:] = mouth.envelope(audio, FPS)
+        print(f"lip sync  {len(MOUTH_ENV)} frames from {os.path.basename(audio)}")
 
     ffmpeg = subprocess.Popen([
         ffmpeg_bin(), "-y", "-loglevel", "error",
@@ -381,7 +403,8 @@ def main():
     rec = match[0]
     out = os.path.join(OUT, f"{rec['id']}.mp4")
     timings = json.load(open(args.timings, encoding="utf-8")) if args.timings else None
-    path = render(rec, out, poster_only=args.poster, timings=timings)
+    path = render(rec, out, poster_only=args.poster, timings=timings,
+                  audio=args.mux if not args.poster else None)
     if args.mux and not args.poster:
         mixed = out.replace(".mp4", "-sound.mp4")
         subprocess.run([ffmpeg_bin(), "-y", "-loglevel", "error", "-i", out,

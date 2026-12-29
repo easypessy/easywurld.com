@@ -46,7 +46,7 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
         "caption": caption,
         "first_comment": first_comment,
         "cta": cta,
-        "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
+        "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
         "render_status": "not rendered — needs re-render with this copy",
         "strip_labels": strip,
         "rust_words": rust,
@@ -59,39 +59,41 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
 PACK = [
     rec(
         1, "07:30", "THE STORY",
-        "I started Easywurld because I needed money.",
+        "I started Easywurld for the least romantic reason possible.",
         [
-            "I started Easywurld because I needed money.",
-            "No salary waiting. No backup. One laptop.",
-            "It was not a vision. It was a need.",
-            "So I looked for what businesses pay for.",
-            "Every time, the same answer: customers.",
-            "There are about forty million small businesses here.",
-            "Six in ten people are now on broadband.",
-            "So attention is not the problem any more.",
-            "Being understood in ten seconds is.",
+            "I started Easywurld for the least romantic reason possible.",
+            "I needed money.",
+            "No salary waiting. One laptop. Nothing else.",
+            "So I went looking for the thing people will always pay for.",
+            "Customers. Every single time, customers.",
+            "Then I found out that getting them was never the hard part.",
+            "Forty million small businesses here. Six in ten on broadband.",
+            "Being seen is cheap now. You can buy it.",
+            "Being understood in ten seconds is scarce. That is all I work on.",
         ],
-        "I started Easywurld because I needed money.\n\n"
-        "No salary waiting. No backup. One laptop. It was not a vision, it was a need — so I went "
-        "looking for what businesses actually pay for. The answer was always the same: customers.\n\n"
-        "Here is what changed since I started. Nigeria has about forty million small businesses "
-        "(NBS/SMEDAN), and six in ten people now have broadband, per the NCC's October 2026 "
-        "statistics. Attention is no longer the scarce thing.\n\n"
-        "Being understood in ten seconds is. That is the only thing I work on now.\n\n"
+        "I did not start Easywurld to change the internet. I started it because I needed money.\n\n"
+        "No salary waiting. One laptop. Nothing else. So I went looking for the one thing people "
+        "will always pay for. Customers — every single time, customers.\n\n"
+        "Then I found out that getting them was never the hard part. Nigeria has about forty "
+        "million small businesses (NBS/SMEDAN) and six in ten people now have broadband "
+        "(NCC, October 2026). Being seen is cheap. You can buy it.\n\n"
+        "Being understood in ten seconds is what is scarce — and it is the only thing I work on.\n\n"
         "Free three-point review of your website, no call needed: easywurld.com.ng/free-review\n\n"
         "Sources: NCC Industry Statistics, October 2026 · NBS/SMEDAN MSME survey\n\n"
         "#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
-        "Money first, mission second. I will keep telling it in that order.",
+        "The part people skip: getting attention was never the problem. Keeping it past ten "
+        "seconds is. Ask me where you lose people.",
         "easywurld.com.ng/free-review",
-        ["STARTED", "NO SALARY", "ONE LAPTOP", "NO VISION", "SAME ANSWER",
-         "40 MILLION", "SIX IN TEN", "NOT PROBLEM", "UNDERSTOOD"],
-        [["easywurld", "money"], ["salary", "backup"], ["vision", "need"], ["pay"],
-         ["customers"], ["forty million"], ["six in ten"], ["not the problem"], ["understood"]],
-        [("box", "40,000,000 SMALL BUSINESSES", 0.56),
-         ("box", "6 IN 10 ON BROADBAND · NCC OCT 2026", 0.69),
-         ("pill", "ATTENTION IS NOT THE PROBLEM", 0.81),
-         ("pill", "TEN SECONDS", 0.90)],
-        ["neutral", "neutral", "point", "present", "present", "point", "present", "neutral", "point"],
+        ["STARTED", "NEEDED MONEY", "ONE LAPTOP", "THE QUESTION", "CUSTOMERS",
+         "NOT THE HARD PART", "40 MILLION", "SEEN IS CHEAP", "UNDERSTOOD"],
+        [["easywurld", "romantic"], ["money"], ["laptop"], ["pay"],
+         ["customers"], ["hard part"], ["forty million", "six in ten"],
+         ["cheap"], ["understood", "ten seconds"]],
+        [("box", "40,000,000 SMALL BUSINESSES · NBS/SMEDAN", 0.62),
+         ("box", "6 IN 10 ON BROADBAND · NCC OCT 2026", 0.70),
+         ("pill", "SEEN IS CHEAP", 0.78),
+         ("pill", "UNDERSTOOD IN 10 SECONDS", 0.88)],
+        ["neutral", "neutral", "point", "present", "point", "present", "neutral", "neutral", "point"],
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",
