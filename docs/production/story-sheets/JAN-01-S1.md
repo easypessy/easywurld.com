@@ -12,15 +12,17 @@
 
 **Retell in one sentence.** A broke founder looked for what people always pay for, found customers, and discovered the real shortage is being understood in ten seconds.
 
-**Frame.** six-sentence — a founder's own admission is the cheapest true hook we own.
+**Frame.** six-sentence (skill §2, frame 1) — a founder's own admission is the cheapest true hook we own.
 
-**Hook type.** blunt confession  
+**Hook.** contradiction of self · family A  
 **Hook line** (9 words, spoken as beat 1): “I started Easywurld for the least romantic reason possible.”
 
 **Loop.** why would a founder admit that, and what did it teach him?
 
 **Payoff.** beat 6 of 9 (~67%)  
 **Interrupt (the turn).** the reversal: being seen is cheap
+**Micro-hooks.** cut at 4s (laptop), new number at 8s (40M), reversal at 8s, close at 9
+**Payload owed.** A — the reversal corrected on screen: being seen is cheap, being understood is scarce
 
 ---
 

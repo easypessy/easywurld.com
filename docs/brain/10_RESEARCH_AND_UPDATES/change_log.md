@@ -457,6 +457,34 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 - `docs/renders/JAN-01-S1.mp4` re-rendered without it: 33.0 s, 2.1 MB, audio unchanged at −14.11 LUFS / −1.18 dBTP.
 - The generated state images stay on disk unused (nothing is deleted without approval); the drawn-mouth code is gone for good.
 
+## 29 December 2026 — the storytelling skill, expanded, and the missing Addendum B
+
+- **`04_SPECIALIST_SKILLS/storytelling-and-hooks.md` rewritten as v2.** The owner said six
+  hook types and five story frames was too thin. It now carries **14 frames** in three
+  groups (causal-complete, persuasion, tension) plus two variants, and **44 hooks in five
+  families**, each with a formula and an example. Every frame has a named failure mode.
+- **Evidence separated from advice.** New measured sources: quso.ai's ranking of 121,820
+  hooks by median views (social proof 232, personal reveal 210, shocking stat 209; direct
+  command and authority **last** at 177), OpusClip's usage split over 3,185,590 clips, and a
+  500-video 2026 viral sample showing what underperformed (storytime openings, setups over
+  4 s, generic curiosity, music-only hooks). The unverifiable hook percentages are listed as
+  lore, in the same place, so they cannot be quoted by accident.
+- **The library is now enforced in code.** `tools/content/story_rules.py` mirrors §2–§4 as
+  data. `build_pack_jan01.py` fails if a sheet's frame or hook is not in the library, if a
+  sheet is missing `micro_hooks` or `payload`, or if the payload does not start with the hook
+  family letter. Verified by breaking five records deliberately; all five were caught.
+- **All five January sheets re-cast:** S1 contradiction of self · S2 question trap · S3
+  specific number · S4 belief flip · S5 data drop. Each now carries its micro-hook plan and
+  its payload.
+- **Addendum B Parts 2 and 3 written** — `addendum-b-part2-engagement-and-format.md` and
+  `addendum-b-part3-design-reference.md`. Seven courses cited these parts with no document
+  behind them; that is now closed. Neither is a course, neither adds a module, and Part 3
+  defers to Course 12 and Course 02 M4 where they overlap.
+- **Still open:** Course 01 — marketing strategy has no story module (grep returns nothing);
+  four `AhaTok_personalbrandlaunch0_*.mp4` files in Dropbox cannot be read in this
+  environment (no Dropbox network access, no transcription) and their contents are therefore
+  *not* in the skill; GitHub search for hook libraries returned nothing usable.
+
 ---
 
 ## Decisions awaiting the owner
