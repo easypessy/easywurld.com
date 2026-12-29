@@ -118,6 +118,17 @@
         "text": "TEN SECONDS",
         "at_frac": 0.9
       }
+    ],
+    "poses": [
+      "neutral",
+      "neutral",
+      "point",
+      "present",
+      "present",
+      "point",
+      "present",
+      "neutral",
+      "point"
     ]
   },
   {
@@ -229,6 +240,15 @@
         "text": "SAMPLE BUILD",
         "at_frac": 0.9
       }
+    ],
+    "poses": [
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral"
     ]
   },
   {
@@ -334,6 +354,15 @@
         "text": "SAVED REPLY",
         "at_frac": 0.78
       }
+    ],
+    "poses": [
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral"
     ]
   },
   {
@@ -437,6 +466,15 @@
         "text": "9 POINTS",
         "at_frac": 0.82
       }
+    ],
+    "poses": [
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral"
     ]
   },
   {
@@ -542,6 +580,16 @@
         "text": "cards 2-5 build one line each; beat 6: phone-in-hand card plus source strip BRIGHTLOCAL · US · 2026; beat 7: five boxes, one crossed; beat 8: price card",
         "at_frac": 0.0
       }
+    ],
+    "poses": [
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral"
     ]
   }
 ]

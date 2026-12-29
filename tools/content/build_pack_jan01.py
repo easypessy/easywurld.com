@@ -33,7 +33,8 @@ DAY = dict(
 )
 
 
-def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip, rust, elements):
+def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip, rust, elements,
+        poses=None):
     return {
         "id": f"JAN-01-S{slot}",
         **DAY,
@@ -51,6 +52,7 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
         "rust_words": rust,
         "pidgin_beats": [],
         "element_plan": [{"type": t, "text": x, "at_frac": f} for t, x, f in elements],
+        "poses": poses or ["neutral"] * len(beats),
     }
 
 
@@ -89,6 +91,7 @@ PACK = [
          ("box", "6 IN 10 ON BROADBAND · NCC OCT 2026", 0.69),
          ("pill", "ATTENTION IS NOT THE PROBLEM", 0.81),
          ("pill", "TEN SECONDS", 0.90)],
+        ["neutral", "neutral", "point", "present", "present", "point", "present", "neutral", "point"],
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",
@@ -237,6 +240,8 @@ def check(records):
             problems.append(f"{r['id']}: {len(r['strip_labels'])} strip labels for {len(r['beats'])} beats")
         if len(r["rust_words"]) != len(r["beats"]):
             problems.append(f"{r['id']}: {len(r['rust_words'])} rust entries for {len(r['beats'])} beats")
+        if len(r["poses"]) != len(r["beats"]):
+            problems.append(f"{r['id']}: {len(r['poses'])} poses for {len(r['beats'])} beats")
         for b in r["beats"]:
             if len(b["text"]) > 68:
                 problems.append(f"{r['id']}: beat too long ({len(b['text'])}): {b['text']}")

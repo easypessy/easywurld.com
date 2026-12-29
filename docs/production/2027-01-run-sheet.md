@@ -15,7 +15,7 @@ from code.
 | Copy lint | **DONE** | the generator fails on: strip/beat count mismatch, beats >68 chars, banned word in any public string |
 | Narrator voice | **DONE** | **voice-00**, auditioner's pick on the real opening line, 29 Dec. `voice-03`/`voice-04` remain auto-defaults and are still not to be used. |
 | Music | **MISSING** | room-tone bed stands in at ≈−40 dBFS so gaps never hit digital zero. Still not music; one licensed track needed. |
-| Host poses | **PARTIAL** | `video/host/host-neutral.png` generated and keyed. `point` and `present` poses still to generate. |
+| Host poses | **DONE** | `host-neutral`, `host-point`, `host-present` generated and keyed; the renderer swaps per beat from the record's `poses` array. Faces differ slightly between the three generated poses — stated, not hidden. |
 | Renderer | **DONE** | `tools/video/render_prof.py` — 1080×1920, 25 fps, H.264, paper + dots + strip + rust captions + sketch builds + end card |
 | Day-1 S1 film | **RENDERED WITH VOICE** | `docs/renders/JAN-01-S1.mp4`, 23.4 s, 1.5 MB, −14.48 LUFS / −1.22 dBTP. Music still a room-tone bed. |
 | Captions/subtitles file | **MISSING** | burns are in-frame; an SRT is still needed for platforms and for muted autoplay |
@@ -92,8 +92,8 @@ is a drift risk — do not maintain both for the same day.
 1. **The narrator voice.** Nothing moves past step 5 without it. One audition, one choice,
    then every film in January uses that voice.
 2. **Music.** Can ship without it, but the spec's ducking and loudness chain assume a bed.
-3. **`point` and `present` host poses.** The neutral bust is in place; the other two are
-   generated the same way, then the renderer swaps per beat.
+3. ~~**`point` and `present` host poses.**~~ Done 29 Dec — three poses generated, keyed and
+   wired to the pack's `poses` array.
 4. **Position sentence approval.** If it changes, all five day-1 scripts change with it.
 5. **A decision on HyperFrames vs this renderer.** Do not run both for the same film.
 

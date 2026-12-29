@@ -201,10 +201,14 @@ RECORD_FILM_LEN = {}
 BEAT_STARTS = {}
 
 
-def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None):
+def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, hosts=None):
     img = base.copy()
     d = ImageDraw.Draw(img, "RGBA")
 
+    if hosts:
+        poses = record.get("poses") or []
+        which = poses[beat_i] if beat_i < len(poses) else "neutral"
+        host = hosts.get(which) or hosts.get("neutral")
     if host is not None:
         bob = 5 * math.sin(2 * math.pi * t_film / 2.2)
         img.paste(host, (-60, int(H - host.height + 150 + bob)), host)
@@ -282,12 +286,16 @@ def render(record, out_path, poster_only=False, timings=None):
     BEAT_STARTS.setdefault(record["id"], starts)
     base = paper_layer()
     card = end_card()
-    host_path = os.path.join(ROOT, "video", "host", "host-neutral.png")
-    host = load_host(host_path, 760) if os.path.exists(host_path) else None
+    hosts = {}
+    for name in ("neutral", "point", "present"):
+        hp = os.path.join(ROOT, "video", "host", f"host-{name}.png")
+        if os.path.exists(hp):
+            hosts[name] = load_host(hp, 760)
+    host = hosts.get("neutral")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     if poster_only:
-        img = build_frame(base, record, 0, 1.0, beat_len, 1.0, host)
+        img = build_frame(base, record, 0, 1.0, beat_len, 1.0, host, hosts)
         img.save(out_path.replace(".mp4", "-poster.png"))
         card.save(out_path.replace(".mp4", "-end.png"))
         return out_path.replace(".mp4", "-poster.png")
@@ -310,7 +318,7 @@ def render(record, out_path, poster_only=False, timings=None):
                 if t >= st:
                     bi = i
             nxt = starts[bi + 1] if bi + 1 < len(starts) else film_len
-            img = build_frame(base, record, bi, t - starts[bi], nxt - starts[bi], t, host)
+            img = build_frame(base, record, bi, t - starts[bi], nxt - starts[bi], t, host, hosts)
         ffmpeg.stdin.write(img.tobytes())
     ffmpeg.stdin.close()
     ffmpeg.wait()
