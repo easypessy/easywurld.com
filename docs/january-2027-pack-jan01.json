@@ -51,8 +51,22 @@
     "caption": "I did not start Easywurld to change the internet. I started it because I needed money.\n\nNo salary waiting. One laptop. Nothing else. So I went looking for the one thing people will always pay for. Customers — every single time, customers.\n\nThen I found out that getting them was never the hard part. Nigeria has about forty million small businesses (NBS/SMEDAN) and six in ten people now have broadband (NCC, October 2026). Being seen is cheap. You can buy it.\n\nBeing understood in ten seconds is what is scarce — and it is the only thing I work on.\n\nFree three-point review of your website, no call needed: easywurld.com.ng/free-review\n\nSources: NCC Industry Statistics, October 2026 · NBS/SMEDAN MSME survey\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
     "first_comment": "The part people skip: getting attention was never the problem. Keeping it past ten seconds is. Ask me where you lose people.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
-    "render_status": "not rendered — needs re-render with this copy",
+    "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+    "story": {
+      "premise": "A founder with no salary and one laptop, looking for the thing people always pay for.",
+      "turn": "Getting customers was never the hard part. Being understood in ten seconds is.",
+      "six_beats": [
+        "who: a founder starting with a laptop and nothing waiting for him",
+        "wanted: money that did not depend on a salary",
+        "obstacle: no salary, no backup, nothing else",
+        "tried: went looking for the thing people always pay for",
+        "changed: found it was customers, then found reaching them was not the bottleneck",
+        "means now: forty million businesses, six in ten online, clarity is the scarce thing"
+      ],
+      "retell_in_one_sentence": "A broke founder looked for what people always pay for, found customers, and discovered the real shortage is being understood in ten seconds.",
+      "approved": false
+    },
+    "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
       "STARTED",
       "NEEDED MONEY",
@@ -183,8 +197,22 @@
     "caption": "Read that again: “A dynamic, customer-centric solutions provider.” Now tell me what the business does.\n\nThree adjectives are not a sentence. The line never says what is sold, to whom, or what happens next, and a customer cannot say yes to something they cannot picture.\n\nThe same business, said properly: “We install solar inverters in Lekki and Ajah.” One line. Now somebody can decide.\n\nThe first bio is an invented example, on screen and in the film. Yours is real, and the three-point review is free: easywurld.com.ng/free-review\n\nNo client work is quoted anywhere in this post.\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "The test is simple: read your own bio, then ask what you sell, who for, and what happens after they send. If that takes more than one line, the customer is guessing.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
-    "render_status": "not rendered — needs re-render with this copy",
+    "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+    "story": {
+      "premise": "A business that describes itself in adjectives and cannot be pictured.",
+      "turn": "The problem is not fancy words. It is that nobody can say yes to something they cannot picture.",
+      "six_beats": [
+        "who: a business page",
+        "wanted: to sound credible",
+        "obstacle: three adjectives and no sentence",
+        "tried: called itself a dynamic, customer-centric solutions provider",
+        "changed: said it plainly, we install solar inverters in Lekki and Ajah",
+        "means now: one line, and a customer can say yes or no"
+      ],
+      "retell_in_one_sentence": "A vague bio hides what the business sells, until one plain sentence replaces it.",
+      "approved": false
+    },
+    "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
       "READ WITH ME",
       "THE BIO",
@@ -313,8 +341,22 @@
     "caption": "Your phone answered the same three questions again today: how much, do you deliver, where exactly are you.\n\nNobody is being rude. Everybody is waiting, and a queue is not a receptionist.\n\nMoniepoint's 2025 Nigerian Informal Economy Report found 38% of informal businesses earning under ₦10,000 a day — so every retyped answer is paid for out of that.\n\nWrite the answers once. Automate the repeating. Keep the judgement with a person.\n\nFree three-point review: easywurld.com.ng/free-review\n\nSource: Moniepoint, 2025 Nigerian Informal Economy Report\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "Automation is not a robot receptionist. It is the four answers you keep retyping, written down once and answered in the same minute, every time.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
-    "render_status": "not rendered — needs re-render with this copy",
+    "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+    "story": {
+      "premise": "An owner answering the same three questions all day.",
+      "turn": "That is not customer service. It is a queue, paid for out of a thin margin.",
+      "six_beats": [
+        "who: an informal business owner",
+        "wanted: to serve customers well",
+        "obstacle: the same questions, retyped all day",
+        "tried: answered every one by hand",
+        "changed: wrote the answers once and automated only the repeating",
+        "means now: judgement stays with a person, the queue goes"
+      ],
+      "retell_in_one_sentence": "An owner retyping the same answers is running a queue, not a business, until the answers are written once.",
+      "approved": false
+    },
+    "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
       "SAME QUESTION",
       "HOW MUCH",
@@ -439,8 +481,22 @@
     "caption": "If it is not written down, it did not happen.\n\nMost businesses keep the address, the hours, the prices and the promises in one person's head. That person travels, or resigns, and the business leaves with them.\n\nSo the handover is the business. Ours is nine points, public and free to read.\n\nIn BrightLocal's 2026 survey of 1,002 US adults, 74% said they only trust reviews from the last three months — which is why a document you cannot check is worth less than one you can.\n\nRead ours before you pay anybody. Including us.\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "The nine-point handover is public on purpose. If a supplier will not show you theirs before you pay, that is the answer.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
-    "render_status": "not rendered — needs re-render with this copy",
+    "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+    "story": {
+      "premise": "A business whose details live in one person's head.",
+      "turn": "The handover is not paperwork. The handover is the business.",
+      "six_beats": [
+        "who: a business with one knowledgeable person",
+        "wanted: continuity",
+        "obstacle: everything is in one head",
+        "tried: kept it there",
+        "changed: wrote the nine points down, publicly",
+        "means now: the business survives the person leaving"
+      ],
+      "retell_in_one_sentence": "If the details live in one head, the business leaves when that person does, so write the handover down.",
+      "approved": false
+    },
+    "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
       "WRITTEN DOWN",
       "ONE HEAD",
@@ -563,8 +619,22 @@
     "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nAnswer four things: what you sell, in one line; the price, or why there isn't one; what happens after they send; and where you actually work.\n\nThe path is longer than most owners think. In BrightLocal's 2026 survey of 1,002 US adults, 54% visited the business's website after reading positive reviews — up from 32% in 2019. The review earns the click. The page has to keep it.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "All nine guides, ₦5,000 each, nothing hidden: easywurld.com.ng/offers",
     "cta": "easywurld.com.ng/offers",
-    "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
-    "render_status": "not rendered — needs re-render with this copy",
+    "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+    "story": {
+      "premise": "A stranger giving ten seconds to a page.",
+      "turn": "The review earns the click. The page loses the job.",
+      "six_beats": [
+        "who: a stranger with a phone",
+        "wanted: to know what this business does",
+        "obstacle: ten seconds",
+        "tried: scanned for four answers",
+        "changed: half of them checked the website next",
+        "means now: the page decides, not the advert"
+      ],
+      "retell_in_one_sentence": "A stranger gives ten seconds and four questions, then checks the website, which is where the decision is won or lost.",
+      "approved": false
+    },
+    "render_status": "BLOCKED — awaiting owner approval of the story sheet",
     "strip_labels": [
       "TEN SECONDS",
       "FORTY MILLION",

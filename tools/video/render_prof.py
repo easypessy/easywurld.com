@@ -376,6 +376,8 @@ def main():
     ap.add_argument("--poster", action="store_true", help="write a PNG still instead of a film")
     ap.add_argument("--timings", help="timings JSON from tools/video/build_audio.py")
     ap.add_argument("--mux", help="audio file to lay under the film")
+    ap.add_argument("--force", action="store_true",
+                    help="render even though the story sheet is unapproved (technical only)")
     args = ap.parse_args()
 
     if not os.path.exists(PACK):
@@ -385,6 +387,18 @@ def main():
     if not match:
         raise SystemExit(f"{args.id} not in pack (have: {', '.join(r['id'] for r in pack)})")
     rec = match[0]
+
+    # THE GATE: a film is not drawn until the owner has approved its story sheet.
+    # `--force` exists for technical re-renders of an already-approved film, not to
+    # skip approval; it prints a warning every time it is used.
+    story = rec.get("story") or {}
+    if not story.get("approved"):
+        if not args.force:
+            raise SystemExit(
+                f"{rec['id']} is BLOCKED: its story sheet has no owner approval.\n"
+                "Show the sheet, get 'approve', set story.approved=true in "
+                "tools/content/build_pack_jan01.py, rebuild the pack, then render.")
+        print(f"WARNING  {rec['id']} story sheet is NOT approved — rendering under --force")
     out = os.path.join(OUT, f"{rec['id']}.mp4")
     timings = json.load(open(args.timings, encoding="utf-8")) if args.timings else None
     path = render(rec, out, poster_only=args.poster, timings=timings,

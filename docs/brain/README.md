@@ -37,6 +37,13 @@ Folders appear as content lands. Empty folders are not created for appearance �
 
 ## Standing rules
 
+0. **The story sheet gate.** No visuals, no voice and no render until the owner replies
+   "approve" to a one-page story sheet: premise, turning point, six beats, narration, one
+   visual per real beat, sources, and the retell-in-one-sentence check. Enforced in code —
+   records carry `story.approved`, the pack marks them BLOCKED, and `render_prof.py` refuses
+   to draw them. See `06_WORKFLOWS_AND_SOPS/story-sheet-gate.md`. The phone test (2–3 people
+   from the audience, sound on) belongs to the owner and cannot be done by Arena.
+
 1. **Prices are pointers.** `01_BUSINESS_KNOWLEDGE/pricing_and_offers.md` points at the Offers Master. It never copies a figure. One fact, one home.
 2. **Case studies require a real client and written permission.** `07_CASE_STUDIES/` stays empty of wins until it has both. An empty folder is honest; a fabricated one ends the brand.
 3. **Evaluation points at the gates.** The L1–L4 competence gates are awarded by the owner alone. `09_EVALUATION/` references them; it does not invent a parallel scoring system.

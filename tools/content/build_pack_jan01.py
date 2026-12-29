@@ -34,7 +34,7 @@ DAY = dict(
 
 
 def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip, rust, elements,
-        poses=None):
+        poses=None, premise="", turn="", six=None, retell="", approved=False):
     return {
         "id": f"JAN-01-S{slot}",
         **DAY,
@@ -46,8 +46,17 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
         "caption": caption,
         "first_comment": first_comment,
         "cta": cta,
-        "status": "rewritten 2026-12-29 v3 — story shape from Course 06 M13, video shape from Course 09 M4, awaiting owner approval",
-        "render_status": "not rendered — needs re-render with this copy",
+        "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+        # THE GATE: nothing is voiced, drawn or rendered until the owner replies "approve".
+        "story": {
+            "premise": premise,
+            "turn": turn,
+            "six_beats": six or [],
+            "retell_in_one_sentence": retell,
+            "approved": approved,
+        },
+        "render_status": ("BLOCKED — awaiting owner approval of the story sheet"
+                          if not approved else "approved — may be voiced and rendered"),
         "strip_labels": strip,
         "rust_words": rust,
         "pidgin_beats": [],
@@ -94,6 +103,16 @@ PACK = [
          ("pill", "SEEN IS CHEAP", 0.78),
          ("pill", "UNDERSTOOD IN 10 SECONDS", 0.88)],
         ["neutral", "neutral", "point", "present", "point", "present", "neutral", "neutral", "point"],
+        premise="A founder with no salary and one laptop, looking for the thing people always pay for.",
+        turn="Getting customers was never the hard part. Being understood in ten seconds is.",
+        six=["who: a founder starting with a laptop and nothing waiting for him",
+             "wanted: money that did not depend on a salary",
+             "obstacle: no salary, no backup, nothing else",
+             "tried: went looking for the thing people always pay for",
+             "changed: found it was customers, then found reaching them was not the bottleneck",
+             "means now: forty million businesses, six in ten online, clarity is the scarce thing"],
+        retell="A broke founder looked for what people always pay for, found customers, and "
+               "discovered the real shortage is being understood in ten seconds.",
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",
@@ -132,6 +151,16 @@ PACK = [
          ("box", "SOLAR INVERTERS \u00b7 LEKKI \u00b7 AJAH", 0.66),
          ("pill", "ONE LINE", 0.82)],
         ["neutral", "neutral", "present", "point", "neutral", "present", "point", "present", "point"],
+        premise="A business that describes itself in adjectives and cannot be pictured.",
+        turn="The problem is not fancy words. It is that nobody can say yes to something they "
+             "cannot picture.",
+        six=["who: a business page",
+             "wanted: to sound credible",
+             "obstacle: three adjectives and no sentence",
+             "tried: called itself a dynamic, customer-centric solutions provider",
+             "changed: said it plainly, we install solar inverters in Lekki and Ajah",
+             "means now: one line, and a customer can say yes or no"],
+        retell="A vague bio hides what the business sells, until one plain sentence replaces it.",
     ),
     rec(
         3, "13:00", "THE AI & AUTOMATION DESK",
@@ -168,6 +197,16 @@ PACK = [
          ("pill", "WRITE IT ONCE", 0.66),
          ("pill", "KEEP THE JUDGEMENT", 0.84)],
         ["neutral", "present", "neutral", "point", "neutral", "present", "point", "present", "point"],
+        premise="An owner answering the same three questions all day.",
+        turn="That is not customer service. It is a queue, paid for out of a thin margin.",
+        six=["who: an informal business owner",
+             "wanted: to serve customers well",
+             "obstacle: the same questions, retyped all day",
+             "tried: answered every one by hand",
+             "changed: wrote the answers once and automated only the repeating",
+             "means now: judgement stays with a person, the queue goes"],
+        retell="An owner retyping the same answers is running a queue, not a business, until "
+               "the answers are written once.",
     ),
     rec(
         4, "16:30", "THE DOCUMENTATION DESK",
@@ -204,6 +243,16 @@ PACK = [
          ("box", "BRIGHTLOCAL \u00b7 US \u00b7 2026 \u00b7 74%", 0.70),
          ("pill", "INCLUDING US", 0.88)],
         ["neutral", "neutral", "point", "present", "point", "present", "neutral", "point", "neutral"],
+        premise="A business whose details live in one person's head.",
+        turn="The handover is not paperwork. The handover is the business.",
+        six=["who: a business with one knowledgeable person",
+             "wanted: continuity",
+             "obstacle: everything is in one head",
+             "tried: kept it there",
+             "changed: wrote the nine points down, publicly",
+             "means now: the business survives the person leaving"],
+        retell="If the details live in one head, the business leaves when that person does, so "
+               "write the handover down.",
     ),
     rec(
         5, "20:00", "THE COMMERCIAL CAROUSEL",
@@ -239,6 +288,16 @@ PACK = [
          ("box", "BRIGHTLOCAL \u00b7 US \u00b7 2026 \u00b7 54%", 0.78),
          ("pill", "5,000 NAIRA EACH", 0.90)],
         ["neutral", "neutral", "present", "point", "present", "point", "present", "neutral", "point"],
+        premise="A stranger giving ten seconds to a page.",
+        turn="The review earns the click. The page loses the job.",
+        six=["who: a stranger with a phone",
+             "wanted: to know what this business does",
+             "obstacle: ten seconds",
+             "tried: scanned for four answers",
+             "changed: half of them checked the website next",
+             "means now: the page decides, not the advert"],
+        retell="A stranger gives ten seconds and four questions, then checks the website, which "
+               "is where the decision is won or lost.",
     ),
 ]
 
