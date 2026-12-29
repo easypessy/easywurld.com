@@ -1,0 +1,533 @@
+[
+  {
+    "id": "JAN-01-S1",
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "day": 1,
+    "phase": "W1 Recognition",
+    "day_theme": "Your business is communicating, but is anyone understanding?",
+    "slot": 1,
+    "time_wat": "07:30",
+    "segment": "THE STORY",
+    "hook": "I started Easywurld because I needed money.",
+    "beats": [
+      {
+        "text": "I started Easywurld because I needed money.",
+        "pidgin": false
+      },
+      {
+        "text": "No salary waiting. No backup.",
+        "pidgin": false
+      },
+      {
+        "text": "One laptop.",
+        "pidgin": false
+      },
+      {
+        "text": "It was not a vision. It was a need.",
+        "pidgin": false
+      },
+      {
+        "text": "So I went looking for what businesses pay for.",
+        "pidgin": false
+      },
+      {
+        "text": "Every time, the same answer: customers.",
+        "pidgin": false
+      },
+      {
+        "text": "And customers come from two places.",
+        "pidgin": false
+      },
+      {
+        "text": "That is the honest start.",
+        "pidgin": false
+      }
+    ],
+    "caption": "I started Easywurld because I needed money.\n\nNo salary waiting. No backup. One laptop.\n\nIt was not a vision. It was a need. So I went looking for what businesses actually pay for — and the answer was the same every time: customers, and the two things that bring them, marketing and sales.\n\nThat is the honest start. Whether it became something bigger is the rest of this week.\n\nFree three-point review of your website, no call needed: easywurld.com.ng/free-review\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
+    "first_comment": "Money first, mission second. I will keep telling it in that order.",
+    "cta": "easywurld.com.ng/free-review",
+    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "render_status": "not rendered — needs re-render with this copy",
+    "strip_labels": [
+      "STARTED",
+      "NO SALARY",
+      "ONE LAPTOP",
+      "NOT A VISION",
+      "WENT LOOKING",
+      "SAME ANSWER",
+      "MARKETING SALES",
+      "HONEST START"
+    ],
+    "rust_words": [
+      [
+        "easywurld",
+        "money"
+      ],
+      [
+        "salary",
+        "backup"
+      ],
+      [
+        "one laptop"
+      ],
+      [
+        "vision",
+        "need"
+      ],
+      [
+        "businesses",
+        "pay"
+      ],
+      [
+        "customers"
+      ],
+      [
+        "two places"
+      ],
+      [
+        "honest"
+      ]
+    ],
+    "pidgin_beats": [],
+    "element_plan": [
+      {
+        "type": "choreographed",
+        "text": "beat 2: dashed rust box struck through; beat 3: laptop sketch; beat 4: vision/need columns, need ticked; beat 5: magnifier; beat 6: black pill CUSTOMERS; beat 7: MARKETING -> SALES boxes; beat 8: rust rule",
+        "at_frac": 0.0
+      }
+    ]
+  },
+  {
+    "id": "JAN-01-S2",
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "day": 1,
+    "phase": "W1 Recognition",
+    "day_theme": "Your business is communicating, but is anyone understanding?",
+    "slot": 2,
+    "time_wat": "10:00",
+    "segment": "THE BUSINESS TEARDOWN",
+    "hook": "Rewriting a fictional business bio that says everything except what the business does.",
+    "beats": [
+      {
+        "text": "Read this bio. Then tell me what the business does.",
+        "pidgin": false
+      },
+      {
+        "text": "\"A dynamic, customer-centric solutions provider.\"",
+        "pidgin": false
+      },
+      {
+        "text": "Three adjectives. No sentence.",
+        "pidgin": false
+      },
+      {
+        "text": "What do you sell? Who for? What happens next?",
+        "pidgin": false
+      },
+      {
+        "text": "So: \"We install solar inverters in Lekki and Ajah.\"",
+        "pidgin": false
+      },
+      {
+        "text": "One line. Now somebody can decide.",
+        "pidgin": false
+      },
+      {
+        "text": "Fictional business. Labelled on screen.",
+        "pidgin": false
+      }
+    ],
+    "caption": "Read a bio like this one and you still cannot say what the business does.\n\n\"A dynamic, customer-centric solutions provider.\" Three adjectives, no sentence.\n\nThree questions do the work: what do you sell, who is it for, what happens next. Answer them in that order and the paragraph collapses into one line — \"We install solar inverters in Lekki and Ajah.\"\n\nFictional business, labelled on screen. No client named, no result claimed.\n\nFree three-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "The three questions, in order: what · who · next. That order is the whole fix.",
+    "cta": "easywurld.com.ng/free-review",
+    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "render_status": "not rendered — needs re-render with this copy",
+    "strip_labels": [
+      "READ THIS BIO",
+      "DYNAMIC",
+      "NO SENTENCE",
+      "WHAT WHO NEXT",
+      "REWRITE",
+      "NOW DECIDE",
+      "FICTIONAL"
+    ],
+    "rust_words": [
+      [
+        "bio"
+      ],
+      [
+        "dynamic",
+        "solutions"
+      ],
+      [
+        "three adjectives"
+      ],
+      [
+        "sell",
+        "who",
+        "next"
+      ],
+      [
+        "solar",
+        "lekki"
+      ],
+      [
+        "decide"
+      ],
+      [
+        "fictional"
+      ]
+    ],
+    "pidgin_beats": [],
+    "element_plan": [
+      {
+        "type": "box",
+        "text": "FICTIONAL BUSINESS",
+        "at_frac": 0.0
+      },
+      {
+        "type": "pill",
+        "text": "DYNAMIC · CUSTOMER-CENTRIC · SOLUTIONS",
+        "at_frac": 0.18
+      },
+      {
+        "type": "box",
+        "text": "WHAT / WHO / NEXT",
+        "at_frac": 0.52
+      },
+      {
+        "type": "pill",
+        "text": "ONE LINE",
+        "at_frac": 0.78
+      },
+      {
+        "type": "box",
+        "text": "SAMPLE BUILD",
+        "at_frac": 0.9
+      }
+    ]
+  },
+  {
+    "id": "JAN-01-S3",
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "day": 1,
+    "phase": "W1 Recognition",
+    "day_theme": "Your business is communicating, but is anyone understanding?",
+    "slot": 3,
+    "time_wat": "13:00",
+    "segment": "THE AI & AUTOMATION DESK",
+    "hook": "Why an automated receptionist still needs clear business information.",
+    "beats": [
+      {
+        "text": "Your phone answers the same question all day.",
+        "pidgin": false
+      },
+      {
+        "text": "What is the price? Do you deliver? Where are you?",
+        "pidgin": false
+      },
+      {
+        "text": "That is not a receptionist. That is a queue.",
+        "pidgin": false
+      },
+      {
+        "text": "Write the answer once. Save it.",
+        "pidgin": false
+      },
+      {
+        "text": "Send it in one tap.",
+        "pidgin": false
+      },
+      {
+        "text": "The repeating part can be automated.",
+        "pidgin": false
+      },
+      {
+        "text": "The judgement stays with a person.",
+        "pidgin": false
+      },
+      {
+        "text": "One hour to set up. It stays set up.",
+        "pidgin": false
+      }
+    ],
+    "caption": "Every business answers the same five questions all day. Price. Delivery. Location. Opening hours. Do you take small jobs.\n\nAnswering them by hand is not service. It is a queue.\n\nWrite each answer once, save it, send it in one tap. The repeating part can be automated. The judgement stays with a person — the odd request, the discount, the complaint.\n\nOne hour to set up. It stays set up.\n\nFree three-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "Write the five answers down first. Automating a bad answer just makes the queue faster.",
+    "cta": "easywurld.com.ng/free-review",
+    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "render_status": "not rendered — needs re-render with this copy",
+    "strip_labels": [
+      "SAME QUESTION",
+      "ALL DAY",
+      "PRICE WHERE",
+      "NOT SERVICE",
+      "A QUEUE",
+      "WRITE ONCE",
+      "ONE TAP",
+      "A PERSON DECIDES"
+    ],
+    "rust_words": [
+      [
+        "same question"
+      ],
+      [
+        "price",
+        "deliver",
+        "where"
+      ],
+      [
+        "queue"
+      ],
+      [
+        "once"
+      ],
+      [
+        "one tap"
+      ],
+      [
+        "automated"
+      ],
+      [
+        "judgement",
+        "person"
+      ],
+      [
+        "one hour"
+      ]
+    ],
+    "pidgin_beats": [],
+    "element_plan": [
+      {
+        "type": "box",
+        "text": "THE AUTOMATION DESK",
+        "at_frac": 0.0
+      },
+      {
+        "type": "box",
+        "text": "SAVED REPLY",
+        "at_frac": 0.45
+      },
+      {
+        "type": "pill",
+        "text": "THE QUEUE",
+        "at_frac": 0.25
+      },
+      {
+        "type": "pill",
+        "text": "ONE TAP",
+        "at_frac": 0.62
+      }
+    ]
+  },
+  {
+    "id": "JAN-01-S4",
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "day": 1,
+    "phase": "W1 Recognition",
+    "day_theme": "Your business is communicating, but is anyone understanding?",
+    "slot": 4,
+    "time_wat": "16:30",
+    "segment": "THE DOCUMENTATION DESK",
+    "hook": "How to organize your business information into a professional company profile.",
+    "beats": [
+      {
+        "text": "If it is not written, it did not happen.",
+        "pidgin": false
+      },
+      {
+        "text": "Most businesses keep their details in one person's head.",
+        "pidgin": false
+      },
+      {
+        "text": "That person travels. The details go with them.",
+        "pidgin": false
+      },
+      {
+        "text": "Address. Hours. Prices. What you do not do.",
+        "pidgin": false
+      },
+      {
+        "text": "One page. Changed the day it changes.",
+        "pidgin": false
+      },
+      {
+        "text": "Our nine-point handover is public.",
+        "pidgin": false
+      },
+      {
+        "text": "Read it before you pay anyone. Including us.",
+        "pidgin": false
+      }
+    ],
+    "caption": "If it is not written, it did not happen.\n\nMost Lagos businesses carry their address, hours, prices and boundaries in one person's head. When that person travels, the business cannot answer a stranger.\n\nFour facts on one page, changed the day they change, will outlast any memory in the building.\n\nOur nine-point handover is public. Read it before you pay anyone, including us: easywurld.com.ng/handover\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "The nine points, in writing, before money moves: easywurld.com.ng/handover",
+    "cta": "easywurld.com.ng/handover",
+    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "render_status": "not rendered — needs re-render with this copy",
+    "strip_labels": [
+      "NOT WRITTEN",
+      "ONE HEAD",
+      "GOES WITH THEM",
+      "FOUR FACTS",
+      "ONE PAGE",
+      "NINE POINTS",
+      "BEFORE YOU PAY"
+    ],
+    "rust_words": [
+      [
+        "written"
+      ],
+      [
+        "one person's head"
+      ],
+      [
+        "travels"
+      ],
+      [
+        "address",
+        "hours"
+      ],
+      [
+        "one page"
+      ],
+      [
+        "nine-point"
+      ],
+      [
+        "including us"
+      ]
+    ],
+    "pidgin_beats": [],
+    "element_plan": [
+      {
+        "type": "box",
+        "text": "THE DOCUMENTATION DESK",
+        "at_frac": 0.0
+      },
+      {
+        "type": "box",
+        "text": "ADDRESS · HOURS · PRICES · BOUNDARIES",
+        "at_frac": 0.45
+      },
+      {
+        "type": "pill",
+        "text": "9 POINTS",
+        "at_frac": 0.72
+      },
+      {
+        "type": "choreographed",
+        "text": "beat 3: head sketch slides off frame and the box empties; beat 5: date stamp on the page",
+        "at_frac": 0.0
+      }
+    ]
+  },
+  {
+    "id": "JAN-01-S5",
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "day": 1,
+    "phase": "W1 Recognition",
+    "day_theme": "Your business is communicating, but is anyone understanding?",
+    "slot": 5,
+    "time_wat": "20:00",
+    "segment": "THE COMMERCIAL CAROUSEL",
+    "hook": "Is your business difficult to understand? Let's identify the communication gaps.",
+    "beats": [
+      {
+        "text": "Ten seconds. That is all a stranger gives you.",
+        "pidgin": false
+      },
+      {
+        "text": "One. What you sell, in one line.",
+        "pidgin": false
+      },
+      {
+        "text": "Two. The price. Or why there isn't one.",
+        "pidgin": false
+      },
+      {
+        "text": "Three. Where you actually work.",
+        "pidgin": false
+      },
+      {
+        "text": "Four. What happens after they send.",
+        "pidgin": false
+      },
+      {
+        "text": "Five. Who you are not for.",
+        "pidgin": false
+      },
+      {
+        "text": "Most pages answer one of the five.",
+        "pidgin": false
+      },
+      {
+        "text": "The January guides take one gap each. Five thousand naira.",
+        "pidgin": false
+      }
+    ],
+    "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nFive things they check in that time: what you sell, what it costs, where you work, what happens after they send, and who you are not for.\n\nMost pages answer one of the five.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "first_comment": "All nine guides, ₦5,000 each, nothing hidden: easywurld.com.ng/offers",
+    "cta": "easywurld.com.ng/offers",
+    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "render_status": "not rendered — needs re-render with this copy",
+    "strip_labels": [
+      "TEN SECONDS",
+      "WHAT YOU SELL",
+      "THE PRICE",
+      "WHERE",
+      "AFTER SEND",
+      "NOT FOR",
+      "FIVE GAPS",
+      "FIVE THOUSAND"
+    ],
+    "rust_words": [
+      [
+        "ten seconds"
+      ],
+      [
+        "one line"
+      ],
+      [
+        "price"
+      ],
+      [
+        "where"
+      ],
+      [
+        "after"
+      ],
+      [
+        "not for"
+      ],
+      [
+        "one of the five"
+      ],
+      [
+        "5,000"
+      ]
+    ],
+    "pidgin_beats": [],
+    "element_plan": [
+      {
+        "type": "box",
+        "text": "CARD 1 — TEN SECONDS",
+        "at_frac": 0.0
+      },
+      {
+        "type": "box",
+        "text": "CARD 6 — THE OFFER",
+        "at_frac": 0.85
+      },
+      {
+        "type": "choreographed",
+        "text": "cards 2-6 build one line each; beat 7 shows five boxes with one ticked; beat 8 shows the price card",
+        "at_frac": 0.0
+      }
+    ]
+  }
+]

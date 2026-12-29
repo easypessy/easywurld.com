@@ -11,6 +11,14 @@ never has to think of something at 07:25.
 > §2b of the calendar still shows 08:00 / 12:30 / 15:00 / 18:00 / 20:00 from the older `fb-scheduler`.
 > One of the two has to be deleted. It is open item 1 in §8.
 
+> **Authority, settled 28 December 2026.** `INDEX-content-pack.json` in Drive is the
+> schedule: it fixes the IDs, the segments and the day themes. Where this file and the
+> index disagree, **the index wins.** The known clash is day 1 — this file puts "No
+> January sale" at 07:30, the index puts the founder story there. The index is being
+> written out in professor copy day by day; see
+> [docs/january-2027-professor-jan01.md](january-2027-professor-jan01.md). Everything
+> here should be read as the research layer under the index, not as a rival plan.
+
 ---
 
 ## 1. What changed in the research

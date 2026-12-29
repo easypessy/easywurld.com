@@ -374,6 +374,19 @@ Approved from the Drive PDF, then built. **`npm run build` clean · `tsc --noEmi
 
 ---
 
+## 28 December 2026 — January posts restarted in professor style, on the index
+
+- `docs/january-2027-professor-jan01.md` and `docs/january-2027-pack-jan01.json` written — **JAN-01-S1 to S5**, the five slots of Friday 1 January, rewritten from scratch.
+  **Why:** the index's copy was template filler. Beats 2–5 of every slot restated the hook in longer words ("Here is the teardown: take this apart, line by line…"), and every slot carried the internal note *"This sits inside today's theme…"* as a spoken line. Neither is something a person says out loud, and five posts a day compounded it.
+  - **The banned word was on screen.** Slot 3's build card read "The Ai & Automation Desk" and a beat read "AI drafts and checks". Public copy never says it (rule 5). The desk stays, the word goes: on-screen card is **THE AUTOMATION DESK**, and no line, caption, strip label or build card contains it.
+  - **Index fields untouched:** IDs, dates, 07:30/10:00/13:00/16:30/20:00, segments, phase, day theme and CTA per slot come from `INDEX-content-pack.json` unchanged. Only copy inside each record is new.
+  - **Beats are now 5–9 words each** (longest 58 characters) so they set as professor captions rather than walls, with rust words picked per beat and a build plan each.
+  - `docs/january-2027-topics-5x.md` carries a new authority note: **the index wins** where the two disagree. The day-1 clash ("No January sale" vs the founder story) is recorded, not quietly edited away.
+- **Not done, and not claimed:** nothing here is rendered. `render_prof.py` lives in the Drive zips, so the four dicts it reads are supplied in the JSON for the render step.
+- **Owner decision needed:** whether the segment name "THE AI & AUTOMATION DESK" survives internally, and whether the other 30 days keep the index's "This sits inside today's theme" shape or get the same rewrite.
+
+---
+
 ## Decisions awaiting the owner
 
 | #   | Decision                                                                              | Blocks                             |
