@@ -33,10 +33,10 @@
 
 **Loop.** why would a founder admit that, and what did it teach him?
 
-**Payoff at.** beat 6 of 9 (~67%)  
-**Interrupt (the turn).** the reversal: being seen is cheap
+**Payoff at.** beat 9 of 9 (~83%) — “being understood in ten seconds is scarce”  
+**Interrupt (the turn).** beat 6 of 9 (~50%) — “getting them was never the hard part”
 
-**Micro-hooks.** cut at 4s (laptop), new number at 8s (40M), reversal at 8s, close at 9
+**Micro-hooks.** cut at 4.7s (the laptop), customers at 11.4s, the two numbers at 18.5s, reversal at 22.7s, payoff at 25.3s
 
 **Payload owed.** A: the reversal corrected — being seen is cheap, being understood is scarce
 
@@ -88,6 +88,7 @@ So the source is on screen, not only in the caption: NBS/SMEDAN and NCC October 
 | Caption band | y = 300 px — **open conflict with Course 12 M8**, see reason 3 |
 | Honesty label | “Illustrated scenes. Real story.” held on screen |
 | Host assets | `host-neutral`, `host-point`, `host-present` in use. `host-*-m{1,2}` and `gen-strip-*` are unused, awaiting your approval to delete |
+| Reading guide | `docs/production/story-sheets/JAN-01-S1-nine-beats.md` — why nine, what each beat does |
 | Destination | Google Drive folder `1pQkQ7hUXOfYrvd_V9aROG9Ba2RCywkfp` — only after approval |
 | Distribution | **None.** No upload, no scheduling, no link to anyone |
 
@@ -95,7 +96,7 @@ So the source is on screen, not only in the caption: NBS/SMEDAN and NCC October 
 
 ## 6. Checks against the ten
 
-1 visual per beat — **pass** (9/9) · only what the founder did — **pass** · retold in one sentence — **pass** · hook is beat 1, 9 words, works muted — **pass** · frame matches length — **pass** · loop in first third, payoff beat 6, stops after it — **pass** · payload matches family A — **pass** · something new every 6–8 s — **pass** (`cut at 4s (laptop), new number at 8s (40M), reversal at 8s, close at 9`) · numbers labelled and local — **pass, on screen** · failures listed rather than hidden — **this section.**
+1 visual per beat — **pass** (9/9) · only what the founder did — **pass** · retold in one sentence — **pass** · hook is beat 1, 9 words, works muted — **pass** · frame matches length — **pass** · loop planted at beat 1, closed at beat 9 (83%), film stops after it — **pass** · payload matches family A — **pass** · something new every 6–8 s — **pass** (cuts at 4.7, 11.4, 18.5, 22.7, 25.3 s) · numbers labelled and local — **pass, on screen** · failures listed rather than hidden — **this section.**
 
 **Still failing:** no retention data of our own; the founder is the only witness except beat 7's two figures; the phone test is not done; the caption-band question is open.
 

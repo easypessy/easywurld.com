@@ -69,9 +69,9 @@
       "hook_type": "contradiction of self",
       "hook_line": "I started Easywurld for the least romantic reason possible.",
       "loop": "why would a founder admit that, and what did it teach him?",
-      "payoff_at": "beat 6 of 9 (~67%)",
-      "interrupt": "the reversal: being seen is cheap",
-      "micro_hooks": "cut at 4s (laptop), new number at 8s (40M), reversal at 8s, close at 9",
+      "payoff_at": "beat 9 of 9 (~83%) — 'being understood in ten seconds is scarce'",
+      "interrupt": "beat 6 of 9 (~50%) — 'getting them was never the hard part'",
+      "micro_hooks": "cut at 4.7s (the laptop), customers at 11.4s, the two numbers at 18.5s, reversal at 22.7s, payoff at 25.3s",
       "payload": "A: the reversal corrected — being seen is cheap, being understood is scarce"
     },
     "render_status": "BLOCKED — awaiting owner approval of the story sheet",

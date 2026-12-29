@@ -122,3 +122,7 @@ docs/renders/sfx/
 docs/renders/*-voice.wav
 docs/renders/*-music.wav
 docs/renders/*-premix.wav
+
+# python build artefacts — never tracked
+__pycache__/
+*.pyc
