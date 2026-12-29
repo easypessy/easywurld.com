@@ -33,11 +33,6 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-if _HERE not in sys.path:
-    sys.path.insert(0, _HERE)
-import mouth  # noqa: E402  (local helper: mouth shapes + voice envelope)
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 FONTS = os.path.join(ROOT, "tools", "render", "fonts")
@@ -117,7 +112,7 @@ def load_host(path, height=None):
             elif r > 236 and g > 236 and b > 236:
                 px[x, y] = (r, g, b, int(255 * (244 - lum) / 8))
     if not height:
-        return img          # mouth is drawn in source coordinates, before scaling
+        return img          # unscaled (used when no height is given)
     ratio = height / img.height
     return img.resize((int(img.width * ratio), height), Image.LANCZOS)
 
@@ -239,7 +234,6 @@ def ease_out(t):
 
 RECORD_FILM_LEN = {}
 BEAT_STARTS = {}
-MOUTH_ENV = []          # openness per rendered frame, from the finished mix
 
 
 def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, hosts=None):
@@ -249,15 +243,7 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
     if hosts:
         poses = record.get("poses") or []
         which = poses[beat_i] if beat_i < len(poses) else "neutral"
-        seq = hosts.get(which) or hosts.get("neutral")
-        if isinstance(seq, list):   # lip sync: pick the mouth level for this frame
-            fi = int(round(t_film * FPS))
-            level = 0
-            if MOUTH_ENV and fi < len(MOUTH_ENV):
-                level = mouth.level_index(MOUTH_ENV[fi])
-            host = seq[level]
-        else:
-            host = seq
+        host = hosts.get(which) or hosts.get("neutral")
     if host is not None:
         bob = 5 * math.sin(2 * math.pi * t_film / 2.2)
         img.paste(host, (-60, int(H - host.height + 150 + bob)), host)
@@ -341,26 +327,21 @@ def render(record, out_path, poster_only=False, timings=None, audio=None):
     card = end_card()
     hosts = {}
     for name in ("neutral", "point", "present"):
-        # three generated mouth states per pose (build_host_strips.py), never a drawn lip
-        seq = mouth.states(name, 760)
-        if not seq:
-            hp = os.path.join(ROOT, "video", "host", f"host-{name}.png")
+        # one still per pose. Lip sync was removed on the owner's instruction:
+        # the host holds the beat, the caption and the builds carry the motion.
+        for candidate in (f"host-{name}-m0.png", f"host-{name}.png"):
+            hp = os.path.join(ROOT, "video", "host", candidate)
             if os.path.exists(hp):
-                seq = [load_host(hp, 760)]
-        if seq:
-            hosts[name] = seq
+                hosts[name] = load_host(hp, 760)
+                break
     host = hosts.get("neutral")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     if poster_only:
-        img = build_frame(base, record, 0, 1.0, beat_len, 1.0, host, hosts)  # mouth closed: MOUTH_ENV empty
+        img = build_frame(base, record, 0, 1.0, beat_len, 1.0, host, hosts)
         img.save(out_path.replace(".mp4", "-poster.png"))
         card.save(out_path.replace(".mp4", "-end.png"))
         return out_path.replace(".mp4", "-poster.png")
-
-    if audio:
-        MOUTH_ENV[:] = mouth.envelope(audio, FPS)
-        print(f"lip sync  {len(MOUTH_ENV)} frames from {os.path.basename(audio)}")
 
     ffmpeg = subprocess.Popen([
         ffmpeg_bin(), "-y", "-loglevel", "error",

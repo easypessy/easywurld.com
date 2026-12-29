@@ -18,7 +18,7 @@ from code.
 | Host poses | **DONE** | `host-neutral`, `host-point`, `host-present` generated and keyed; the renderer swaps per beat from the record's `poses` array. Faces differ slightly between the three generated poses — stated, not hidden. |
 | Renderer | **DONE** | `tools/video/render_prof.py` — 1080×1920, 25 fps, H.264, paper + dots + strip + rust captions + sketch builds + end card |
 | Day-1 S1 film | **RENDERED, SOUND + MOTION + LIP SYNC** | `docs/renders/JAN-01-S1.mp4`, **33.0 s**, 2.2 MB, −14.11 LUFS / −1.18 dBTP. Male voice-01, classical bed, SFX, animated builds, talking host. |
-| Lip sync | **DONE** | generated mouth states (3 per pose, from one character strip), head-anchored, driven by the mix's envelope. 827 frames. See `film-sound-and-motion-2027-01.md` §3a. |
+| Lip sync | **REMOVED** (owner, 29 Dec) | not used in any film. The host holds the beat; pose swaps per beat, captions and builds carry the motion. Code (`tools/video/mouth.py`) deleted, renderer unwired. |
 | Sound effects | **DONE** | pencil tick per beat, whoosh on open and close, generated in code (no licence). See `film-sound-and-motion-2027-01.md`. |
 | Animation | **DONE** | word-by-word captions, drawn borders, popping pills; verified frame by frame. |
 | Captions/subtitles file | **MISSING** | burns are in-frame; an SRT is still needed for platforms and for muted autoplay |

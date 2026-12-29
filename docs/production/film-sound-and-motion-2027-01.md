@@ -81,33 +81,19 @@ settling by the time the voice reaches the line it illustrates. Motion leads, vo
 
 ---
 
-## 3a. Lip sync — generated, not drawn
+## 3a. Lip sync — removed
 
-The host's mouth is **AI-generated artwork**, not a shape drawn over the portrait.
+**Removed on the owner's instruction, 29 December 2026.** No film uses a moving mouth.
 
-**How the states are made.** Each pose is generated **once, as a strip of three copies**
-of the same character in a single image — mouth closed, part-open, wide — on white, with
-gaps between them. Generating the three states *together* is the whole trick: the model
-holds the face identical inside one drawing. Generating them separately re-draws the head
-every time (measured: 1 % scale drift, fuller lips, different beard edge), and swapping
-those would morph him frame to frame.
+The host holds the beat. Motion comes from the pose swap (three whole illustrations), the
+caption landing word by word, the sketch borders drawing on and the pills popping. The
+mouth stays closed.
 
-`tools/video/build_host_strips.py` then cuts the strip into three states and aligns each to
-the closed one, anchored on the **head box**, not on the whole panel. Whole-panel matching
-left 2–6 px of lateral drift, which is invisible in a still and reads as a twitch at 25 fps.
-After head-anchored alignment all three states share one head box exactly.
-
-**How it is driven** (`tools/video/mouth.py`): the finished mix is decoded to mono PCM and
-measured in windows exactly one frame long (40 ms at 25 fps), so frame *N* sees the sound at
-frame *N*. Each window becomes an RMS level between a gate at **−30 dB** (below it is the
-piano bed, so the mouth closes in pauses) and **−10 dB** (wide open). Three states, no
-interpolation, no morph.
-
-**Asset set:** `video/host/host-{neutral,point,present}-m{0,1,2}.png` — nine images, three
-poses × three mouths, one character. Old single-state portraits remain as the fallback if a
-strip is missing.
-
-Measured on S1: **827 frames** driven, silent frames closed, all three states in use.
+For the record, what was tried and why it is gone: a drawn aperture looked like a lip
+pasted on; separately generated mouth states re-drew the head every time (1 % scale drift,
+different beard); three states generated in one strip aligned correctly but the effect was
+not wanted. `tools/video/mouth.py` is deleted and the renderer no longer reads the mix's
+envelope. The nine state images remain on disk, unused, and can be deleted on request.
 
 ## 4. What is still not in the film
 

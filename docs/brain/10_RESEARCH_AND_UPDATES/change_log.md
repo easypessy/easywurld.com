@@ -451,6 +451,12 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 - **Evidence kept honest:** the BrightLocal figures are spoken as "in a US survey", not as Nigerian rates, per register limit L-3. The teardown's bad bio is labelled invented on screen and in the film.
 - `docs/renders/JAN-01-S1.mp4` re-rendered with generated lip sync.
 
+## 29 December 2026 — lip sync removed
+
+- On the owner's instruction, **no film uses a moving mouth**. `tools/video/mouth.py` is deleted, the renderer no longer reads the mix envelope, and each pose is one still again. The host holds the beat; the caption, the pose swap and the builds carry the motion.
+- `docs/renders/JAN-01-S1.mp4` re-rendered without it: 33.0 s, 2.1 MB, audio unchanged at −14.11 LUFS / −1.18 dBTP.
+- The generated state images stay on disk unused (nothing is deleted without approval); the drawn-mouth code is gone for good.
+
 ---
 
 ## Decisions awaiting the owner
