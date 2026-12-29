@@ -54,7 +54,8 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
         "caption": caption,
         "first_comment": first_comment,
         "cta": cta,
-        "status": "story sheet issued 2026-12-29 — Course 06 M13 shape, Course 09 M4 video shape",
+        "status": ("story sheet issued 2026-12-29 — framework approved WITH CONDITIONS 29 Dec; "
+                   "content not approved"),
         # THE GATE: nothing is voiced, drawn or rendered until the owner replies "approve".
         "story": {
             "premise": premise,

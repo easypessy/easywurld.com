@@ -15,9 +15,10 @@ M4 (video beats). This file is the working page those modules are applied from.
 **What was missing, and is still missing elsewhere.** Six courses cite *Addendum B —
 Storytelling, Engagement and Design*, approved 26 December 2026. Part 1 of it is this file.
 Parts 2 (engagement and format) and 3 (design reference) are now written alongside it in
-`02_ACADEMY_CURRICULUM/`. Course 01 — marketing strategy still contains no story module
-(grep: no mention of story, narrative or hook), and writing into an approved course is the
-owner's call, not mine.
+`02_ACADEMY_CURRICULUM/`. **Course 01 M15 — Story as a strategic decision** was added on the
+owner's instruction (29 December 2026) and is the strategic layer above this file: it decides
+*which* story is allowed, from research, pain, positioning and awareness level. This file
+supplies the frames and hooks that M15 names; the execution stays in Courses 06 and 09.
 
 **Sources:** Dropbox was searched first (§9 says exactly what is and is not readable there),
 then GitHub, then outside research. §8 splits what is **measured** from what is **industry
@@ -400,4 +401,4 @@ is not in the library (`tools/content/story_rules.py`).
   returned no results with stars or a method. Nothing was lifted from GitHub, and nothing is
   claimed to have been.
 - **Addendum B Parts 2 and 3** were cited by seven courses with no source document. They are
-  now written next to this file. Course 01 still has no story module.
+  now written next to this file. Course 01 M15 covers the strategic layer above this one.

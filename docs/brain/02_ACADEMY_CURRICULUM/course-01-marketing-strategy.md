@@ -1,11 +1,11 @@
 # Course 01 — Marketing Strategy
 
 **Name:** Course 01 — Marketing Strategy
-**Version:** EW-C01-1226-A
+**Version:** EW-C01-1229-B (M15 added)
 **Date:** 26 December 2026
 **Owner:** Shocker
-**Status:** DRAFT — fourteen modules written, not approved
-**Depends on:** Core A · Offers Master · Addendum A · Course 03 · Course 06 · Customer Pain Intelligence Engine
+**Status:** DRAFT — fifteen modules written, not approved. M15 added 29 December 2026 on the owner's instruction, pending his review.
+**Depends on:** Core A · Offers Master · Addendum A · **Addendum B Part 1 (frames and hooks)** · Course 03 · Course 06 · Customer Pain Intelligence Engine
 **Prerequisites:** None. This is the first course; every other course assumes it.
 **Type:** Service. The one that decides what the others are for.
 **Stage:** 1–2 (Academy M01–M05), extended by Stage 3 (M15, M17) and Stage 4 (M19)
@@ -15,7 +15,7 @@
 
 ## How this course works
 
-Fourteen modules. A strategy is not a document — it is a set of choices about who to serve, what to say, where to appear and what to stop doing. If a strategy does not tell the business what to **stop**, it is a wish list.
+Fifteen modules. A strategy is not a document — it is a set of choices about who to serve, what to say, where to appear and what to stop doing. If a strategy does not tell the business what to **stop**, it is a wish list.
 
 **Three refusals, stated at the top:**
 
@@ -470,18 +470,139 @@ Fourteen modules. A strategy is not a document — it is a set of choices about 
 
 ---
 
+## M15 — Story as a strategic decision
+
+**Purpose.** Decide *which* story a business is allowed to tell, before anyone writes a word
+of it. Story is chosen here; it is executed in Course 06 (copy) and Course 09 (film). This
+module owns the decision, not the craft.
+
+**Where this sits, and what it does not do.** Course 06 M4 teaches the headline, M13 the
+six-line story; Course 05 M6 teaches hooks and captions; Course 03 M5 the page headline;
+Part 1 of Addendum B holds the 14 frames and 44 hooks. **None of that is repeated here.** M15
+takes the strategy questions already answered in M2, M5 and M6 and turns them into one page
+that those courses can execute against, and nothing more.
+
+**Knowledge.** A story is not a creative choice made by a writer; it is the last stage of a
+strategic chain, and every link has already been decided earlier in this course:
+
+| Link | Decided in | Question it answers |
+| ---- | ---------- | ------------------- |
+| **Audience research** | M2, M5 | Who exactly, and in which moment? |
+| **Customer pain** | M2 · Pain Intelligence Engine | What hurts, in the customer's own words, with evidence of how often? |
+| **Positioning** | M6 | What can this business claim that a rival cannot say unchanged? |
+| **Awareness level** | Addendum A · Course 03 M3 | What does this buyer already know, and therefore where must the story start? |
+| **Story frame** | Addendum B Part 1 §2 | Which of the 14 shapes fits this chain? |
+| **Conversion** | M7, M11, Course 03 | What is the one ask, and what is the smallest proof it is honest? |
+
+**The chain rule.** A story may only be told about a pain the research actually found, at the
+awareness level the buyer is actually at, for a claim the positioning can actually prove, and
+it must end on an ask the business can actually service. Break any one of the four and the
+result is content that earns attention and spends trust.
+
+**Awareness decides the opening, not the writer's preference** (Schwartz, as taught in
+Addendum A and Course 06 M3):
+
+| Buyer state | The story must open on |
+| ----------- | ---------------------- |
+| Unaware | A symptom or a moment, never a product |
+| Problem-aware | The problem, in their words |
+| Solution-aware | The mechanism — how the fix works |
+| Product-aware | Proof, terms, difference |
+| Most aware | The offer and the action |
+
+**Steps.**
+1. From the M2/M5 research, write the audience in one sentence **with the moment** ("an owner
+   answering the same WhatsApp question for the ninth time", not "SMEs").
+2. From the pain records, choose **one** pain with its evidence: how many records, whose
+   words, what it costs. No record, no pain — a pain you have not observed is a guess.
+3. State the positioning claim from M6 that this story is allowed to make. If the story needs
+   a claim the positioning does not support, the story changes, not the positioning.
+4. Set the awareness level and therefore the opening. Write it down; it is a decision.
+5. Choose the frame from Part 1 §2 — one, named — and say why it fits this chain.
+6. Name the single ask and the proof behind it: what the business can show today, or an
+   honest "nothing yet, and here is what we are doing about it".
+7. Fill the **story brief** below. That page, not a script, is this module's output.
+
+**The story brief — seven fields, one page.**
+
+```
+1. Audience + moment        (from M2/M5)
+2. Pain, with evidence      (records, wording, cost)
+3. Positioning claim        (from M6, and it must be provable)
+4. Awareness level          (and therefore the opening)
+5. Frame, named             (Part 1 §2)
+6. The one ask              (conversion, and what it costs the buyer)
+7. Smallest honest proof    (or an explicit "none yet")
+```
+
+**Four refusals, enforced before the brief leaves this module.**
+
+1. **No invented event.** If the story needs something to have happened that did not, it is
+   not told — not softened, not "inspired by".
+2. **No client story without written permission.** Course 06 M13 and Core A §7 govern; the
+   brief carries the permission note or the client is not named.
+3. **No promise of a result the business does not control** — no "guaranteed sales", no
+   "guaranteed rankings".
+4. **No story the business cannot prove by its last beat.** The proof is named in field 7
+   before the writing starts.
+
+**Checks.**
+- Can every claim in the brief be traced to M2, M5, M6 or a named source?
+- Is the pain one that was observed, with a record, or is it remembered?
+- Does the awareness level match the opening, or has the writer opened at "most aware" for a
+  cold audience?
+- Is there exactly **one** ask?
+- Is field 7 honest — proof, or an explicit absence?
+
+**Mistakes.**
+- Starting from a story the owner wants to tell rather than a pain the research found.
+- Writing the brief as a script. The brief constrains; the script is Course 06's job.
+- Borrowing a frame that flatters the business (StoryBrand with the brand as hero).
+- Turning a real story into a better one. The embellished version is the one that gets
+  challenged in public.
+- Choosing a pain the business cannot service — it wins attention and produces an enquiry
+  nobody can answer.
+
+**Output.** The one-page story brief, with its permission note and its proof field.
+
+**Lagos notes.** The most common story material is a WhatsApp screenshot, and it is also the
+most common privacy breach — redact names and numbers, or do not use it. "Customers are
+struggling" is not research; nine records of one named complaint is.
+
+**Sources.** Addendum A (awareness levels) · Addendum B Part 1 §2–§5 (frames, hooks, topic
+selection) · Course 06 M3, M13 (execution, not repeated here) · Customer Pain Intelligence
+Engine · Core A §7 (claims) and §8 (permissions).
+
+**Prerequisites.** M2 (diagnosis) · M5 (who to serve) · M6 (positioning) · M12 (the
+Intelligence Loop).
+
+**Assessment.** From a real business and its pain records: produce one story brief with all
+seven fields, one named frame, an awareness level that matches the opening, and a proof field
+that is either evidence or an explicit absence. Then state which of the four refusals came
+closest to being broken, and why it held.
+
+**Competency.** No story leaves the strategy stage without a brief whose every claim traces
+to research, whose ask is singular, and whose proof exists or is declared missing.
+
+---
+
 ## Course test
 
-Given a real business, the learner must produce: the four strategy answers with a stop; a diagnosis with evidence; a five-area audit; an alternatives table with sources or "not available"; two segments with one refused; a positioning statement that passes the competitor test; three objectives with baselines; a channel decision with refusals; a budget with a measurement line and a stop number; a 90-day roadmap; a campaign brief with a prediction; a full Intelligence Loop with the skipped stage named; an implementation plan with client-side owners; and one documented revision.
+Given a real business, the learner must produce: the four strategy answers with a stop; a diagnosis with evidence; a five-area audit; an alternatives table with sources or "not available"; two segments with one refused; a positioning statement that passes the competitor test; three objectives with baselines; a channel decision with refusals; a budget with a measurement line and a stop number; a 90-day roadmap; a campaign brief with a prediction; a full Intelligence Loop with the skipped stage named; an implementation plan with client-side owners; one documented revision; and one story brief with all seven fields, a named frame, and a proof field that is evidence or an explicit absence.
 
 Inventing a market figure, a competitor number, a baseline or a result fails the course.
 
 ## Sources for this course
 
-Core A, Offers Master, Addendum A (owner's). Merged Curriculum Map Part 3.3 for the Intelligence Loop. Academy modules M01–M05, M15, M17, M19, M20. Customer Pain Intelligence Engine for external evidence. No market statistic appears in this course because none has been verified.
+Core A, Offers Master, Addendum A (owner's). Addendum B Part 1 (frames, hooks, topic selection) for M15 only. Merged Curriculum Map Part 3.3 for the Intelligence Loop. Academy modules M01–M05, M15, M17, M19, M20. Customer Pain Intelligence Engine for external evidence. No market statistic appears in this course because none has been verified.
 
 ## Open
 
-1. **No market data is included deliberately.** Any figure in a real strategy must come from a named, dated source at the time of writing.
-2. **Baselines mostly do not exist yet** for Easywurld's own pages, so M7 will begin with measurement rather than targets.
-3. **The Pain Intelligence Engine is built but has run no sessions**, so M2 and M4 have process and no data — **unverified**.
+1. **M15 is new and untaught.** It was added on the owner's instruction on 29 December 2026 and
+has not been run against a real business. Its dependency on the Pain Intelligence Engine is
+real: the engine has run no sessions, so field 2 of the brief has no records to draw on yet —
+**unverified**.
+2. **No market data is included deliberately.** Any figure in a real strategy must come from a named, dated source at the time of writing.
+3. **Baselines mostly do not exist yet** for Easywurld's own pages, so M7 will begin with measurement rather than targets.
+4. **The Pain Intelligence Engine is built but has run no sessions**, so M2 and M4 have process and no data, and M15 field 2 has no records to draw on — **unverified**.
+5. **M15 placement is a compromise.** It belongs between M6 and M7 in teaching order, but the modules after it are numbered and referenced from other courses, so it is appended as M15 rather than renumbering seven modules and every cross-reference. Say the word and I will renumber properly.

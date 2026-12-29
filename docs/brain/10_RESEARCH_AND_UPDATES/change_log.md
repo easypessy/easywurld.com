@@ -485,6 +485,42 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
   environment (no Dropbox network access, no transcription) and their contents are therefore
   *not* in the skill; GitHub search for hook libraries returned nothing usable.
 
+## 29 December 2026 — framework approved with conditions; Course 01 M15; cross-reference check
+
+**The owner's decision, recorded as he worded it:** the 14 storytelling frames, 44 hooks,
+validation rules and failure-mode library are approved as the v2 foundation. **"Approval of the
+framework is not approval of the actual content or permission to publish."** Nothing is
+published, distributed or rendered on the strength of it.
+
+- **Course 01 M15 — Story as a strategic decision** added. It connects audience research (M2,
+  M5), customer pain (Pain Engine), positioning (M6), awareness levels, story frame and
+  conversion into a **one-page story brief with seven fields and four refusals**. It repeats no
+  craft: headline stays in Course 06 M4 / 03 M5, the six-line story in 06 M13, hooks and
+  captions in 05 M6, the frame library in Addendum B Part 1. Course test, sources, header and
+  Open section updated. **M15 is untested against a real business and is marked unverified.**
+- **Cross-reference check run** on Courses 01, 02, 03, 12 —
+  `06_WORKFLOWS_AND_SOPS/curriculum-cross-reference-01-02-03-12.md`. **Fourteen findings.**
+  Fixed, all in my own files: Addendum B Part 3 renumbered M1–M12 to match Course 12's
+  citations; Part 3 re-aligned to WCAG 2.1 AA and the quarter rule; Part 2's fixed video
+  lengths and default slide counts removed (they contradicted the 26 Dec ruling).
+  **Open and needing the owner:** **Addendum A — Buyer Psychology has no file** although eight
+  documents cite it (F1); Course 01 claims to be the first course while depending on 02 and 06
+  (F4); Course 02 ⇄ 03 and Course 12 ⇄ 09 are circular (F5, F6); "the four things above the
+  fold" is taught twice with different contents — 02 M6 vs 03 M4 (F7); the renderer draws
+  captions at y = 300 px, inside the top quarter Course 12 M8 forbids (F9).
+- **Film 1 production sheet rebuilt** — `docs/production/story-sheets/JAN-01-S1.md` — with the
+  five exact reasons it is blocked and the pre-gate film file named as not to be distributed.
+  Correction to an earlier claim of mine: the **music bed is licensed and filed** (Chopin,
+  Luke Faulkner, CC0 1.0, `video/music/CREDITS.md`) and **the sources for beat 7's numbers are
+  burned on screen** (NBS/SMEDAN, NCC Oct 2026). Both were previously reported as missing and
+  were not.
+- **`docs/production/qc-checklist-jan01.md`** written: six stages, Arena rows and owner rows
+  separated, every row either PASS, OPEN or **NOT RUN** — because a checklist filled in from
+  memory is worse than none.
+- **Unchanged and outstanding:** the four `AhaTok_personalbrandlaunch0_*.mp4` files in Dropbox
+  remain an **unread research input**. Nothing from them is in the skill. GitHub search for
+  hook libraries returned nothing usable.
+
 ---
 
 ## Decisions awaiting the owner

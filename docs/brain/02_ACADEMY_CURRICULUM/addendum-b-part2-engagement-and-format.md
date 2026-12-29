@@ -22,14 +22,19 @@ The rule: **the format decides the length, and the length decides the idea.** Wr
 900-word post and then cropping it into a 30-second film is how a film ends up with a
 four-second setup that nobody survives.
 
-| Format | Length that works | Job it can do | Job it cannot do |
-| ------ | ----------------- | ------------- | ---------------- |
-| Vertical film (9:16) | 20–45 s | One idea, one turn, one payoff | Teach a method. Prove a claim |
-| Caption post (text only) | 80–200 words | Sharpen a position; be quotable | Demonstrate anything |
-| Carousel | 6–10 slides | A sequence that must be read in order | Build tension; there is no time axis |
-| Document post (PDF) | 8–15 pages | A checklist someone keeps | Acquire a stranger |
-| Text + one image | 40–120 words | A single observation, cheaply | Hold attention for a story |
+| Format | Length | Job it can do | Job it cannot do |
+| ------ | ------ | ------------- | ---------------- |
+| Vertical film (9:16) | **set by the content** | One idea, one turn, one payoff | Teach a method. Prove a claim |
+| Caption post (text only) | **set by the content** | Sharpen a position; be quotable | Demonstrate anything |
+| Carousel | **count set by the content** | A sequence that must be read in order | Build tension; there is no time axis |
+| Document post (PDF) | **set by the content** | A checklist someone keeps | Acquire a stranger |
+| Text + one image | **set by the content** | A single observation, cheaply | Hold attention for a story |
 | Landing page section | one screen | Answer the four questions | Tell a story with a turn |
+
+**No default length, no default slide count.** The owner's ruling of 26 December 2026
+withdrew the fixed figures, and `10_RESEARCH_AND_UPDATES/amendment-length-and-slide-count.md`
+is authoritative over this table. A length is a decision made from the content and the
+platform, then written down for that piece — never a house default applied to everything.
 
 **Native upload only.** A link to a video hosted elsewhere is suppressed on every platform
 that matters, and the viewer leaves the feed to watch it. The file goes up, not a link.
@@ -53,7 +58,8 @@ hypothesis to be tested on our own account, not as a rule.
 
 ## 3. Cadence, and why consistency beats frequency
 
-- **Five posts a week is the January standard**, not seven. Seven produces thin posts by
+- **Five posts a week is the January standard for this pack** — a scheduling decision for
+  one month, not a house rule. The cadence the owner set (Owner Decisions §5) still governs. Seven produces thin posts by
   week three; five produces one good idea and four supporting ones.
 - **One series beats five unrelated posts.** A numbered series ("the ten-second test, part
   three") compounds: each post inherits the attention of the last.
@@ -97,9 +103,10 @@ A carousel has no clock, so it cannot build tension. It can only sequence.
 3. **Slide 2 pays the promise of slide 1.** Not slide 3. The drop-off is steepest at 2.
 4. **The last slide asks one thing.** Not "follow for more" — one specific question or one
    link.
-5. **6–10 slides.** Under 6 is a post; over 10 is a document nobody opens.
-6. **A document post is a different object.** 8–15 pages, designed to be kept and printed,
-   with a title page that names the outcome.
+5. **The slide count is whatever the sequence needs** — no default number. The test is
+   whether slide 2 pays slide 1's promise; the count follows from that, not the reverse.
+6. **A document post is a different object.** Designed to be kept and printed, with a title
+   page that names the outcome. Its length is likewise set by the content.
 
 ---
 
