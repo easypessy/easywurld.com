@@ -31,7 +31,15 @@ import shutil
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+try:  # Pillow is only needed to draw. The gate must be able to refuse without it.
+    from PIL import Image, ImageDraw, ImageFont
+except ModuleNotFoundError:  # pragma: no cover
+    Image = ImageDraw = ImageFont = None
+
+
+def require_pillow():
+    if Image is None:
+        raise SystemExit("Pillow is not installed: pip install --break-system-packages pillow")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -111,6 +119,7 @@ def wrap(draw, text, font, max_w):
 
 
 def paper_layer():
+    require_pillow()
     """Dotted cream ground, drawn once."""
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
@@ -365,6 +374,7 @@ def end_card():
 
 
 def render(record, out_path, poster_only=False, timings=None, audio=None):
+    require_pillow()
     beats = record["beats"]
     n = len(beats)
     beat_len = 3.0

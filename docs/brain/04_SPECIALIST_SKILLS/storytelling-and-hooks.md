@@ -260,6 +260,14 @@ eight carry the January pack, and the sheet must name which one a film uses:
 | ~70% (22–28 s) | Second loop closes, or the main payoff lands. |
 | Last 3 s | Stop. One line, then out. No outro, no "follow for more". |
 
+**The beats follow the script and the audio — never a template.** The number of beats is the
+number of spoken lines the script actually has; there is no house count. What each line is *for*
+is declared as a role (hook · stakes · setup · proof · turn · payoff_small · payoff · close),
+and the **positions are measured from the voice track**, not assigned by hand. A sheet that says
+"payoff at 67%" without a timings file behind it is guessing; the sheet must name its source:
+*declared roles + measured audio*, or *declared roles, audio not built, no percentage claimed*.
+Not every film has a turn — a list pays its promise across the proof lines, and says so.
+
 **Micro-hooks.** A new reason to keep watching every 6–8 seconds (some sources say 10–15;
 for a 30-second film, 6–8 is the honest budget because there are only four or five slots).
 A micro-hook is a cut, a new number, a question in the caption, or a visual change — not a
@@ -315,8 +323,9 @@ platform. It buys one view and spends the account.
 | **Hook family + type** | One of the 44 in §3, named |
 | **Hook line** | ≤14 words, and it must be **beat 1** — spoken, not promised |
 | **Loop** | The open question, planted in the first third |
-| **Payoff at** | Which beat delivers it, as a fraction |
-| **Interrupt** | The turn at roughly halfway |
+| **Roles** | What each spoken line is for; the beat count follows from the script |
+| **Payoff at** | Which beat delivers it, and the measured percentage (or "not measured") |
+| **Interrupt** | The turn, measured — or a statement that this film has no turn |
 | **Micro-hooks** | What changes every 6–8 seconds |
 | **Payload match** | Which of the five payoff types the hook owes |
 

@@ -85,6 +85,20 @@ HOOKS = {
     "anti-hook": ("E", "No wind-up, just the claim."),
 }
 
+# §4 — the role each spoken line plays. The beat COUNT is not fixed: it is the number
+# of spoken lines the script actually has. What a line does is declared here, and its
+# position in the film is then READ FROM THE AUDIO, never typed by hand.
+ROLES = {
+    "hook": "the first spoken line; must be beat 1",
+    "stakes": "what this costs the viewer or the founder, now",
+    "setup": "narrows the situation without resolving it",
+    "proof": "evidence: a number, an artefact, a named source",
+    "turn": "the reversal — the thing the viewer believed, taken away. Optional.",
+    "payoff_small": "an early answer, so the promise is credible",
+    "payoff": "the loop closes",
+    "close": "the last line: a disclosure, a free check, an offer. Not a second CTA",
+}
+
 # §4 — what each hook family owes the viewer at the payoff.
 # A sheet's `payload` field starts with its family letter, then says what is delivered.
 PAYLOADS = {
@@ -94,6 +108,53 @@ PAYLOADS = {
     "D": "a specific, non-obvious answer, not a pitch",
     "E": "recognition, then a next step that fits that identity",
 }
+
+
+def build_structure(record, timings=None):
+    """Derive beat count and structural positions from the script and the audio.
+
+    `timings` is the JSON written by tools/video/build_audio.py. When it is absent the
+    positions are reported as unmeasured rather than guessed — a percentage nobody
+    measured is how a sheet starts lying.
+    """
+    story = record.get("story") or {}
+    roles = story.get("roles") or []
+    beats = record.get("beats") or []
+    n = len(beats)
+    audio = (timings or {}).get("audio_len")
+    starts = (timings or {}).get("beat_starts")
+
+    def at(i):
+        if not (audio and starts and i < len(starts)):
+            return f"beat {i + 1} of {n}"
+        return f"beat {i + 1} of {n} ({starts[i] / audio * 100:.0f}%)"
+
+    idx = {r: [i for i, x in enumerate(roles) if x == r] for r in ROLES}
+    if idx["payoff"]:
+        payoff_at = at(idx["payoff"][0])
+    elif idx["payoff_small"]:
+        # A list film has no single payoff line: the promise is made early and paid by
+        # the proof lines that follow. Saying so is more honest than naming a beat.
+        first = idx["payoff_small"][0]
+        last_proof = max(idx["proof"]) if idx["proof"] else first
+        payoff_at = (f"no single payoff line — the promise is made at {at(first)} and paid "
+                     f"across beats {first + 2}–{last_proof + 1} of {n}")
+    else:
+        payoff_at = "no payoff declared"
+    if idx["turn"]:
+        i = idx["turn"][0]
+        interrupt = f"{at(i)} — “{beats[i]['text']}”" if i < n else at(i)
+    else:
+        interrupt = "no turn in this film — it is a list, not a reversal"
+    return {
+        "beat_count": n,
+        "payoff_at": payoff_at,
+        "interrupt": interrupt,
+        "structure_source": ("declared roles + measured audio (" +
+                             "build_audio.py timings)" if audio else
+                             "declared roles; audio not built yet, so no percentages are claimed"),
+        "measured": bool(audio),
+    }
 
 
 def payload_for(hook_type):
@@ -116,9 +177,31 @@ def check_sheet(record_id, story):
         problems.append(f"{record_id}: story sheet missing hook_type")
     elif hook not in HOOKS:
         problems.append(f"{record_id}: hook '{hook}' is not one of the {len(HOOKS)} in the library")
-    for field in ("hook_line", "loop", "payoff_at", "interrupt", "micro_hooks", "payload"):
+    for field in ("hook_line", "loop", "micro_hooks", "payload"):
         if not story.get(field):
             problems.append(f"{record_id}: story sheet missing {field}")
+
+    # --- the beat structure, derived from the script and the audio -----------------
+    roles = story.get("roles") or []
+    beats = story.get("beats_text") or []
+    if not roles:
+        problems.append(f"{record_id}: no roles declared — the beats have no declared job")
+    elif beats and len(roles) != len(beats):
+        problems.append(f"{record_id}: {len(roles)} roles for {len(beats)} spoken lines")
+    unknown = [r for r in roles if r not in ROLES]
+    if unknown:
+        problems.append(f"{record_id}: unknown role(s) {unknown}")
+    if roles.count("hook") != 1:
+        problems.append(f"{record_id}: exactly one line must be the hook, found {roles.count('hook')}")
+    elif roles[0] != "hook":
+        problems.append(f"{record_id}: the hook is line {roles.index('hook') + 1} — it must be line 1")
+    if roles.count("payoff") > 1 or roles.count("turn") > 1:
+        problems.append(f"{record_id}: at most one turn and one payoff per film")
+    if "payoff" in roles:
+        if "turn" in roles and roles.index("turn") > roles.index("payoff"):
+            problems.append(f"{record_id}: the turn comes after the payoff")
+        if not story.get("payoff_at"):
+            problems.append(f"{record_id}: payoff position missing")
     if hook in HOOKS and story.get("payload"):
         family = HOOKS[hook][0]
         if not story["payload"].strip().upper().startswith(family):

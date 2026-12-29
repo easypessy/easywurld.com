@@ -601,6 +601,34 @@ checks. **This is structure, not competence**, and the validator says so in its 
   course is not a capability. The repository names seven services; the eighth is not invented.
 - **The four Dropbox `AhaTok_personalbrandlaunch0_*.mp4` files remain unread** research input.
 
+## 29 December 2026 — the beats now depend on the script and the audio
+
+**Owner's correction:** "the beats should depend on the video and script". He was right, and it
+explains a defect I had already made: the S1 sheet said the payoff was beat 6, because I typed
+it, when the audio puts the turn at beat 6 and the payoff at beat 9.
+
+- **The beat count is now the number of spoken lines in the script.** There is no house number
+  of nine. A film with seven lines gets seven beats.
+- **Each line declares a role** — hook · stakes · setup · proof · turn · payoff_small ·
+  payoff · close — in `tools/content/build_pack_jan01.py`. `story_rules.check_sheet()` then
+  enforces: exactly one hook, and it must be line 1; at most one turn and one payoff; the turn
+  cannot come after the payoff; every role must exist in the vocabulary.
+- **Positions are measured, not assigned.** `story_rules.build_structure()` reads
+  `docs/renders/<id>-timings.json` (written by `build_audio.py`) and computes the payoff and turn
+  percentages. Where no audio exists, it says **"no percentage claimed"** instead of naming one.
+- **S1 measured:** payoff beat 9 of 9 (83%), turn beat 6 of 9 (50%) — computed. **S2–S5:** roles
+  declared, audio not built, so no percentages are claimed.
+- **S5 has no turn at all.** It is a list, and its payoff is paid across the proof lines; the
+  sheet now says so rather than being forced into a reversal it does not have.
+- **Sheets are generated, not typed.** `tools/content/build_story_sheet.py` writes all five
+  production sheets from the pack plus the timings. The hand-typed S1 sheet and the separate
+  nine-beats guide are deleted; one generated sheet per film replaces them.
+- **Renderer robustness:** Pillow is imported lazily, so the approval gate can refuse a render on
+  a machine where Pillow is missing (it had been dying with a traceback instead of saying BLOCKED).
+- Skill §4, §6 and the story-sheet gate SOP now carry the rule.
+
+**Unchanged:** Film 1 is still blocked. No voice, no render, no distribution.
+
 ---
 
 ## Decisions awaiting the owner

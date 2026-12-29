@@ -39,12 +39,44 @@ DAY = dict(
 )
 
 
+TIMINGS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "..", "..", "docs", "renders")
+
+
+def load_timings(record_id):
+    """The measured beat positions, if this film has been voiced yet."""
+    path = os.path.join(TIMINGS_DIR, f"{record_id}-timings.json")
+    if os.path.exists(path):
+        return json.load(open(path, encoding="utf-8"))
+    return None
+
+
 def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip, rust, elements,
         poses=None, premise="", turn="", six=None, retell="", approved=False,
-        frame="", hook_type="", hook_line="", loop="", payoff_at="", interrupt="",
-        micro_hooks="", payload=""):
+        frame="", hook_type="", hook_line="", loop="", roles=None, micro_hooks="", payload=""):
+    record_id = f"JAN-01-S{slot}"
+    story = {
+        "premise": premise,
+        "turn": turn,
+        "six_beats": six or [],
+        "retell_in_one_sentence": retell,
+        "approved": approved,
+        # required by 04_SPECIALIST_SKILLS/storytelling-and-hooks.md §6
+        "frame": frame,
+        "hook_type": hook_type,
+        "hook_line": hook_line,
+        "loop": loop,
+        "micro_hooks": micro_hooks,
+        "payload": payload,
+        # what each line is FOR. The beat count comes from the script; the percentages
+        # are measured from the audio. Neither is typed by hand.
+        "roles": roles or [],
+        "beats_text": list(beats),
+    }
+    story.update(story_rules.build_structure(
+        {"story": story, "beats": [{"text": b} for b in beats]}, load_timings(record_id)))
     return {
-        "id": f"JAN-01-S{slot}",
+        "id": record_id,
         **DAY,
         "slot": slot,
         "time_wat": time_wat,
@@ -57,22 +89,7 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
         "status": ("story sheet issued 2026-12-29 — framework approved WITH CONDITIONS 29 Dec; "
                    "content not approved"),
         # THE GATE: nothing is voiced, drawn or rendered until the owner replies "approve".
-        "story": {
-            "premise": premise,
-            "turn": turn,
-            "six_beats": six or [],
-            "retell_in_one_sentence": retell,
-            "approved": approved,
-            # required by 04_SPECIALIST_SKILLS/storytelling-and-hooks.md §6
-            "frame": frame,
-            "hook_type": hook_type,
-            "hook_line": hook_line,
-            "loop": loop,
-            "payoff_at": payoff_at,
-            "interrupt": interrupt,
-            "micro_hooks": micro_hooks,
-            "payload": payload,
-        },
+        "story": story,
         "render_status": ("BLOCKED — awaiting owner approval of the story sheet"
                           if not approved else "approved — may be voiced and rendered"),
         "strip_labels": strip,
@@ -134,10 +151,8 @@ PACK = [
         frame="six-sentence", hook_type="contradiction of self",
         hook_line="I started Easywurld for the least romantic reason possible.",
         loop="why would a founder admit that, and what did it teach him?",
-        payoff_at="beat 9 of 9 (~83%) — 'being understood in ten seconds is scarce'",
-        interrupt="beat 6 of 9 (~50%) — 'getting them was never the hard part'",
-        micro_hooks="cut at 4.7s (the laptop), customers at 11.4s, the two numbers at 18.5s, "
-                    "reversal at 22.7s, payoff at 25.3s",
+        roles=["hook", "stakes", "setup", "setup", "payoff_small", "turn", "proof", "setup", "payoff"],
+        micro_hooks="the laptop arrives, then customers, then the two numbers, then the reversal, then the payoff",
         payload="A: the reversal corrected — being seen is cheap, being understood is scarce",
     ),
     rec(
@@ -190,8 +205,8 @@ PACK = [
         frame="cold open", hook_type="question trap",
         hook_line="Read this with me. Then tell me what the business does.",
         loop="can you tell what this business sells? (you cannot)",
-        payoff_at="beat 4 of 9 (~44%)", interrupt="the plain sentence that replaces it",
-        micro_hooks="bio appears at 3s, the failed read at 6s, plain line at 11s, swap at 14s",
+        roles=["hook", "setup", "stakes", "turn", "proof", "setup", "payoff_small", "payoff", "close"],
+        micro_hooks="the bio appears, the read fails, the plain sentence replaces it, the swap lands",
         payload="D: the plain sentence that answers it, shown on screen",
     ),
     rec(
@@ -242,8 +257,8 @@ PACK = [
         frame="PAS", hook_type="specific number",
         hook_line="Your phone answered the same question again today.",
         loop="how many times, and what is that costing?",
-        payoff_at="beat 5 of 9 (~55%)", interrupt="the queue line, then the fix",
-        micro_hooks="question repeats at 4s, count climbs at 9s, saved reply at 16s",
+        roles=["hook", "setup", "stakes", "turn", "proof", "proof", "payoff", "setup", "close"],
+        micro_hooks="the question repeats, the count climbs, the saved reply appears, the distinction lands",
         payload="C: the same question answered once, written down, shown",
     ),
     rec(
@@ -294,8 +309,8 @@ PACK = [
         frame="ABT", hook_type="belief flip",
         hook_line="If it is not written down, it did not happen.",
         loop="what happens when the one person who knows leaves?",
-        payoff_at="beat 5 of 9 (~55%)", interrupt="the handover is the business",
-        micro_hooks="the empty chair at 5s, the folder at 11s, the handover page at 18s",
+        roles=["hook", "setup", "stakes", "stakes", "turn", "proof", "proof", "payoff", "close"],
+        micro_hooks="the chair empties, the details go with the person, the nine points appear",
         payload="A: the belief reversed — the business is the written handover, not the person",
     ),
     rec(
@@ -345,8 +360,8 @@ PACK = [
         frame="six-sentence", hook_type="data drop",
         hook_line="Ten seconds. That is all a stranger gives you.",
         loop="what four things must be answered inside ten seconds?",
-        payoff_at="beat 7 of 9 (~78%)", interrupt="half of them check the website next",
-        micro_hooks="the four questions land one per beat, the phone check at 8s, site at 20s",
+        roles=["hook", "stakes", "payoff_small", "proof", "proof", "proof", "proof", "proof", "close"],
+        micro_hooks="the four answers arrive one per line, the survey lands, the guides close it",
         payload="D: the four questions, named and answered, not sold",
     ),
 ]
