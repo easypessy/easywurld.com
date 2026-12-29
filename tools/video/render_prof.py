@@ -197,6 +197,10 @@ def ease_out(t):
     return 1 - (1 - t) ** 3
 
 
+RECORD_FILM_LEN = {}
+BEAT_STARTS = {}
+
+
 def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None):
     img = base.copy()
     d = ImageDraw.Draw(img, "RGBA")
@@ -225,10 +229,14 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None):
 
     # builds: only this beat's elements, sliding up into place as they arrive
     film_len = beat_len * len(record["beats"])
+    film_len = RECORD_FILM_LEN.get(record["id"], film_len)
     boxes = pills = 0
     for el in record["element_plan"]:
         at = el["at_frac"] * film_len
-        owner = min(int(at // beat_len), len(record["beats"]) - 1)
+        owner = 0
+        for i, st in enumerate(BEAT_STARTS.get(record["id"], [])):
+            if at >= st - 1e-6:
+                owner = i
         if owner != beat_i or t_film < at - 0.45:
             continue
         q = min((t_film - (at - 0.45)) / 0.45, 1.0)
@@ -257,12 +265,21 @@ def end_card():
     return img
 
 
-def render(record, out_path, poster_only=False):
+def render(record, out_path, poster_only=False, timings=None):
     beats = record["beats"]
     n = len(beats)
     beat_len = 3.0
-    film_len = n * beat_len
-    total = film_len + END_HOLD
+    if timings:
+        starts = timings["beat_starts"]
+        film_len = timings["audio_len"]
+        total = timings["film_len"]
+        BEAT_STARTS[record["id"]] = starts
+        RECORD_FILM_LEN[record["id"]] = film_len
+    else:
+        starts = [i * beat_len for i in range(n)]
+        film_len = n * beat_len
+        total = film_len + END_HOLD
+    BEAT_STARTS.setdefault(record["id"], starts)
     base = paper_layer()
     card = end_card()
     host_path = os.path.join(ROOT, "video", "host", "host-neutral.png")
@@ -288,8 +305,12 @@ def render(record, out_path, poster_only=False):
         if t >= film_len:
             img = card
         else:
-            bi = min(int(t // beat_len), n - 1)
-            img = build_frame(base, record, bi, t - bi * beat_len, beat_len, t, host)
+            bi = 0
+            for i, st in enumerate(starts):
+                if t >= st:
+                    bi = i
+            nxt = starts[bi + 1] if bi + 1 < len(starts) else film_len
+            img = build_frame(base, record, bi, t - starts[bi], nxt - starts[bi], t, host)
         ffmpeg.stdin.write(img.tobytes())
     ffmpeg.stdin.close()
     ffmpeg.wait()
@@ -302,6 +323,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("id", help="record id, e.g. JAN-01-S1")
     ap.add_argument("--poster", action="store_true", help="write a PNG still instead of a film")
+    ap.add_argument("--timings", help="timings JSON from tools/video/build_audio.py")
+    ap.add_argument("--mux", help="audio file to lay under the film")
     args = ap.parse_args()
 
     if not os.path.exists(PACK):
@@ -312,7 +335,14 @@ def main():
         raise SystemExit(f"{args.id} not in pack (have: {', '.join(r['id'] for r in pack)})")
     rec = match[0]
     out = os.path.join(OUT, f"{rec['id']}.mp4")
-    path = render(rec, out, poster_only=args.poster)
+    timings = json.load(open(args.timings, encoding="utf-8")) if args.timings else None
+    path = render(rec, out, poster_only=args.poster, timings=timings)
+    if args.mux and not args.poster:
+        mixed = out.replace(".mp4", "-sound.mp4")
+        subprocess.run([ffmpeg_bin(), "-y", "-loglevel", "error", "-i", out,
+                        "-i", args.mux, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-shortest", "-movflags", "+faststart", mixed], check=True)
+        os.replace(mixed, out)
     size = os.path.getsize(path) / 1024
     print(f"{os.path.relpath(path, ROOT)}  {size:.0f} KB")
 

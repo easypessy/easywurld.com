@@ -416,6 +416,17 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 
 ---
 
+## 28 December 2026 — the voice: picked, measured, and put under the film
+
+- **`voice-00` selected by the owner** in this session's audition, on the real opening line of JAN-01-S1. Recorded against the Voice guide's rule that an auto-assigned voice is never presented as a pick: `voice-02` (discarded, "sounds too much like AI"), `voice-03` and `voice-04` (auto-defaults from skipped votes) are all still off-limits.
+- `docs/production/voice-direction-2027-01.md` added — the working summary of the Drive Voice guide plus `VOICE-ANALYSIS-vs-Dropbox-professors.md`: loudness **−14 LUFS / −1 dBTP**, gaps **≈0.20 s and varied** (never a metronome), **no digital zero** (bed at ≈−40 dBFS), and the routing chain (HP 90, −2 dB @250, +2 dB @4k, gentle comp, then two-pass loudnorm).
+- `tools/video/build_audio.py` added — one clip per beat, trimmed, placed on an authored gap plan with a room-tone bed, chained and two-pass normalised, then **re-measured and printed**. It also writes the timings JSON the renderer reads, so caption changes follow the voice instead of a guessed 3-second slot.
+- **Measured on the finished film:** −14.48 LUFS, −1.22 dBTP, 18.16 s of voice over 9 beats, 10 pauses over 0.15 s with a median of 0.31 s.
+- **Defect found by measuring, not by listening:** every TTS clip ships 0.34–0.55 s of tail, which stacked on the authored gaps and doubled every pause (median 0.53 s). Trimming both ends took 3.3 s of dead air out of a 21 s read. **The residual gap to the reference (0.19 s) is inside the clips**, so the next lever is punctuation per Standard 01, not more maths on the joins.
+- `docs/renders/JAN-01-S1.mp4` re-rendered with sound: 23.4 s, 1.5 MB. Still no music — the bed is room tone, and the run sheet says so.
+
+---
+
 ## Decisions awaiting the owner
 
 | #   | Decision                                                                              | Blocks                             |
