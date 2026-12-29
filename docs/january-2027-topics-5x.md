@@ -73,7 +73,7 @@ Phases follow the calendar: **W1 Recognition · W2 Education · W3 Demonstration
 | 12 | 3 Jan | Sun | 2 | 10:00 | ARCHIVE | Best film of December, re-cut to 20 s with captions | Film 20 s |
 | 13 | 3 Jan | Sun | 3 | 13:00 | ARCHIVE | The most-argued answer post, reposted with the reply that mattered | Text |
 | 14 | 3 Jan | Sun | 4 | 16:30 | ARCHIVE | Behind the scenes: the desk, the notes, the sheet | Status |
-| 15 | 3 Jan | Sun | 5 | 20:00 | OFFER | "Ten builds in January. That is capacity, not a countdown." | Still |
+| 15 | 3 Jan | Sun | 5 | 20:00 | OFFER | "Ten free builds in January 2027. The number we are doing, not a countdown." | Still |
 | 16 | 4 Jan | Mon | 1 | 07:30 | FOUND | Search answers above the link now. Your hours should be on a page, not in a caption | Still |
 | 17 | 4 Jan | Mon | 2 | 10:00 | FOUND | "Found on Google is not enough" — the three things a stranger needs in ten seconds | Film 30 s |
 | 18 | 4 Jan | Mon | 3 | 13:00 | FOUND | Someone asked me why their site gets visits and no calls. Here is the order of faults | Text |
@@ -203,7 +203,7 @@ Phases follow the calendar: **W1 Recognition · W2 Education · W3 Demonstration
 | 142 | 29 Jan | Fri | 2 | 10:00 | TRUST | Reading a real review out loud, and the reply we sent to it | Film 30 s |
 | 143 | 29 Jan | Fri | 3 | 13:00 | TRUST | Reply to every review, including the bad one. Especially the bad one | Text |
 | 144 | 29 Jan | Fri | 4 | 16:30 | TRUST | Screenshot: a one-star review and the reply under it | Status |
-| 145 | 29 Jan | Fri | 5 | 20:00 | OFFER | Free build for the last week of January. Ten in, ten out, then we stop | Still |
+| 145 | 29 Jan | Fri | 5 | 20:00 | OFFER | Free build in the last week of January. Ten in the month, counted openly, no deadline | Still |
 | 146 | 30 Jan | Sat | 1 | 07:30 | FOLLOW | The month in four faults: first screen, listing, weight, form | Carousel 6 |
 | 147 | 30 Jan | Sat | 2 | 10:00 | FOLLOW | What eight diagnoses taught us about Lagos websites, in ninety seconds | Film 90 s |
 | 148 | 30 Jan | Sat | 3 | 13:00 | FOLLOW | If you do one thing from this month, make your phone number reachable in one tap | Text |
@@ -213,7 +213,7 @@ Phases follow the calendar: **W1 Recognition · W2 Education · W3 Demonstration
 | 152 | 31 Jan | Sun | 2 | 10:00 | ARCHIVE | The month's best film | Film 20 s |
 | 153 | 31 Jan | Sun | 3 | 13:00 | ARCHIVE | The month's most-argued answer post | Text |
 | 154 | 31 Jan | Sun | 4 | 16:30 | ARCHIVE | The log, photographed. Numbers only we can see | Status |
-| 155 | 31 Jan | Sun | 5 | 20:00 | OFFER | "Ten builds in January — capacity, not a countdown." Close of month | Still |
+| 155 | 31 Jan | Sun | 5 | 20:00 | OFFER | "Ten free builds in January 2027 — the number, not a countdown." Close of month | Still |
 
 ---
 
@@ -222,7 +222,7 @@ Phases follow the calendar: **W1 Recognition · W2 Education · W3 Demonstration
 Same list as the calendar §6, repeating it here because 155 slots is where it slips:
 
 - "New year, new website" · "fresh start" · "level up" · "game-changer" · "take your business to the next level".
-- Any deadline that is not real. "First 5 businesses" is banned; "ten builds, capacity" is allowed because it is true and we will hold to it.
+- Any deadline that is not real. "First 5 businesses" is banned. "Ten free builds in January" is allowed because it is how many sites are being built — a fact about the work, never a closing window.
 - A client name, logo or result without written permission in the file.
 - A number we did not measure. The ₦5,000, ₦0, four fields, five pages, twelve months, ten builds — those are ours and true. Everything else needs a source said out loud.
 - The word for machine-written text. Not once, not as a joke. The site sells a product with that word in the name; it is not promoted until that is ruled on (calendar §8 item 3).

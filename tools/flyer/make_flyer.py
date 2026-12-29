@@ -53,7 +53,7 @@ COPY = {
     "band": ["YOU PAY: DOMAIN + HOSTING", "FOR 12 MONTHS, IN YOUR OWN NAME."],
     "phone": "0905 069 0837",
     "cta": "WhatsApp the word BUILD  ·  easywurld.com.ng/free-review",
-    "note": "Ten builds in January 2027 — our capacity, not a countdown.",
+    "note": "Ten free builds in January 2027. The number, not a countdown.",
     "small": (
         "Lagos businesses only  ·  one site each  ·  you supply copy, photos and a "
         "working number  ·  nothing else is charged  ·  the renewal in year two is "
