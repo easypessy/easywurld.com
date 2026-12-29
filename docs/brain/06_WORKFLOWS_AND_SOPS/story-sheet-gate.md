@@ -21,7 +21,16 @@ Narration    — the lines as they will be spoken, one per beat, ≤68 character
 Visuals      — what is on screen against each beat. One visual per real beat, no filler.
 Source line  — every number and where it comes from, with its geography.
 Label        — "Illustrated scenes. Real story." held on screen.
+Frame        — six-sentence / ABT / StoryBrand / PAS / cold open (pick one, say why).
+Hook type    — the hook's mechanism, from the six in the skill file.
+Hook line    — the first spoken line, ≤14 words, and it must be beat 1.
+Loop         — the open question the first third plants.
+Payoff at    — which beat delivers it, as a fraction of the film.
+Interrupt    — the turn at roughly halfway that stops the scroll.
 ```
+
+The last six fields are specified in `04_SPECIALIST_SKILLS/storytelling-and-hooks.md` §6.
+They are not decoration: `build_pack_jan01.py` refuses to write the pack without them.
 
 ## 2. The checks, run before the sheet is sent
 
@@ -64,4 +73,7 @@ Record in the sheet: who watched, on what, and whether they watched to the end.
 
 It does not add new course material. The storytelling and hook structure already exist —
 Course 06 M13 (story), M4 (headline), M9 (hook and loop), Course 09 M4 (video beats). What
-was missing was a gate that forces them to be used before a single frame is drawn.
+was missing was a gate that forces them to be used before a single frame is drawn, and a
+single page that writes down which frame and which hook each film is using. That page is
+`04_SPECIALIST_SKILLS/storytelling-and-hooks.md`; it organises what the courses teach and
+names its sources, splitting what was measured from what is industry lore.

@@ -43,6 +43,10 @@ Folders appear as content lands. Empty folders are not created for appearance �
    records carry `story.approved`, the pack marks them BLOCKED, and `render_prof.py` refuses
    to draw them. See `06_WORKFLOWS_AND_SOPS/story-sheet-gate.md`. The phone test (2–3 people
    from the audience, sound on) belongs to the owner and cannot be done by Arena.
+   The sheet's required fields and the seven pre-send checks come from
+   `04_SPECIALIST_SKILLS/storytelling-and-hooks.md` — the pack build fails if any story
+   sheet is missing `frame`, `hook_type`, `hook_line`, `loop`, `payoff_at` or `interrupt`,
+   if the hook is over 14 words, or if the hook is not spoken as beat 1.
 
 1. **Prices are pointers.** `01_BUSINESS_KNOWLEDGE/pricing_and_offers.md` points at the Offers Master. It never copies a figure. One fact, one home.
 2. **Case studies require a real client and written permission.** `07_CASE_STUDIES/` stays empty of wins until it has both. An empty folder is honest; a fabricated one ends the brand.

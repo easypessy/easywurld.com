@@ -12,6 +12,9 @@ House rules enforced here, not left to the writer:
   · no beat longer than 68 characters (professor captions, not paragraphs)
   · the banned word never appears in public copy
   · every sourced number in a beat has its source named in the caption
+  · every story sheet carries frame, hook_type, hook_line, loop, payoff_at,
+    interrupt; the hook is beat 1 and is at most 14 words
+    (docs/brain/04_SPECIALIST_SKILLS/storytelling-and-hooks.md §6)
 
 Run: python3 tools/content/build_pack_jan01.py
 """
@@ -34,7 +37,8 @@ DAY = dict(
 
 
 def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip, rust, elements,
-        poses=None, premise="", turn="", six=None, retell="", approved=False):
+        poses=None, premise="", turn="", six=None, retell="", approved=False,
+        frame="", hook_type="", hook_line="", loop="", payoff_at="", interrupt=""):
     return {
         "id": f"JAN-01-S{slot}",
         **DAY,
@@ -54,6 +58,13 @@ def rec(slot, time_wat, segment, hook, beats, caption, first_comment, cta, strip
             "six_beats": six or [],
             "retell_in_one_sentence": retell,
             "approved": approved,
+            # required by 04_SPECIALIST_SKILLS/storytelling-and-hooks.md §6
+            "frame": frame,
+            "hook_type": hook_type,
+            "hook_line": hook_line,
+            "loop": loop,
+            "payoff_at": payoff_at,
+            "interrupt": interrupt,
         },
         "render_status": ("BLOCKED — awaiting owner approval of the story sheet"
                           if not approved else "approved — may be voiced and rendered"),
@@ -113,6 +124,10 @@ PACK = [
              "means now: forty million businesses, six in ten online, clarity is the scarce thing"],
         retell="A broke founder looked for what people always pay for, found customers, and "
                "discovered the real shortage is being understood in ten seconds.",
+        frame="six-sentence", hook_type="blunt confession",
+        hook_line="I started Easywurld for the least romantic reason possible.",
+        loop="why would a founder admit that, and what did it teach him?",
+        payoff_at="beat 6 of 9 (~67%)", interrupt="the reversal: being seen is cheap",
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",
@@ -161,6 +176,10 @@ PACK = [
              "changed: said it plainly, we install solar inverters in Lekki and Ajah",
              "means now: one line, and a customer can say yes or no"],
         retell="A vague bio hides what the business sells, until one plain sentence replaces it.",
+        frame="cold open", hook_type="direct question",
+        hook_line="Read this with me. Then tell me what the business does.",
+        loop="can you tell what this business sells? (you cannot)",
+        payoff_at="beat 4 of 9 (~44%)", interrupt="the plain sentence that replaces it",
     ),
     rec(
         3, "13:00", "THE AI & AUTOMATION DESK",
@@ -207,6 +226,10 @@ PACK = [
              "means now: judgement stays with a person, the queue goes"],
         retell="An owner retyping the same answers is running a queue, not a business, until "
                "the answers are written once.",
+        frame="PAS", hook_type="specific number",
+        hook_line="Your phone answered the same question again today.",
+        loop="how many times, and what is that costing?",
+        payoff_at="beat 5 of 9 (~55%)", interrupt="the queue line, then the fix",
     ),
     rec(
         4, "16:30", "THE DOCUMENTATION DESK",
@@ -253,6 +276,10 @@ PACK = [
              "means now: the business survives the person leaving"],
         retell="If the details live in one head, the business leaves when that person does, so "
                "write the handover down.",
+        frame="ABT", hook_type="contradiction",
+        hook_line="If it is not written down, it did not happen.",
+        loop="what happens when the one person who knows leaves?",
+        payoff_at="beat 5 of 9 (~55%)", interrupt="the handover is the business",
     ),
     rec(
         5, "20:00", "THE COMMERCIAL CAROUSEL",
@@ -298,6 +325,10 @@ PACK = [
              "means now: the page decides, not the advert"],
         retell="A stranger gives ten seconds and four questions, then checks the website, which "
                "is where the decision is won or lost.",
+        frame="six-sentence", hook_type="unreasonable number",
+        hook_line="Ten seconds. That is all a stranger gives you.",
+        loop="what four things must be answered inside ten seconds?",
+        payoff_at="beat 7 of 9 (~78%)", interrupt="half of them check the website next",
     ),
 ]
 
@@ -319,6 +350,17 @@ def check(records):
         public = " ".join(b["text"] for b in r["beats"]) + " " + r["caption"] \
             + " " + r["first_comment"] + " " + " ".join(r["strip_labels"]) \
             + " " + " ".join(e["text"] for e in r["element_plan"])
+        # storytelling-and-hooks.md §6/§7 — enforced, not suggested
+        st = r.get("story", {})
+        for field in ("frame", "hook_type", "hook_line", "loop", "payoff_at", "interrupt"):
+            if not st.get(field):
+                problems.append(f"{r['id']}: story sheet missing {field}")
+        if st and st.get("hook_line"):
+            words = len(st["hook_line"].split())
+            if words > 14:
+                problems.append(f"{r['id']}: hook is {words} words, limit is 14")
+            if st["hook_line"].strip() != r["beats"][0]["text"].strip():
+                problems.append(f"{r['id']}: hook line is not beat 1 — the hook must be spoken, not promised")
         hit = word.search(public)
         if hit:
             problems.append(f"{r['id']}: banned word in public copy near '{public[max(0, hit.start()-30):hit.end()+30]}'")
