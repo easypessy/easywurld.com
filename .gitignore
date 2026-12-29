@@ -110,3 +110,8 @@ tools/render/preview
 # Kept out of git: 43 MB, 1,200 files, restore commands in the index. Durable copy on Drive.
 tools/vendor/
 tools/*.tar.gz
+
+# HyperFrames + render scratch
+video/jan01/node_modules/
+video/jan01/.hyperframes/
+video/**/node_modules/

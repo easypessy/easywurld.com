@@ -85,10 +85,10 @@ PACK = [
          "FORTY MILLION", "SIX IN TEN", "NOT THE PROBLEM", "UNDERSTOOD"],
         [["easywurld", "money"], ["salary", "backup"], ["vision", "need"], ["pay"],
          ["customers"], ["forty million"], ["six in ten"], ["not the problem"], ["understood"]],
-        [("choreographed",
-          "beats 2-5 as before; beat 6: forty dots fill the frame; beat 7: six of ten bars fill "
-          "green, source strip NCC · OCT 2026 in; beat 8: the filled bars grey out; beat 9: "
-          "stopwatch with rust ring", 0.0)],
+        [("box", "40,000,000 SMALL BUSINESSES", 0.56),
+         ("box", "6 IN 10 ON BROADBAND · NCC OCT 2026", 0.69),
+         ("pill", "ATTENTION IS NOT THE PROBLEM", 0.81),
+         ("pill", "TEN SECONDS", 0.90)],
     ),
     rec(
         2, "10:00", "THE BUSINESS TEARDOWN",

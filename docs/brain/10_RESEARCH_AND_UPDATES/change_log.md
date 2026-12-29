@@ -405,6 +405,17 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 
 ---
 
+## 28 December 2026 — production started: first professor film rendered from code
+
+- `tools/video/render_prof.py` added — a Pillow + ffmpeg renderer for the professor grammar (dotted cream paper, progress strip with green/rust/dim segments, oversized Inter beat-1 then Lora captions with rust keywords, sketch boxes and black pills that build on the beat, generated host bust keyed onto the paper, identical end card held 2.5 s). 1080×1920, 25 fps, H.264.
+- **`docs/renders/JAN-01-S1.mp4` rendered** — 29.5 s, 1.1 MB, plus poster and end-card stills. **It is silent.** No voiceover, no music; that is stated on the run sheet, not hidden.
+- **HyperFrames could not render here, and the reason is recorded rather than worked around:** v0.10.81 installs and scaffolds (`video/jan01/`), but it renders HTML through headless Chrome. This sandbox has no Chrome, the `chrome-headless-shell` download host is blocked, and an extracted Chromium binary dies on `libnspr4.so` with no root to install it. Two routes are written up: render on a machine with Chrome, or use the Python renderer. **Do not maintain both for the same film.**
+- `video/host/host-neutral.png` generated (flat cartoon bust, deep green tee, matching the spec's host description) and background-keyed in the renderer; `point` and `present` poses still to make.
+- `docs/production/2027-01-run-sheet.md` added — ten ordered steps, seven QC gates, and the five things that block: **narrator voice (blocked — voice-03 was never auditioned), music, two host poses, approval of the position sentence, and the renderer decision.**
+- **First-render defect, fixed and recorded:** all builds drew into one box on the same frame. The renderer now draws only the current beat's builds; a film that fails a QC gate does not publish.
+
+---
+
 ## Decisions awaiting the owner
 
 | #   | Decision                                                                              | Blocks                             |

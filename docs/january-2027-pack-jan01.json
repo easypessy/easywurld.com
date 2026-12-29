@@ -99,9 +99,24 @@
     "pidgin_beats": [],
     "element_plan": [
       {
-        "type": "choreographed",
-        "text": "beats 2-5 as before; beat 6: forty dots fill the frame; beat 7: six of ten bars fill green, source strip NCC · OCT 2026 in; beat 8: the filled bars grey out; beat 9: stopwatch with rust ring",
-        "at_frac": 0.0
+        "type": "box",
+        "text": "40,000,000 SMALL BUSINESSES",
+        "at_frac": 0.56
+      },
+      {
+        "type": "box",
+        "text": "6 IN 10 ON BROADBAND · NCC OCT 2026",
+        "at_frac": 0.69
+      },
+      {
+        "type": "pill",
+        "text": "ATTENTION IS NOT THE PROBLEM",
+        "at_frac": 0.81
+      },
+      {
+        "type": "pill",
+        "text": "TEN SECONDS",
+        "at_frac": 0.9
       }
     ]
   },
