@@ -1,12 +1,23 @@
 # Course 01 — Marketing Strategy
 
 **Name:** Course 01 — Marketing Strategy
-**Version:** EW-C01-1229-B (M15 added)
+**Version:** EW-C01-1229-C (prerequisite wording corrected)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** DRAFT — fifteen modules written, not approved. M15 added 29 December 2026 on the owner's instruction, pending his review.
-**Depends on:** Core A · Offers Master · Addendum A · **Addendum B Part 1 (frames and hooks)** · Course 03 · Course 06 · Customer Pain Intelligence Engine
-**Prerequisites:** None. This is the first course; every other course assumes it.
+**Learner prerequisites:** **None.** This is the entry point. No earlier course completion is
+assumed, and a learner can take Course 01 first without having opened anything else.
+
+**Internal knowledge dependencies (writer's references, not learner requirements):** a few
+concepts are owned by other documents, so this course points at them rather than restating them
+in full — the above-the-fold principle (owned by **Course 02 M6**), the headline tests and the
+six-line story (owned by **Course 06 M4 and M13**), awareness levels (**Addendum A M1**), the
+frame library (**Addendum B Part 1**). **Every one of these is given a short foundational
+statement at the point of use** — M15 restates the awareness levels and names the frame it
+selects — so no learner is blocked by the order they take the courses in.
+
+**Documents it depends on:** Core A · Offers Master · Addendum A · Addendum B Parts 1 and 3 ·
+Customer Pain Intelligence Engine.
 **Type:** Service. The one that decides what the others are for.
 **Stage:** 1–2 (Academy M01–M05), extended by Stage 3 (M15, M17) and Stage 4 (M19)
 **Related:** Course 03 · Course 05 · Course 13 · Course 14
@@ -593,6 +604,8 @@ Given a real business, the learner must produce: the four strategy answers with 
 Inventing a market figure, a competitor number, a baseline or a result fails the course.
 
 ## Sources for this course
+
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
 
 Core A, Offers Master, Addendum A (owner's). Addendum B Part 1 (frames, hooks, topic selection) for M15 only. Merged Curriculum Map Part 3.3 for the Intelligence Loop. Academy modules M01–M05, M15, M17, M19, M20. Customer Pain Intelligence Engine for external evidence. No market statistic appears in this course because none has been verified.
 

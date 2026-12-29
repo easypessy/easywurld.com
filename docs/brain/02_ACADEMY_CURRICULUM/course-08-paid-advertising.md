@@ -479,6 +479,8 @@ Claiming a guaranteed result, inventing a benchmark, or reporting platform leads
 
 ## Sources for this course
 
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
+
 Course 03 (owner's), Course 06 (owner's), Addendum A (owner's), Addendum B Part 2 (draft), Academy modules M12 and M17, Merged Curriculum Map. ARCON requirements: **unverified**, to be confirmed from ARCON's current documentation before any client work.
 
 ## Open

@@ -1,11 +1,12 @@
 # Course 11 — Production and Quality Control
 
 **Name:** Course 11 — Production and Quality Control (assisted production)
-**Version:** EW-C11-1226-A
+**Version:** EW-C11-1229-B (dependency direction recorded)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** DRAFT — twelve modules written, awaiting approval
 **Depends on:** Core A · Core B · Course 06 M19 (editing ladder) · Course 10 (the gate) · Course 12 (design) · Course 07 (reporting)
+**Builds on this course:** Course 10 no longer depends on this one; the direction is one-way, here.
 **Prerequisites:** Course 06 and Course 10. Production is the last stage, not the first.
 **Type:** Cross-cutting. Not sold alone; it decides whether anything else is good.
 **Stage:** 3 (Academy M07)

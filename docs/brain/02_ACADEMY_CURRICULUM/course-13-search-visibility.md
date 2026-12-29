@@ -390,6 +390,8 @@ Promising a position, buying links or reviews, or reporting a percentage without
 
 ## Sources for this course
 
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
+
 Course 02 (owner's), Course 03 (owner's), Course 06 (owner's), Academy M11, Owner Decisions §1 on SEO placement. No keyword volume, ranking or traffic statistic is quoted in this course, because none has been checked for the Lagos market.
 
 ## Open

@@ -521,6 +521,86 @@ published, distributed or rendered on the strength of it.
   remain an **unread research input**. Nothing from them is in the skill. GitHub search for
   hook libraries returned nothing usable.
 
+## 29 December 2026 — five rulings executed; Addendum A written; renderer made compliant
+
+**The owner ruled on all five open findings and approved them as architectural decisions, not
+permission to distribute anything.** Film 1 stays blocked; no voice, render or distribution.
+
+### 1. Addendum A — Buyer Psychology (new file, 12 modules)
+
+`02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md`. Written to the owner's eleven required
+subjects plus a proof ladder and a fairness test. Every claim carries an **evidence rating**
+(Robust / Design-dependent / Weak / Contested / Craft) and the size is kept where the size is
+known:
+
+- **Loss aversion is not 2.25.** Brown et al. 2024 (607 estimates) → 1.96, ~1.74 bias-corrected;
+  Walasek et al. 2024 (raw-data refit, 19 datasets) → **1.31, CI 1.10–1.53**, with 12 of 19
+  intervals including *no aversion*; Yechiam & Zeif 2025 → ~1.07 for symmetric, unordered designs.
+- **Choice overload averages near zero.** Scheibehenne et al. 2010: 63 conditions, 50 experiments,
+  N = 5,036, **d = 0.02, CI −0.09 to 0.12**. The famous jam study's 30%/3% is 31 purchases against
+  4; the German replication (504 customers) found nothing.
+- **Charm pricing is real and smaller than its reputation.** Anderson & Simester (2003) field
+  experiments: lift fell from ~35% to ~15% to ~7% as samples grew; strongest on new items; a
+  "Sale" cue beat the ending; `$9.50` endings did not behave like `$9`.
+- **Social proof's flagship replication failed** (Bohner & Schlüter 2014, two German hotels), and
+  negative social proof backfires (Petrified Forest).
+- **Not verified, therefore not used:** scarcity. Stated as a gap rather than filled with lore.
+
+**Eight citing documents now name the file explicitly**, including the two places that had been
+citing "Addendum A M12" for months. The M12 assumption (retention here, price at M7) is flagged
+in the citation map rather than silently matched.
+
+### 2–4. Course headers and ownership
+
+- **Course 01** `EW-C01-1229-C`: header now separates **Learner prerequisites: none** from
+  **Internal knowledge dependencies**, and states every dependency is restated at the point of
+  use. The contradictory "first course / depends on 03 and 06" pairing is gone.
+- **Course 02 ⇄ 03 resolved one way: 03 → 02.** Course 03 header: "Does not depend on: Course 02".
+  Course 02 `EW-C02-1229-B` depends on 03, because a site is a set of pages.
+- **Above-the-fold four: Course 02 M6 owns them** — clear value proposition · relevant supporting
+  proof · clear next action · essential decision information, **price conditional on purpose and
+  journey**. Course 03 M4 restates and implements. The old contradiction (02 said "next step +
+  proof", 03 said "price + action") is gone.
+- **Two further cycles fixed** under the owner's stated principle: 05 ⇄ 09 (09 sits under 05) and
+  10 ⇄ 11 (compliance is the gate). **12 → 09 removed** — the "foundation" course no longer
+  depends on a production course. `EW-C05-1229-B`, `EW-C10-1229-B`, `EW-C11-1229-B`,
+  `EW-C12-1229-B`. All four keep their text; only the dependency direction changed, recorded here.
+- **Stale outline rows corrected:** Courses 10 and 11 were listed "Not yet a file / Proposed";
+  both exist.
+
+### 5. Renderer made compliant — the design rule was not weakened
+
+`tools/video/render_prof.py`:
+
+- `SAFE_TOP = 480`, `SAFE_BOTTOM = 1440` (top and bottom quarter excluded, Course 12 M8).
+- **Every text draw now goes through `note_text()`**, which raises `SystemExit` if a run leaves
+  the band. This is an assertion, not a comment.
+- Strip, segment label, wordmark and caption moved into the band; caption anchor 300 → 640.
+- **The honesty label — "Illustrated scenes. Real story." — was specified in the SOP and never
+  drawn.** It is now drawn, inside the band, and the host illustration sits entirely below the
+  band so the label never lands on a face.
+- A stray progress bar was found still drawing at y 60–66 (in the top quarter) and fixed.
+
+**Automated check:** `tools/video/check_safe_zones.py` builds a frame per beat, collects every
+text run, fails on any out-of-band run or text-on-text overlap, and writes 360×640 stills.
+Result: **PASS**, 13–14 text runs per frame, all within 480–1440. Phone-size inspection of beats
+1, 6 and 9 was done by eye after the fix.
+
+### Validation
+
+`tools/brain/validate_curriculum.py` — checks citation resolution, dependency acyclicity, module
+contiguity, above-the-fold ownership, Course 01's prerequisites and the film gate.
+Result: **0 errors**, 14 courses, dependency graph acyclic, 5 story sheets passing the library
+checks. **This is structure, not competence**, and the validator says so in its own output.
+
+### Not done, deliberately
+
+- **Film 1 remains blocked** — no content approval, no phone test, no distribution permission.
+- **The eighth division is unnamed.** `MASTER_SERVICE_COVERAGE_MATRIX.md` created as the audit
+  instrument: eight divisions × eight capabilities, **no cell assessed**, and the rule that a
+  course is not a capability. The repository names seven services; the eighth is not invented.
+- **The four Dropbox `AhaTok_personalbrandlaunch0_*.mp4` files remain unread** research input.
+
 ---
 
 ## Decisions awaiting the owner

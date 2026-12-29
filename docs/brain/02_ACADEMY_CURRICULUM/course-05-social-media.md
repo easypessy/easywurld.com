@@ -1,11 +1,12 @@
 # Course 05 — Social Media Marketing
 
 **Name:** Course 05 — Social Media Marketing
-**Version:** EW-C05-1226-A
+**Version:** EW-C05-1229-B (circular dependency removed)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** DRAFT — thirteen modules written, not approved
-**Depends on:** Core A · Brand Profile · Offers Master · Course 06 (copy) · Course 09 (production) · Course 12 (design) · Addendum B Part 2 (attention)
+**Depends on:** Core A · Brand Profile · Offers Master · Course 06 (copy) · Course 12 (design) · Addendum B Part 2 (attention)
+**Does not depend on:** Course 09. Production sits under this course, not the other way round (owner's architectural principle, 29 Dec 2026: no course may require knowledge obtainable only by finishing the course that depends on it). Course 09 still depends on this one.
 **Prerequisites:** Course 06 M9 (captions). Social media is a delivery channel; the writing comes first.
 **Type:** Service. Sellable alone.
 **Stage:** 2 (Academy M07)

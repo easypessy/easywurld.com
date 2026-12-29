@@ -1,11 +1,12 @@
 # Course 02 — Web Design and Digital Presence
 
 **Name:** Course 02 — Web Design and Digital Presence
-**Version:** EW-C02-1226-A
+**Version:** EW-C02-1229-B (above-the-fold owner; order resolved)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** DRAFT — thirteen modules written, not approved
-**Depends on:** Core A · Brand Profile · Offers Master · Course 03 (landing pages) · Course 06 (copywriting) · Course 12 (design principles)
+**Depends on:** Core A · Brand Profile · Offers Master · Course 03 (landing pages — page logic comes before site logic) · Course 06 (copywriting) · Course 12 (design principles)
+**Builds on this course:** nothing. Course 03 does not depend on this course; the dependency runs one way, in this direction (owner's ruling, 29 Dec 2026).
 **Prerequisites:** Course 06 M5–M7, or the owner's brief with facts supplied
 **Type:** Service. Sellable alone.
 **Stage:** 2 (Academy M09), with M8 carrying the SEO module moved here by the Owner Decisions
@@ -189,10 +190,17 @@ Two figures in this course are real, current and checkable, and are stated with 
 
 **Purpose.** Route people to the right page; not summarise the company.
 
-**Knowledge.** A homepage answers four things in the first screen: what this is, who it is for, what to do next, and one proof. It routes — the selling happens on service pages.
+**Knowledge.** A homepage answers the **four above-the-fold elements** in the first screen. **This course owns the canonical list** (owner's ruling, 29 Dec 2026); Course 03 M4 implements it on a single page:
+
+1. **Clear value proposition** — what this is, for whom.
+2. **Relevant supporting proof** — evidence at the rung the business can actually stand on (Addendum A M5).
+3. **Clear next action** — one.
+4. **Essential decision information** — what the buyer needs in order to decide. **Price belongs here when the page's purpose and the customer's journey require it; it is not universally required.**
+
+The homepage then does what a single page does not: it **routes**. The selling happens on service pages.
 
 **Steps.**
-1. Write the four.
+1. Write the four, in the order above, and record whether price is decision-essential here.
 2. List the routes: the two or three pages that matter.
 3. Delete everything that is neither a route nor a proof.
 4. Test the five-second question.

@@ -43,6 +43,28 @@ W, H, FPS = 1080, 1920, 25
 END_HOLD = 2.5
 M = 90
 
+# Course 12 M8 / Addendum B Part 3 M8: no text inside the top or bottom quarter.
+# The platform overlays its own UI there, so text placed there is either covered
+# or fighting the interface. These are the only text anchors the renderer may use.
+SAFE_TOP = int(H * 0.25)        # 480
+SAFE_BOTTOM = int(H * 0.75)     # 1440
+TEXT_BOXES = []                 # every text run drawn on the current frame
+
+
+def note_text(y0, height, what="text", x0=0, x1=W):
+    """Record a text run and refuse to draw it outside the safe band.
+
+    This is an assertion, not a comment: a layout change that pushes text into the
+    top or bottom quarter stops the render instead of shipping a frame that breaks
+    the design rule in Course 12 M8.
+    """
+    y1 = y0 + height
+    if y0 < SAFE_TOP or y1 > SAFE_BOTTOM:
+        raise SystemExit(
+            f"SAFE ZONE VIOLATION — {what} occupies y {y0}–{y1}, outside the permitted "
+            f"band {SAFE_TOP}–{SAFE_BOTTOM} (Course 12 M8: no text in the top or bottom quarter).")
+    TEXT_BOXES.append((y0, y1, int(x0), int(x1), what))
+
 PAPER = (251, 249, 244)
 CREAM = (251, 231, 197)
 INK = (20, 23, 15)
@@ -66,6 +88,7 @@ def ffmpeg_bin():
 
 URL = "easywurld.com.ng/free-review"
 WORDMARK = "EASYWURLD"
+HONESTY_LABEL = "Illustrated scenes. Real story."
 
 
 def f(name, size):
@@ -118,15 +141,17 @@ def load_host(path, height=None):
 
 
 def draw_strip(d, labels, active):
-    d.rectangle([0, 0, W, 76], fill=STRIP)
+    # Inside the live band: the strip sits at the top of the safe area, not in the
+    # status-bar zone it used to occupy.
+    d.rectangle([0, SAFE_TOP, W, SAFE_TOP + 76], fill=STRIP)
     n = max(len(labels), 1)
     seg = W / n
     for i, label in enumerate(labels):
         x0 = i * seg
         if i < active:
-            d.rectangle([x0 + 2, 60, x0 + seg - 2, 66], fill=GREEN)
+            d.rectangle([x0 + 2, SAFE_TOP + 60, x0 + seg - 2, SAFE_TOP + 66], fill=GREEN)
         elif i == active:
-            d.rectangle([x0 + 2, 60, x0 + seg - 2, 66], fill=RUST)
+            d.rectangle([x0 + 2, SAFE_TOP + 60, x0 + seg - 2, SAFE_TOP + 66], fill=RUST)
         txt = label.upper()
         size = 17
         font = f("Inter-SemiBold.ttf", size)
@@ -136,7 +161,8 @@ def draw_strip(d, labels, active):
         while d.textlength(txt, font=font) > seg - 16 and len(txt) > 4:
             txt = txt[:-2] + "\u2026"
         fill = (250, 248, 242) if i <= active else (120, 122, 108)
-        d.text((x0 + seg / 2 - d.textlength(txt, font=font) / 2, 24), txt, font=font, fill=fill)
+        note_text(SAFE_TOP + 24, 21, "strip label", x0 + 2, x0 + seg - 2)
+        d.text((x0 + seg / 2 - d.textlength(txt, font=font) / 2, SAFE_TOP + 24), txt, font=font, fill=fill)
 
 
 def draw_caption(d, text, rust_words, size_font, top, alpha=255, rise=0, reveal=1.0):
@@ -161,6 +187,8 @@ def draw_caption(d, text, rust_words, size_font, top, alpha=255, rise=0, reveal=
             x += dl.textlength(word + " ", font=size_font)
         y += size_font.size + 14
 
+    note_text(top, max(len(lines) * (size_font.size + 14), size_font.size + 14), "caption",
+              M, W - M)
     shown = reveal * len(words)
     for i, (word, x, y, hit) in enumerate(words):
         a = max(0.0, min(1.0, shown - i))
@@ -207,11 +235,28 @@ def draw_box(d, box, text, alpha, rise, draw_frac=1.0, text_alpha=255):
         return
     font = fit_font(d, text, x1 - x0 - 60)
     lines = wrap(d, text, font, x1 - x0 - 60)
+    note_text(y0, y1 - y0, "box", x0, x1)
     ty = y0 + ((y1 - y0) - len(lines) * (font.size + 10)) / 2
     for line in lines:
         d.text((x0 + ((x1 - x0) - d.textlength(line, font=font)) / 2, ty),
                line, font=font, fill=INK + (text_alpha,))
         ty += 46
+
+
+def draw_honesty_label(d):
+    """'Illustrated scenes. Real story.' — held, legible, inside the safe band.
+
+    Required by Addendum B Part 3 M7 and the story-sheet gate. It was specified in
+    the SOP and never drawn by this renderer until 29 December 2026.
+    """
+    text = HONESTY_LABEL
+    font = f("Inter-SemiBold.ttf", 32)
+    tw = d.textlength(text, font=font)
+    y = SAFE_BOTTOM - 60
+    pad = 16
+    note_text(y - pad, 32 + 2 * pad, "honesty label", M, M + tw + 2 * pad)
+    d.rounded_rectangle([M, y - pad, M + tw + 2 * pad, y + 32 + pad], radius=8, fill=INK)
+    d.text((M + pad, y), text, font=font, fill=CREAM)
 
 
 def draw_pill(d, cx, cy, text, alpha, scale=1.0):
@@ -222,6 +267,8 @@ def draw_pill(d, cx, cy, text, alpha, scale=1.0):
     tw = d.textlength(text, font=font)
     pad_x, pad_y = 34 * scale, 20 * scale
     hh = 34 * scale
+    note_text(cy - hh - pad_y, 2 * (hh + pad_y), "pill",
+              cx - tw / 2 - pad_x, cx + tw / 2 + pad_x)
     d.rounded_rectangle([cx - tw / 2 - pad_x, cy - hh - pad_y,
                          cx + tw / 2 + pad_x, cy + hh + pad_y],
                         radius=max(int(40 * scale), 4), fill=INK + (alpha,))
@@ -237,6 +284,7 @@ BEAT_STARTS = {}
 
 
 def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, hosts=None):
+    TEXT_BOXES.clear()
     img = base.copy()
     d = ImageDraw.Draw(img, "RGBA")
 
@@ -246,13 +294,19 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
         host = hosts.get(which) or hosts.get("neutral")
     if host is not None:
         bob = 5 * math.sin(2 * math.pi * t_film / 2.2)
-        img.paste(host, (-60, int(H - host.height + 150 + bob)), host)
+        # The host sits entirely below the text band, so the honesty label and the
+        # caption never sit on a face (Course 12 M7: the label must be legible, held).
+        img.paste(host, (-60, int(H - host.height + 280 + bob)), host)
     labels = record["strip_labels"]
     draw_strip(d, labels, beat_i)
 
-    d.text((M, 104), record["segment"].upper()[:34], font=f("Inter-SemiBold.ttf", 19), fill=RUST)
+    note_text(SAFE_TOP + 92, 24, "segment label", M, M + 420)
+    d.text((M, SAFE_TOP + 92), record["segment"].upper()[:34], font=f("Inter-SemiBold.ttf", 19), fill=RUST)
     wm = f("Inter-SemiBold.ttf", 19)
-    d.text((W - M - d.textlength(WORDMARK, font=wm), 104), WORDMARK, font=wm, fill=(120, 122, 108))
+    wm_x = W - M - d.textlength(WORDMARK, font=wm)
+    note_text(SAFE_TOP + 92, 24, "wordmark", wm_x, W - M)
+    d.text((wm_x, SAFE_TOP + 92), WORDMARK, font=wm, fill=(120, 122, 108))
+    draw_honesty_label(d)
 
     beat = record["beats"][beat_i]["text"]
     rust = record["rust_words"][beat_i] if beat_i < len(record["rust_words"]) else []
@@ -262,7 +316,7 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
     # caption entrance: words land one by one over 0.55s, never as a block
     p = min(t_in_beat / 0.55, 1.0)
     rise = int(6 * (1 - ease_out(p)))
-    layer = draw_caption(d, beat, rust, font, 300, alpha=255, rise=rise,
+    layer = draw_caption(d, beat, rust, font, SAFE_TOP + 160, alpha=255, rise=rise,
                          reveal=min(p * 1.12, 1.0))
     img.paste(layer, (0, 0), layer)
 
@@ -285,11 +339,11 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
         if el["type"] == "pill":
             # pop: starts small, overshoots about 6%, settles
             sc = 0.84 + 0.16 * ease_out(q) + 0.06 * math.sin(math.pi * q)
-            draw_pill(d, W / 2, 1190 + pills * 130, text, a, scale=sc)
+            draw_pill(d, W / 2, 1160 + pills * 120, text, a, scale=sc)
             pills += 1
         elif el["type"] == "box":
-            top = 980 + boxes * 190
-            draw_box(d, (M + 30, top, W - M - 30, top + 160), text, a, rr,
+            top = 960 + boxes * 180
+            draw_box(d, (M + 30, top, W - M - 30, top + 150), text, a, rr,
                      draw_frac=min(q / 0.7, 1.0),
                      text_alpha=int(255 * max(0.0, min((q - 0.5) / 0.5, 1.0))))
             boxes += 1
@@ -299,10 +353,12 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
 def end_card():
     img = Image.new("RGB", (W, H), GREEN)
     d = ImageDraw.Draw(img)
+    note_text(640, 210, "end card headline", M, M + 620)
     d.text((M, 640), "SIMPLIFY.", font=f("Lora-Bold.ttf", 64), fill=CREAM)
     d.text((M, 716), "OPTIMIZE.", font=f("Lora-Bold.ttf", 64), fill=CREAM)
     d.text((M, 792), "GROW.", font=f("Lora-Bold.ttf", 64), fill=CREAM)
     d.rectangle([M, 900, M + 140, 908], fill=RUST)
+    note_text(980, 104, "end card CTA", M, M + 700)
     d.text((M, 980), "Free three-point review", font=f("Inter-Regular.ttf", 40), fill=(214, 226, 216))
     d.text((M, 1044), URL, font=f("Inter-SemiBold.ttf", 40), fill=CREAM)
     return img

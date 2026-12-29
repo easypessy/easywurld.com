@@ -1,15 +1,16 @@
 # Course 03 — Landing Pages and Conversion
 
 **Name:** Course 03 — Landing Pages and Conversion
-**Version:** EW-C03-1226-A
+**Version:** EW-C03-1229-B (dependency corrected)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** DRAFT — complete first pass, not approved
-**Depends on:** Core A · Brand Profile · Offers Master · Addendum A (buyer psychology) · Course 06 M5, M8 · Course 02 (web design)
+**Depends on:** Core A · Brand Profile · Offers Master · Addendum A (buyer psychology) · Course 06 M5, M8
+**Does not depend on:** Course 02. The earlier header listed web design as a dependency; that made the pair circular. Course 02 now depends on this course, one way: a site is a set of pages, so page logic comes first. The above-the-fold principle is owned by Course 02 M6 (owner's ruling, 29 Dec 2026) and is **restated in full in M4 below**, so no learner is ever blocked by the order they take these two in.
 **Prerequisites:** Course 06 M1–M6, or the owner's brief with facts supplied
 **Type:** Service. Sellable alone or under web design.
 **Stage:** 2 (Academy M10), extended by Stage 3 (M14, M17)
-**Related:** Course 12 — Design principles (hierarchy, contrast, spacing and colour decide whether the above-fold block is read at all)
+**Related:** Course 12 — design principles (hierarchy, contrast, spacing and colour decide whether the above-fold block is read at all) · Course 02 — builds on this course
 
 ---
 
@@ -130,17 +131,25 @@ The rule: **the page must continue the sentence the visitor arrived on.** An ad 
 
 **Purpose.** Decide whether the visitor stays, in the space they see before scrolling.
 
-**Knowledge.** Four elements, in order: what this is; who it is for; what it costs or how it is quoted; one way to act. On a phone that is about five lines and one button.
+**Knowledge.** The canonical list of four is owned by **Course 02 M6**. It is restated here so this course stands alone:
+
+1. **Clear value proposition** — what this is, for whom.
+2. **Relevant supporting proof** — the evidence that makes the claim believable (Addendum A M5 ladder: never higher than the rung you can stand on).
+3. **Clear next action** — one, reachable by a thumb.
+4. **Essential decision information** — the facts a buyer needs to decide. **Price is one of these where the page's purpose and the journey call for it, and it is not universally required above the fold.** A quote-based service may carry the quoting basis instead of a figure; a fixed-price product should show the price.
+
+On a phone that is about five lines and one button. What differs between a page and a site is not the four — it is the routing, which is Course 02's subject.
 
 **Steps.**
-1. Write the four.
-2. Delete every word that is not one of the four.
-3. Place the action so a thumb reaches it without scrolling.
-4. Test at 360 pixels, on a slow connection, with images off.
+1. Write the four, in the order above.
+2. Decide, and record, whether price is essential decision information here or whether the quoting basis is — and why.
+3. Delete every word that is not one of the four.
+4. Place the action so a thumb reaches it without scrolling.
+5. Test at 360 pixels, on a slow connection, with images off.
 
 **Checks.**
 - Can a stranger say what is sold after five seconds?
-- Is the price or the quoting basis visible?
+- Is price shown where it is decision-essential, or the quoting basis shown where it is not — and is that choice written down?
 - Is there exactly one action above the fold?
 - Does it survive with images off?
 
@@ -351,7 +360,7 @@ The rule: **the page must continue the sentence the visitor arrived on.** An ad 
 
 **Lagos notes.** Measure on a real device and a real network — not a desktop with fibre. Say which device and which network in the report.
 
-**Sources.** Course 02. Routing Index.
+**Sources.** Course 02 M6 (canonical owner of the four). Addendum A M5 (proof ladder). Routing Index.
 
 **Prerequisites.** M9.
 
@@ -469,6 +478,8 @@ From a cold page and a brief, the learner must produce: the one-action sentence;
 Fabricating a result, a benchmark, a testimonial or a measurement fails the whole course.
 
 ## Sources for this course
+
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
 
 Course 06 (owner's). Addendum A (owner's). Course 02 web design (owner's). Academy modules M10 and M17. No external benchmark is used or quoted anywhere in this course.
 

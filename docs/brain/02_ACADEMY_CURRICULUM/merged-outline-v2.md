@@ -90,8 +90,8 @@ Types follow v1 Part A1. A production skill is never sold on its own.
 | 07 | Reports and presentations | Service | Standalone | Course 07 playbook (kept) | Playbook |
 | 08 | Paid advertising | Channel skill | 01; not sold separately yet | Course 08 playbook (kept) | Playbook |
 | 09 | Carousel and video production | Production skill | 05 and 06 | Course 09 playbook (kept) | Playbook |
-| 10 | Copyright, licensing and compliance | Cross-cutting | All courses | Not yet a file | Proposed |
-| 11 | AI-assisted production and quality control | Cross-cutting | All courses | Not yet a file | Proposed |
+| 10 | Copyright, licensing and compliance | Cross-cutting | All courses | `course-10-copyright-compliance.md` (written, awaiting approval) | **Written** |
+| 11 | AI-assisted production and quality control | Cross-cutting | All courses | `course-11-production-quality-control.md` (written, awaiting approval) | **Written** |
 | **12** | **Brand strategy and identity** | Service | Standalone | Academy M06. Brand Profile holds values, not teaching | **New** |
 | **13** | **Search visibility and answer engines** | Channel skill | 01 and 02 | Academy M11. Only Course 01 M6 today | **New** |
 | **14** | **Sales and conversion conversations** | Service | Standalone; links to 01, 06 | Academy M16 | **New** |
@@ -229,3 +229,5 @@ Owner records here, with date and evidence. This is the log the Skill Ladders Pa
 | — | Stage 1 L1 gate, Course 06 | **Awaiting owner verdict** |
 roof.md`. |
 | — | Stage 1 L1 gate, Course 06 | **Awaiting owner verdict** |
+
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.

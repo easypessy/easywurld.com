@@ -491,6 +491,8 @@ Publishing a piece with an unverified figure, an unpermitted face, or "AI" wordi
 
 ## Sources for this course
 
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
+
 Course 05 and Course 06 (owner's). Addendum B Part 1 and 2 (draft, pending the length edits). Routing Index (levels and frame dimensions retained; durations and counts superseded by the Amendment). Course 12 (design principles). Owner rulings of 26 Dec 2026.
 
 ## Open

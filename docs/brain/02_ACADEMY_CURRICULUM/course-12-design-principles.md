@@ -1,11 +1,12 @@
 # Course 12 — Design Principles
 
 **Name:** Course 12 — Design Principles
-**Version:** EW-C12-1226-A
+**Version:** EW-C12-1229-B (foundation status made true)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** **APPROVED** by the owner on 26 December 2026 (Owner Decisions ruling 16) — twelve modules, open to further amendment
-**Depends on:** Core A · Brand Profile · Addendum B Part 3 (design) · Course 06 (copy) · Course 09 (production)
+**Depends on:** Core A · Brand Profile · Addendum B Part 3 (`addendum-b-part3-design-reference.md`) · Course 06 (copy)
+**Does not depend on:** Course 09. This header called itself the foundation course while listing a production course as a dependency — a contradiction, and one half of a 09↔12 cycle. Production references design; design does not require production.
 **Prerequisites:** None. This is the foundation course others cite.
 **Type:** Cross-cutting. Never sold alone — it is what makes Courses 02, 03, 05, 06 and 09 land.
 **Stage:** 2 (Academy M06 design, extended)

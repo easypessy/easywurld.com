@@ -438,6 +438,8 @@ A discount without a scope reduction, an invented deadline, a fake trust claim, 
 
 ## Sources for this course
 
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
+
 Core A §5, §7, §8, §9 (owner's). Addendum A (owner's). Course 06 M10–M11 (owner's). Course 03 M7. Academy M16. Offers Master for every figure, which is not reproduced here.
 
 ## Open

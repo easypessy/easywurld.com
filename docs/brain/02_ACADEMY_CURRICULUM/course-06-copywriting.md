@@ -723,6 +723,8 @@ Anything invented anywhere fails the whole test. That single rule matters more t
 
 ## Sources for this course
 
+- **Addendum A — Buyer Psychology:** `02_ACADEMY_CURRICULUM/addendum-a-buyer-psychology.md` (M1 awareness and sophistication · M3 risk and trust · M5 the proof ladder). Cited here since this document was written; the file now exists.
+
 Course 06 playbook and Library 06 (owner's). Addendum A and Addendum B (**approved**, Owner Decisions ruling 13). Schwartz, Dry, Ogilvy, Cialdini, McKee, Miller — principles only, no text copied. The elephchild@gmail.com course: **permission given by its owner; usable except his client stories, which may not be quoted, adapted or republished** (ruling 14). Sugarman's handbook: principle-only. See `10_RESEARCH_AND_UPDATES/source_register.md`.
 
 ## Open

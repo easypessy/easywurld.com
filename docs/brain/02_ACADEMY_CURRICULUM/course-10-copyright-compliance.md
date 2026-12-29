@@ -1,11 +1,12 @@
 # Course 10 — Copyright, Licensing and Compliance
 
 **Name:** Course 10 — Copyright, Licensing and Compliance
-**Version:** EW-C10-1226-A
+**Version:** EW-C10-1229-B (mutual dependency removed)
 **Date:** 26 December 2026
 **Owner:** Shocker
 **Status:** DRAFT — twelve modules written, awaiting approval
-**Depends on:** Core A · Course 02 · Course 06 · Course 09 · Course 11 · Course 13
+**Depends on:** Core A · Course 02 · Course 06 · Course 09 · Course 13
+**Does not depend on:** Course 11. It listed production quality control as a dependency while Course 11 lists this course as its gate — a cycle (10↔11). Compliance is the gate; QC is checked against it.
 **Prerequisites:** None. This course gates every other course, so it is read before any work is published, not after.
 **Type:** Cross-cutting. Not sold alone; it makes everything else sellable.
 **Stage:** 3 (Academy M07)
