@@ -50,10 +50,10 @@ Narration ≈ 28 s plus pauses. One visual per beat, no filler shots.
 3. Retold in one sentence — **passes**, see above.
 4. Hook is the first spoken line and the loop opens in the first third — **passes** (loop planted at beat 1, payoff at beat 6).
 5. The turn is a real turn — **passes**: being *seen* is cheap; being *understood* is the scarce thing.
-6. Numbers labelled and local — **fails**: the film itself makes no sourced claim, so the caption carries no number rather than a borrowed one.
+6. Numbers labelled and local — **passes with a caveat**: beat 7 speaks two Nigerian figures (about forty million small businesses, six in ten on broadband). They are sourced in the caption as NBS/SMEDAN and NCC Industry Statistics, October 2026, and they are Nigeria's, not another country's. The caveat: the source is written, not spoken, so a viewer who reads nothing takes the numbers on trust.
 7. Listed, not buried — **what still fails:**
    - **No measured retention data of our own.** The opening follows the skill file, not our own audience data.
-   - **The founder is the only witness.** Honest, and thin on outside proof.
+   - **The founder is the only witness** for everything except beat 7's two figures. Honest, and thin on outside proof.
    - **No licensed music bed chosen yet.**
    - **Phone test not done.** That is yours: 2–3 audience people, sound on, on a phone.
 
