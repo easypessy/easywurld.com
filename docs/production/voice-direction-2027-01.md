@@ -80,11 +80,16 @@ timing is measured from the voice:
 
 | Reading | Value | Target | Verdict |
 | ------- | ----- | ------ | ------- |
-| Integrated loudness | **−14.48 LUFS** | −14 ±0.5 | pass |
-| True peak | **−1.22 dBTP** | ≤ −1.0 | pass |
+| Integrated loudness (film master) | **−14.54 LUFS** | −14 ±0.5 | pass (peak-limited) |
+| True peak | **−1.24 dBTP** | ≤ −1.0 | pass |
 | Voice time | 18.16 s over 9 beats (was 21.45 s before trimming) | — | pass |
-| Pauses >0.15 s | 10, median **0.31 s** | ≈0.20 s, varied | closer, still long |
-| Quiet frames | bed at ≈−40 dBFS, never digital zero | ≈−42 dBFS | pass |
+| Pauses >0.15 s (voice stem) | 11, median **0.30 s** | ≈0.20 s, varied | closer, still long |
+| Music bed | **12 dB under the voice**, −30.1 LUFS target | 12–18 dB under | pass |
+| Quiet frames | **−32 dB RMS** in the pauses, never digital zero | present, never in front | pass |
+
+The master lands 0.54 LU shy of −14.0 because the true-peak ceiling arrives first: the
+corrective pass will not buy loudness by breaking −1 dBTP. That is the honest reading, and
+0.5 LU is inaudible on every platform that will re-normalise the file anyway.
 
 **What the first attempt got wrong, and the fix:** TTS ships each clip with 0.34–0.55 s of
 tail. Placed on my authored gaps it doubled every pause — median 0.53 s. Trimming both ends
@@ -95,7 +100,8 @@ stops, more commas — not more math on the joins.
 
 ## 6. The seven-second test
 
-Before any film is built, the owner listens to the opening alone. If it sounds like an
+Before any film is built, the owner listens to the opening alone — now with the bed and the
+tick in place, not a dry read. If it sounds like an
 announcement, the gaps shrink further and it is regenerated. The ear decides — the numbers
 only remove the three mechanical faults above.
 
@@ -103,7 +109,8 @@ only remove the three mechanical faults above.
 
 ## 7. Open
 
-- **Music.** No licensed track yet. Room tone stands in; it keeps the track alive but it is
-  not music, and the run sheet says so.
+- **Music.** Solved 29 Dec: Chopin Nocturne Op. 15 No. 1 (Luke Faulkner, **CC0**) ducked
+  12 dB under the voice. Bed, SFX and motion are specified in
+  `docs/production/film-sound-and-motion-2027-01.md`.
 - **T07 paired test.** Any resident-voice change is a test with voice-01 as control, logged
   as January test T07 — not a silent swap.

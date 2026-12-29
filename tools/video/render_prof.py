@@ -137,22 +137,41 @@ def draw_strip(d, labels, active):
         d.text((x0 + seg / 2 - d.textlength(txt, font=font) / 2, 24), txt, font=font, fill=fill)
 
 
-def draw_caption(d, text, rust_words, size_font, top, alpha=255, rise=0):
-    """Caption in the upper zone; rust words picked out."""
+def draw_caption(d, text, rust_words, size_font, top, alpha=255, rise=0, reveal=1.0):
+    """Caption in the upper zone, words arriving one after another.
+
+    Nothing appears as a block: each word fades up 10px and lands, rust keywords
+    get an underline that draws itself on, left to right, as the word settles.
+    """
     y = top + rise
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dl = ImageDraw.Draw(layer)
     max_w = W - 2 * M
     lines = wrap(dl, text, size_font, max_w)
+
+    words = []
     for line in lines:
         x = M
         for word in line.split(" "):
             core = word.strip(".,:;!?").lower()
             hit = any(core == r.lower() or core.startswith(r.lower()) for r in rust_words)
-            fill = RUST + (alpha,) if hit else INK + (alpha,)
-            dl.text((x, y), word + " ", font=size_font, fill=fill)
+            words.append((word, x, y, hit))
             x += dl.textlength(word + " ", font=size_font)
         y += size_font.size + 14
+
+    shown = reveal * len(words)
+    for i, (word, x, y, hit) in enumerate(words):
+        a = max(0.0, min(1.0, shown - i))
+        if a <= 0:
+            continue
+        e = ease_out(a)
+        dy = int(10 * (1 - e))
+        fill = RUST + (int(alpha * a),) if hit else INK + (int(alpha * a),)
+        dl.text((x, y + dy), word + " ", font=size_font, fill=fill)
+        if hit:
+            w = dl.textlength(word, font=size_font) * e
+            base_y = y + dy + size_font.size + 8
+            dl.line([x, base_y, x + w, base_y], fill=RUST + (int(alpha * a),), width=6)
     return layer
 
 
@@ -165,32 +184,46 @@ def fit_font(d, text, max_w, start=34, floor=20):
     return font
 
 
-def draw_box(d, box, text, alpha, rise):
+def draw_box(d, box, text, alpha, rise, draw_frac=1.0, text_alpha=255):
+    """Sketch box whose border is drawn on, then the words settle inside it."""
     x0, y0, x1, y1 = box
     y0 += rise
     y1 += rise
-    for i in range(x0, x1, 16):  # dashed rust border
-        d.line([i, y0, min(i + 9, x1), y0], fill=RUST + (alpha,), width=4)
-        d.line([i, y1, min(i + 9, x1), y1], fill=RUST + (alpha,), width=4)
+    a = int(alpha * min(draw_frac * 1.4, 1.0))
+    segs = []
+    for i in range(x0, x1, 16):  # dashed rust border, laid down as a path
+        segs.append((i, y0, min(i + 9, x1), y0))
+        segs.append((i, y1, min(i + 9, x1), y1))
     for i in range(y0, y1, 16):
-        d.line([x0, i, x0, min(i + 9, y1)], fill=RUST + (alpha,), width=4)
-        d.line([x1, i, x1, min(i + 9, y1)], fill=RUST + (alpha,), width=4)
+        segs.append((x0, i, x0, min(i + 9, y1)))
+        segs.append((x1, i, x1, min(i + 9, y1)))
+    upto = int(len(segs) * min(draw_frac, 1.0))
+    for seg in segs[:upto]:
+        d.line(list(seg), fill=RUST + (a,), width=4)
+
+    if text_alpha <= 0:
+        return
     font = fit_font(d, text, x1 - x0 - 60)
     lines = wrap(d, text, font, x1 - x0 - 60)
     ty = y0 + ((y1 - y0) - len(lines) * (font.size + 10)) / 2
     for line in lines:
-        d.text((x0 + ((x1 - x0) - d.textlength(line, font=font)) / 2, ty), line,
-               font=font, fill=INK + (alpha,))
+        d.text((x0 + ((x1 - x0) - d.textlength(line, font=font)) / 2, ty),
+               line, font=font, fill=INK + (text_alpha,))
         ty += 46
 
 
-def draw_pill(d, cx, cy, text, alpha):
+def draw_pill(d, cx, cy, text, alpha, scale=1.0):
+    """Black keyword pill that pops: grows past its size, then settles."""
     font = fit_font(d, text, W - 2 * M - 100)
+    if scale != 1.0:
+        font = f("Inter-SemiBold.ttf", max(int(font.size * scale), 10))
     tw = d.textlength(text, font=font)
-    pad_x, pad_y = 34, 20
-    d.rounded_rectangle([cx - tw / 2 - pad_x, cy - 34 - pad_y, cx + tw / 2 + pad_x, cy + 34 + pad_y],
-                        radius=40, fill=INK + (alpha,))
-    d.text((cx - tw / 2, cy - 24), text, font=font, fill=CREAM + (alpha,))
+    pad_x, pad_y = 34 * scale, 20 * scale
+    hh = 34 * scale
+    d.rounded_rectangle([cx - tw / 2 - pad_x, cy - hh - pad_y,
+                         cx + tw / 2 + pad_x, cy + hh + pad_y],
+                        radius=max(int(40 * scale), 4), fill=INK + (alpha,))
+    d.text((cx - tw / 2, cy - hh + 10 * scale), text, font=font, fill=CREAM + (alpha,))
 
 
 def ease_out(t):
@@ -224,11 +257,11 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
     size = 78 if beat_i == 0 else 60
     font = f("Inter-SemiBold.ttf", size) if beat_i == 0 else f("Lora-Bold.ttf", size)
 
-    # caption entrance: rise 24px + fade over 0.3s
-    p = min(t_in_beat / 0.3, 1.0)
-    alpha = int(255 * p)
-    rise = int(24 * (1 - ease_out(p)))
-    layer = draw_caption(d, beat, rust, font, 300, alpha=alpha, rise=rise)
+    # caption entrance: words land one by one over 0.55s, never as a block
+    p = min(t_in_beat / 0.55, 1.0)
+    rise = int(6 * (1 - ease_out(p)))
+    layer = draw_caption(d, beat, rust, font, 300, alpha=255, rise=rise,
+                         reveal=min(p * 1.12, 1.0))
     img.paste(layer, (0, 0), layer)
 
     # builds: only this beat's elements, sliding up into place as they arrive
@@ -243,16 +276,20 @@ def build_frame(base, record, beat_i, t_in_beat, beat_len, t_film, host=None, ho
                 owner = i
         if owner != beat_i or t_film < at - 0.45:
             continue
-        q = min((t_film - (at - 0.45)) / 0.45, 1.0)
-        a = int(255 * ease_out(q))
+        q = min((t_film - (at - 0.45)) / 0.60, 1.0)
+        a = int(255 * min(q * 2.2, 1.0))
         rr = int(56 * (1 - ease_out(q)))
         text = el["text"].upper()
         if el["type"] == "pill":
-            draw_pill(d, W / 2, 1190 + pills * 130, text, a)
+            # pop: starts small, overshoots about 6%, settles
+            sc = 0.84 + 0.16 * ease_out(q) + 0.06 * math.sin(math.pi * q)
+            draw_pill(d, W / 2, 1190 + pills * 130, text, a, scale=sc)
             pills += 1
         elif el["type"] == "box":
             top = 980 + boxes * 190
-            draw_box(d, (M + 30, top, W - M - 30, top + 160), text, a, rr)
+            draw_box(d, (M + 30, top, W - M - 30, top + 160), text, a, rr,
+                     draw_frac=min(q / 0.7, 1.0),
+                     text_alpha=int(255 * max(0.0, min((q - 0.5) / 0.5, 1.0))))
             boxes += 1
     return img
 

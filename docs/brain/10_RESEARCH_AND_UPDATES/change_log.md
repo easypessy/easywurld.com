@@ -425,6 +425,15 @@ The owner added `Easywurld_Global_Business_Intelligence_Research_Skill_January_2
 - **Defect found by measuring, not by listening:** every TTS clip ships 0.34–0.55 s of tail, which stacked on the authored gaps and doubled every pause (median 0.53 s). Trimming both ends took 3.3 s of dead air out of a 21 s read. **The residual gap to the reference (0.19 s) is inside the clips**, so the next lever is punctuation per Standard 01, not more maths on the joins.
 - `docs/renders/JAN-01-S1.mp4` re-rendered with sound: 23.4 s, 1.5 MB. Still no music — the bed is room tone, and the run sheet says so.
 
+## 29 December 2026 — the film gets music, marks and motion
+
+- **A classical bed, licensed, not assumed.** `video/music/chopin-nocturne-op15-no1.mp3` — Chopin Nocturne Op. 15 No. 1, performed by Luke Faulkner (Musopen), recording **CC0 1.0**, composition public domain. `video/music/CREDITS.md` holds the proof and the Commons/Musopen links; Satie's Gymnopédie No. 1 (Robin Alciatore, public domain) rides along as the spare. No royalty-free library, no unclear terms, no recurring cost.
+- **`tools/video/build_audio.py` now builds the film mix, not just the voice.** Music enters 6 s into the piece, is measured per render and parked **12 dB under the voice**, is **sidechain-ducked** (threshold 0.025, 6:1, 25 ms / 420 ms) so it steps back for every word, and fades at both ends. Two SFX, generated from sine and noise so they carry no licence: a pencil **tick** on each beat start and a **whoosh** under the open and the end card.
+- **Measured:** voice −18.1 LUFS, bed target −30.1 LUFS, quiet pauses at **−32 dB RMS** against a voice at −13 dB — audible, never in front. Film master −14.54 LUFS / −1.24 dBTP: the peak ceiling is what stops it landing exactly on −14.0, and the meter says so rather than a claim.
+- **The frames move now.** Captions land one word at a time with a rust underline that draws itself; sketch boxes have their dashed border drawn on before the words fade inside; keyword pills pop past size and settle. Every motion starts 0.45 s before its line so it has settled when the voice arrives. Verified frame by frame at 0.18/0.42/11.85/12.35/17.1/17.35 s.
+- `docs/production/film-sound-and-motion-2027-01.md` added — the bed, the SFX map and the motion table, so S2–S5 follow it instead of reinventing it.
+- `docs/renders/JAN-01-S1.mp4` re-cut with music, SFX and motion: 23.4 s, 1.6 MB.
+
 ---
 
 ## Decisions awaiting the owner
