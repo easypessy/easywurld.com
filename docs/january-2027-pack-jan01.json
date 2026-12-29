@@ -16,11 +16,7 @@
         "pidgin": false
       },
       {
-        "text": "No salary waiting. No backup.",
-        "pidgin": false
-      },
-      {
-        "text": "One laptop.",
+        "text": "No salary waiting. No backup. One laptop.",
         "pidgin": false
       },
       {
@@ -28,7 +24,7 @@
         "pidgin": false
       },
       {
-        "text": "So I went looking for what businesses pay for.",
+        "text": "So I looked for what businesses pay for.",
         "pidgin": false
       },
       {
@@ -36,28 +32,37 @@
         "pidgin": false
       },
       {
-        "text": "And customers come from two places.",
+        "text": "There are about forty million small businesses here.",
         "pidgin": false
       },
       {
-        "text": "That is the honest start.",
+        "text": "Six in ten people are now on broadband.",
+        "pidgin": false
+      },
+      {
+        "text": "So attention is not the problem any more.",
+        "pidgin": false
+      },
+      {
+        "text": "Being understood in ten seconds is.",
         "pidgin": false
       }
     ],
-    "caption": "I started Easywurld because I needed money.\n\nNo salary waiting. No backup. One laptop.\n\nIt was not a vision. It was a need. So I went looking for what businesses actually pay for — and the answer was the same every time: customers, and the two things that bring them, marketing and sales.\n\nThat is the honest start. Whether it became something bigger is the rest of this week.\n\nFree three-point review of your website, no call needed: easywurld.com.ng/free-review\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
+    "caption": "I started Easywurld because I needed money.\n\nNo salary waiting. No backup. One laptop. It was not a vision, it was a need — so I went looking for what businesses actually pay for. The answer was always the same: customers.\n\nHere is what changed since I started. Nigeria has about forty million small businesses (NBS/SMEDAN), and six in ten people now have broadband, per the NCC's October 2026 statistics. Attention is no longer the scarce thing.\n\nBeing understood in ten seconds is. That is the only thing I work on now.\n\nFree three-point review of your website, no call needed: easywurld.com.ng/free-review\n\nSources: NCC Industry Statistics, October 2026 · NBS/SMEDAN MSME survey\n\n#Easywurld #LagosBusiness #SmallBusinessNigeria #MarketingNigeria",
     "first_comment": "Money first, mission second. I will keep telling it in that order.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "STARTED",
       "NO SALARY",
       "ONE LAPTOP",
       "NOT A VISION",
-      "WENT LOOKING",
       "SAME ANSWER",
-      "MARKETING SALES",
-      "HONEST START"
+      "FORTY MILLION",
+      "SIX IN TEN",
+      "NOT THE PROBLEM",
+      "UNDERSTOOD"
     ],
     "rust_words": [
       [
@@ -69,31 +74,33 @@
         "backup"
       ],
       [
-        "one laptop"
-      ],
-      [
         "vision",
         "need"
       ],
       [
-        "businesses",
         "pay"
       ],
       [
         "customers"
       ],
       [
-        "two places"
+        "forty million"
       ],
       [
-        "honest"
+        "six in ten"
+      ],
+      [
+        "not the problem"
+      ],
+      [
+        "understood"
       ]
     ],
     "pidgin_beats": [],
     "element_plan": [
       {
         "type": "choreographed",
-        "text": "beat 2: dashed rust box struck through; beat 3: laptop sketch; beat 4: vision/need columns, need ticked; beat 5: magnifier; beat 6: black pill CUSTOMERS; beat 7: MARKETING -> SALES boxes; beat 8: rust rule",
+        "text": "beats 2-5 as before; beat 6: forty dots fill the frame; beat 7: six of ten bars fill green, source strip NCC · OCT 2026 in; beat 8: the filled bars grey out; beat 9: stopwatch with rust ring",
         "at_frac": 0.0
       }
     ]
@@ -142,7 +149,7 @@
     "caption": "Read a bio like this one and you still cannot say what the business does.\n\n\"A dynamic, customer-centric solutions provider.\" Three adjectives, no sentence.\n\nThree questions do the work: what do you sell, who is it for, what happens next. Answer them in that order and the paragraph collapses into one line — \"We install solar inverters in Lekki and Ajah.\"\n\nFictional business, labelled on screen. No client named, no result claimed.\n\nFree three-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "The three questions, in order: what · who · next. That order is the whole fix.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "READ THIS BIO",
@@ -234,39 +241,34 @@
         "pidgin": false
       },
       {
+        "text": "Four in ten informal businesses earn under ten thousand naira a day.",
+        "pidgin": false
+      },
+      {
+        "text": "Every hour retyping an answer comes out of that.",
+        "pidgin": false
+      },
+      {
         "text": "Write the answer once. Save it.",
-        "pidgin": false
-      },
-      {
-        "text": "Send it in one tap.",
-        "pidgin": false
-      },
-      {
-        "text": "The repeating part can be automated.",
         "pidgin": false
       },
       {
         "text": "The judgement stays with a person.",
         "pidgin": false
-      },
-      {
-        "text": "One hour to set up. It stays set up.",
-        "pidgin": false
       }
     ],
-    "caption": "Every business answers the same five questions all day. Price. Delivery. Location. Opening hours. Do you take small jobs.\n\nAnswering them by hand is not service. It is a queue.\n\nWrite each answer once, save it, send it in one tap. The repeating part can be automated. The judgement stays with a person — the odd request, the discount, the complaint.\n\nOne hour to set up. It stays set up.\n\nFree three-point review: easywurld.com.ng/free-review\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "caption": "Every business answers the same five questions all day. Price. Delivery. Location. Opening hours. Do you take small jobs.\n\nAnswering them by hand is not service. It is a queue — and the queue is expensive. Moniepoint's 2025 informal-economy report found 38% of informal operators earning under ₦10,000 a day.\n\nWrite each answer once, save it, send it in one tap. The repeating part can be automated. The judgement stays with a person — the odd request, the discount, the complaint.\n\nOne hour to set up. It stays set up.\n\nFree three-point review: easywurld.com.ng/free-review\n\nSource: Moniepoint, 2025 Nigerian Informal Economy Report\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "Write the five answers down first. Automating a bad answer just makes the queue faster.",
     "cta": "easywurld.com.ng/free-review",
-    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "SAME QUESTION",
       "ALL DAY",
-      "PRICE WHERE",
       "NOT SERVICE",
       "A QUEUE",
+      "TEN THOUSAND",
       "WRITE ONCE",
-      "ONE TAP",
       "A PERSON DECIDES"
     ],
     "rust_words": [
@@ -282,20 +284,17 @@
         "queue"
       ],
       [
+        "four in ten"
+      ],
+      [
+        "comes out of that"
+      ],
+      [
         "once"
-      ],
-      [
-        "one tap"
-      ],
-      [
-        "automated"
       ],
       [
         "judgement",
         "person"
-      ],
-      [
-        "one hour"
       ]
     ],
     "pidgin_beats": [],
@@ -306,19 +305,19 @@
         "at_frac": 0.0
       },
       {
-        "type": "box",
-        "text": "SAVED REPLY",
-        "at_frac": 0.45
-      },
-      {
         "type": "pill",
         "text": "THE QUEUE",
-        "at_frac": 0.25
+        "at_frac": 0.42
       },
       {
-        "type": "pill",
-        "text": "ONE TAP",
-        "at_frac": 0.62
+        "type": "box",
+        "text": "38 IN 100 · UNDER ₦10,000 A DAY",
+        "at_frac": 0.55
+      },
+      {
+        "type": "box",
+        "text": "SAVED REPLY",
+        "at_frac": 0.78
       }
     ]
   },
@@ -351,7 +350,7 @@
         "pidgin": false
       },
       {
-        "text": "One page. Changed the day it changes.",
+        "text": "Three in four only trust the last three months.",
         "pidgin": false
       },
       {
@@ -363,17 +362,17 @@
         "pidgin": false
       }
     ],
-    "caption": "If it is not written, it did not happen.\n\nMost Lagos businesses carry their address, hours, prices and boundaries in one person's head. When that person travels, the business cannot answer a stranger.\n\nFour facts on one page, changed the day they change, will outlast any memory in the building.\n\nOur nine-point handover is public. Read it before you pay anyone, including us: easywurld.com.ng/handover\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "caption": "If it is not written, it did not happen.\n\nMost Lagos businesses carry their address, hours, prices and boundaries in one person's head. When that person travels, the business cannot answer a stranger.\n\nRecords go stale the way reviews do. In BrightLocal's 2026 survey of 1,002 US adults, 74% said they only trust reviews written in the last three months — which is a sentence about maintenance, not marketing. A profile last touched in March is already old.\n\nFour facts on one page, changed the day they change, will outlast any memory in the building. Our nine-point handover is public: easywurld.com.ng/handover\n\nRead it before you pay anyone, including us.\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "The nine points, in writing, before money moves: easywurld.com.ng/handover",
     "cta": "easywurld.com.ng/handover",
-    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "NOT WRITTEN",
       "ONE HEAD",
       "GOES WITH THEM",
       "FOUR FACTS",
-      "ONE PAGE",
+      "LAST THREE MONTHS",
       "NINE POINTS",
       "BEFORE YOU PAY"
     ],
@@ -392,7 +391,7 @@
         "hours"
       ],
       [
-        "one page"
+        "last three months"
       ],
       [
         "nine-point"
@@ -411,17 +410,17 @@
       {
         "type": "box",
         "text": "ADDRESS · HOURS · PRICES · BOUNDARIES",
-        "at_frac": 0.45
+        "at_frac": 0.42
+      },
+      {
+        "type": "box",
+        "text": "12 MONTHS · 9 GREYED",
+        "at_frac": 0.58
       },
       {
         "type": "pill",
         "text": "9 POINTS",
-        "at_frac": 0.72
-      },
-      {
-        "type": "choreographed",
-        "text": "beat 3: head sketch slides off frame and the box empties; beat 5: date stamp on the page",
-        "at_frac": 0.0
+        "at_frac": 0.82
       }
     ]
   },
@@ -450,19 +449,19 @@
         "pidgin": false
       },
       {
-        "text": "Three. Where you actually work.",
+        "text": "Three. What happens after they send.",
         "pidgin": false
       },
       {
-        "text": "Four. What happens after they send.",
+        "text": "Four. Where you actually work.",
         "pidgin": false
       },
       {
-        "text": "Five. Who you are not for.",
+        "text": "Half of them check your website next.",
         "pidgin": false
       },
       {
-        "text": "Most pages answer one of the five.",
+        "text": "That is where the decision is lost.",
         "pidgin": false
       },
       {
@@ -470,19 +469,19 @@
         "pidgin": false
       }
     ],
-    "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nFive things they check in that time: what you sell, what it costs, where you work, what happens after they send, and who you are not for.\n\nMost pages answer one of the five.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
+    "caption": "Ten seconds is what a stranger gives your page before deciding whether to read on.\n\nThe path is longer than most owners think. In BrightLocal's 2026 survey of 1,002 US adults, 54% visited the business's website after reading positive reviews — up from 32% in 2019. The review earns the click. The page has to keep it.\n\nWhat they check: what you sell, what it costs, what happens after they send, where you work, and who you are not for. Most pages answer one of the five.\n\nThe January guides take one gap each and close it. ₦5,000, complete. All nine: easywurld.com.ng/offers\n\nSource: BrightLocal Local Consumer Review Survey 2026 (US, n=1,002)\n\n#LagosBusiness #SmallBusinessNigeria #Easywurld",
     "first_comment": "All nine guides, ₦5,000 each, nothing hidden: easywurld.com.ng/offers",
     "cta": "easywurld.com.ng/offers",
-    "status": "rewritten 2026-12-28 — professor copy, awaiting owner approval",
+    "status": "rewritten 2026-12-28 v2 — professor copy + sourced line, awaiting owner approval",
     "render_status": "not rendered — needs re-render with this copy",
     "strip_labels": [
       "TEN SECONDS",
       "WHAT YOU SELL",
       "THE PRICE",
-      "WHERE",
       "AFTER SEND",
-      "NOT FOR",
-      "FIVE GAPS",
+      "WHERE",
+      "HALF CHECK",
+      "LOST HERE",
       "FIVE THOUSAND"
     ],
     "rust_words": [
@@ -496,16 +495,16 @@
         "price"
       ],
       [
-        "where"
-      ],
-      [
         "after"
       ],
       [
-        "not for"
+        "where"
       ],
       [
-        "one of the five"
+        "half"
+      ],
+      [
+        "decision"
       ],
       [
         "5,000"
@@ -521,11 +520,11 @@
       {
         "type": "box",
         "text": "CARD 6 — THE OFFER",
-        "at_frac": 0.85
+        "at_frac": 0.88
       },
       {
         "type": "choreographed",
-        "text": "cards 2-6 build one line each; beat 7 shows five boxes with one ticked; beat 8 shows the price card",
+        "text": "cards 2-5 build one line each; beat 6: phone-in-hand card plus source strip BRIGHTLOCAL · US · 2026; beat 7: five boxes, one crossed; beat 8: price card",
         "at_frac": 0.0
       }
     ]

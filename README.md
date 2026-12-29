@@ -156,6 +156,12 @@ is the standing system it plugs into.
 is the audit behind it: the five engines (found, feed, direct WhatsApp, direct
 email, repeat), the funnel as it is actually coded — including the fact that
 nothing between "post" and "paid" is measured — and what to build in what order.
+**[docs/research/2027-01-positioning.md](docs/research/2027-01-positioning.md)** is what
+the January posts now argue — *attention is cheap, being understood is not* — with every
+number in **[docs/research/2027-01-evidence-register.md](docs/research/2027-01-evidence-register.md)**
+sourced, dated, sampled and classified. US survey figures are labelled as US on screen and
+in the caption; no Nigerian rate is quoted that we did not find a Nigerian source for.
+
 Its §5 is the answer to posting five times a day: one new idea, four reformats,
 three channels, 45 minutes. **[docs/january-2027-topics-5x.md](docs/january-2027-topics-5x.md)**
 is the topic supply under that cadence: all 155 slots dated, tagged and sourced
