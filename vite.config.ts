@@ -40,6 +40,11 @@ function devApiPlugin(): Plugin {
   const routes: Record<string, string> = {
     "/api/lead": path.resolve(import.meta.dirname, "api", "lead.ts"),
     "/api/enquiry": path.resolve(import.meta.dirname, "api", "enquiry.ts"),
+    // The AI sales team: same real handlers as production, rules mode when
+    // MODEL_API_KEY is unset — which is also what production answers until
+    // a free key is added in Vercel.
+    "/api/chat": path.resolve(import.meta.dirname, "api", "chat.ts"),
+    "/api/team": path.resolve(import.meta.dirname, "api", "team.ts"),
   };
 
   async function handle(
