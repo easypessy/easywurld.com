@@ -31,11 +31,11 @@
     greeting:
       "Hello. You've reached Easywurld. Ask a question below, or tell us about your business and we'll reply on WhatsApp.",
 
-    /* Optional, for later. Leave null and the widget stays fully rule-based.
-       Set to a URL that accepts { messages: [...] } and returns { reply: "..." }
-       and free-form questions will be sent there instead of falling back.
-       See /chat/README-chat.md for free providers and the training brief. */
-    endpoint: null,
+    /* Free-form questions go to /api/chat (the Receptionist agent). It
+       answers from the published facts even with no model key set, and a
+       model reply is checked before it is shown. Set null to go back to
+       fully rule-based. See docs/ai-sales-team.md. */
+    endpoint: "/api/chat",
   };
 
   /* ---------------------------------------------------------------------------

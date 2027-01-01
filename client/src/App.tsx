@@ -18,6 +18,9 @@ const Contact = lazy(() => import("./pages/Contact"));
 const FreeReview = lazy(() => import("./pages/FreeReview"));
 const Answers = lazy(() => import("./pages/Answers"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+/* Owner console for the AI sales team. Deliberately unlisted: no nav link,
+   no sitemap entry, noindex from the page itself. Bookmark /sales-team. */
+const SalesTeam = lazy(() => import("./pages/SalesTeam"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 /** Layout opens every page at the top. A link like /services#copywriting should
@@ -54,6 +57,7 @@ function Router() {
         <Route path="/free-review" component={FreeReview} />
         <Route path="/answers" component={Answers} />
         <Route path="/privacy" component={Privacy} />
+        <Route path="/sales-team" component={SalesTeam} />
         <Route component={NotFound} />
       </Switch>
       <ScrollToSection />

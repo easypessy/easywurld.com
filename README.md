@@ -52,6 +52,11 @@ client/
 api/lead.ts             every form on the site posts here
 api/enquiry.ts          legacy brief endpoint (keep for old cached pages)
 api/_lib/leads.ts       validation, honeypot, throttling, forwarding
+api/chat.ts  api/team.ts  the AI sales team (docs/ai-sales-team.md)
+api/whatsapp.ts  api/voice.ts  the always-on desks (docs/calls-whatsapp-agents.md)
+api/_lib/team.ts        model runner + checks; rules mode without a key
+client/src/lib/salesTeam.ts  the agents' shared brain (scoring, drafts)
+client/src/pages/SalesTeam.tsx  the /sales-team owner console
 scripts/build-sitemap.mjs
 docs/                   leads setup, SEO/AEO checklist, video cadence
 ```
@@ -141,6 +146,26 @@ holds the Zoho volume limits, the tracker columns and the daily thirty minutes.
 The consent on the forms covers the enquiry only — leads are not a newsletter
 list.
 
+**[docs/ai-sales-team.md](docs/ai-sales-team.md)** is the team that works
+those playbooks: a Receptionist on the site chat (`/api/chat`), and Scout,
+Writer, Qualifier, Follow-up and Manager agents behind the owner console at
+`/sales-team` (unlisted, `noindex`). The shared brain is
+`client/src/lib/salesTeam.ts` — deterministic scoring, offer matching and
+playbook-true drafts that work with no model key. Set a free
+`MODEL_API_KEY` (and `TEAM_SECRET`) in Vercel and a model may phrase the
+chat/outreach drafts, inside the same checks: word limits, no invented
+price besides the ₦5,000 offers, no promised results. Nothing auto-sends —
+a person presses send in WhatsApp or Zoho.
+
+**[docs/calls-whatsapp-agents.md](docs/calls-whatsapp-agents.md)** adds the
+two always-on desks: a WhatsApp Desk answering inbound chats 24 hours a day
+(`POST /api/whatsapp`, Meta Cloud API) and a Calls Desk answering calls with
+a short spoken script (`POST /api/voice`, Twilio/TwiML or tap-to-talk).
+Inbound is unlimited and pay-per-use — Meta's first 1,000 WhatsApp service
+replies a month are free, then pennies per reply; per-minute call costs are
+in the doc's tables and the console's calculator. Both desks run in
+dry-run/simulator mode until `WHATSAPP_*` / `TWILIO_AUTH_TOKEN` are set.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a
@@ -156,12 +181,18 @@ Production is Vercel, building from `main`:
 
 Environment variables (see `.env.example`):
 
-| Name                | Where  | What                                         |
-| ------------------- | ------ | -------------------------------------------- |
-| `VITE_SITE_URL`     | build  | public origin for canonicals/sitemap/JSON-LD |
-| `VITE_ANALYTICS`    | build  | `false` drops Vercel Analytics               |
-| `LEADS_WEBHOOK_URL` | server | Apps Script `/exec` URL for lead capture     |
-| `LEADS_WEBHOOK_KEY` | server | must match `SCRIPT_KEY` in that script       |
+| Name                | Where  | What                                            |
+| ------------------- | ------ | ----------------------------------------------- |
+| `VITE_SITE_URL`     | build  | public origin for canonicals/sitemap/JSON-LD    |
+| `VITE_ANALYTICS`    | build  | `false` drops Vercel Analytics                  |
+| `LEADS_WEBHOOK_URL` | server | Apps Script `/exec` URL for lead capture        |
+| `LEADS_WEBHOOK_KEY` | server | must match `SCRIPT_KEY` in that script          |
+| `MODEL_API_KEY`     | server | optional: free model key for the sales team     |
+| `MODEL_BASE_URL`    | server | optional: provider base URL (default Gemini)    |
+| `MODEL_NAME`        | server | optional: model id (default `gemini-2.0-flash`) |
+| `TEAM_SECRET`       | server | optional: locks `/api/team` to the console      |
+| `WHATSAPP_*`        | server | optional: Meta Cloud API for the WhatsApp Desk  |
+| `TWILIO_AUTH_TOKEN` | server | optional: Calls Desk telephony                  |
 
 - build command `npm run build`, output `dist/public`
 - framework `vite`

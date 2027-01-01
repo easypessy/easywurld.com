@@ -40,6 +40,13 @@ function devApiPlugin(): Plugin {
   const routes: Record<string, string> = {
     "/api/lead": path.resolve(import.meta.dirname, "api", "lead.ts"),
     "/api/enquiry": path.resolve(import.meta.dirname, "api", "enquiry.ts"),
+    // The AI sales team: same real handlers as production, rules mode when
+    // MODEL_API_KEY is unset — which is also what production answers until
+    // a free key is added in Vercel.
+    "/api/chat": path.resolve(import.meta.dirname, "api", "chat.ts"),
+    "/api/team": path.resolve(import.meta.dirname, "api", "team.ts"),
+    "/api/whatsapp": path.resolve(import.meta.dirname, "api", "whatsapp.ts"),
+    "/api/voice": path.resolve(import.meta.dirname, "api", "voice.ts"),
   };
 
   async function handle(
@@ -62,7 +69,8 @@ function devApiPlugin(): Plugin {
         try {
           body = JSON.parse(raw || "{}");
         } catch {
-          body = {};
+          // Twilio posts form-encoded; parse it the same way.
+          body = Object.fromEntries(new URLSearchParams(raw));
         }
         const fakeRes = {
           statusCode: 200,
@@ -76,8 +84,13 @@ function devApiPlugin(): Plugin {
           json(payload: unknown) {
             send(this.statusCode, payload);
           },
-          end() {
-            res.end();
+          // TwiML/text bodies: forward the chunk verbatim. JSON content type
+          // only applies when the handler did not already set one.
+          end(chunk?: unknown) {
+            res.statusCode = this.statusCode;
+            if (typeof chunk === "string" && chunk && !res.getHeader("content-type"))
+              res.setHeader("content-type", "text/xml");
+            res.end(typeof chunk === "string" ? chunk : undefined);
           },
         };
         await mod.default(
@@ -85,6 +98,7 @@ function devApiPlugin(): Plugin {
             method: req.method,
             body,
             headers: req.headers,
+            url: req.url,
             socket: req.socket,
           },
           fakeRes
