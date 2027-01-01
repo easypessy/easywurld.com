@@ -50,6 +50,12 @@ On the public site, only the Receptionist is visible, inside the existing
 chat widget (free-form questions now go to `/api/chat`; the quick-reply
 buttons and the name/business/need form are unchanged).
 
+The two always-on desks — **WhatsApp Desk** (`/api/whatsapp`) and **Calls
+Desk** (`/api/voice`) — run the same brain on the channels clients use
+most, with simulators on the console's **WhatsApp Desk** and **Calls Desk**
+tabs and pay-per-use costs (no inbound cap; Meta's first 1,000 WhatsApp
+replies/month free). See **[calls-whatsapp-agents.md](calls-whatsapp-agents.md)**.
+
 ## Turning the model on (free, optional)
 
 Rules mode works today and may be all you ever need. To let a model phrase

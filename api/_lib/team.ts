@@ -32,6 +32,7 @@ import {
   buildFollowUp,
   buildWarmReply,
   buildWhatsAppCold,
+  callStep,
   dailyPlan,
   guardText,
   matchOffer,
@@ -39,6 +40,7 @@ import {
   receptionistReply,
   scoreLead,
   scoutPlan,
+  whatsappReply,
   wordCount,
   type AgentId,
   type Draft,
@@ -196,7 +198,8 @@ export async function runAgent(
   input: Input = {},
   messages?: ChatMessage[]
 ): Promise<AgentResult> {
-  const publicFacing = agent === "receptionist";
+  const publicFacing =
+    agent === "receptionist" || agent === "whatsapp" || agent === "calls";
   let result: AgentResult;
 
   switch (agent) {
@@ -212,6 +215,44 @@ export async function runAgent(
         data: {
           matchedOffer: matchOffer(history.map(m => m.content).join(" ")),
           matchedService: matchService(history.map(m => m.content).join(" ")),
+        },
+      };
+      break;
+    }
+    case "whatsapp": {
+      const msgs = messages ?? [
+        { role: "user" as const, content: str(input.message) },
+      ];
+      const history = msgs.filter(m => m.role !== "system");
+      const wa = whatsappReply(history);
+      result = {
+        agent,
+        mode: "rules",
+        text: wa.text,
+        data: {
+          intent: wa.intent,
+          handoff: wa.handoff,
+          matchedOffer: wa.matchedOffer,
+        },
+      };
+      break;
+    }
+    case "calls": {
+      const turn = callStep(
+        Number(input.step ?? 0),
+        str(input.utterance ?? input.message),
+        (input.collected ?? {}) as never
+      );
+      result = {
+        agent,
+        mode: "rules",
+        text: turn.say,
+        data: {
+          step: turn.step,
+          collected: turn.collected,
+          done: turn.done,
+          recordVoicemail: turn.recordVoicemail,
+          intent: turn.intent,
         },
       };
       break;
@@ -338,7 +379,10 @@ export async function runAgent(
   /* Model polish: receptionist and writer only, and only inside the rules.
      Scores, plans, refusals and caps above are never rewritten by a model. */
   const polishable =
-    (agent === "receptionist" || agent === "writer") &&
+    (agent === "receptionist" ||
+      agent === "whatsapp" ||
+      agent === "calls" ||
+      agent === "writer") &&
     result.text.trim().length > 0 &&
     result.data.ok !== false;
   if (!polishable || !modelConfigured()) return result;
@@ -346,16 +390,24 @@ export async function runAgent(
   const maxWords =
     agent === "receptionist"
       ? LIMITS.chatWords
-      : str(input.channel) === "email"
-        ? LIMITS.coldEmailWords
-        : LIMITS.whatsappWords;
+      : agent === "whatsapp"
+        ? 110
+        : agent === "calls"
+          ? LIMITS.callTurnWords
+          : str(input.channel) === "email"
+            ? LIMITS.coldEmailWords
+            : LIMITS.whatsappWords;
 
-  const system =
-    knowledgeBrief() +
-    `\n\nYour job now: ${agent === "receptionist" ? "answer the visitor in under 80 words, qualify (business type + need), and end with one clear next step (WhatsApp, the free check form, or the matching ₦5,000 offer)." : "rewrite the draft below in the same plain voice. Keep every fact, keep it under the word limit, add no new claim, price or greeting."}`;
+  const jobText =
+    agent === "receptionist" || agent === "whatsapp"
+      ? "answer in plain simple English, qualify (business type + need), and end with one clear next step (the free check, a callback, or the matching ₦5,000 offer). Simple Pidgin is welcome if the client writes in it — keep it respectful and clear."
+      : agent === "calls"
+        ? "write ONE spoken sentence-turn of at most 40 words. Say prices as words (five thousand naira). Ask at most one question. No lists, no links, no spelling out web addresses."
+        : "rewrite the draft below in the same plain voice. Keep every fact, keep it under the word limit, add no new claim, price or greeting.";
+  const system = knowledgeBrief() + `\n\nYour job now: ${jobText}`;
 
   const convo: ChatMessage[] =
-    agent === "receptionist" && messages
+    (agent === "receptionist" || agent === "whatsapp") && messages
       ? [
           { role: "system", content: system },
           ...messages.filter(m => m.role !== "system").slice(-6),

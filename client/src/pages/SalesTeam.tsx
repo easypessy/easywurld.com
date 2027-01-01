@@ -5,6 +5,7 @@ import {
   Copy,
   Mail,
   MessageCircle,
+  Phone,
   Search,
   Send,
 } from "lucide-react";
@@ -17,11 +18,17 @@ import {
   buildFollowUp,
   buildWarmReply,
   buildWhatsAppCold,
+  callGreeting,
+  callStep,
+  callSummary,
+  costEstimate,
   dailyPlan,
   phoneIntl,
   scoreLead,
   scoutPlan,
+  whatsappReply,
   wordCount,
+  type CallCollected,
   type FollowUpKind,
   type LeadLike,
 } from "@/lib/salesTeam";
@@ -43,7 +50,7 @@ import { Seo, Reveal } from "@/components/site/Layout";
  * enforce the playbook caps before another draft is marked sent.
  */
 
-type Tab = "qualify" | "outreach" | "scout" | "today";
+type Tab = "qualify" | "outreach" | "scout" | "whatsapp" | "calls" | "today";
 type Counters = { day: string; whatsapp: number; email: number };
 
 const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -106,6 +113,103 @@ const preStyle: React.CSSProperties = {
   lineHeight: 1.55,
   margin: "10px 0 14px",
 };
+
+/**
+ * "What does it cost to run without limit?" — pay-per-use arithmetic with
+ * Meta's and Twilio's published list rates. Inbound volume has no seat or
+ * message cap; the meter simply runs. Drag the numbers to your real day.
+ */
+function CostCalculator() {
+  const [chats, setChats] = useState(20);
+  const [replies, setReplies] = useState(4);
+  const [calls, setCalls] = useState(10);
+  const [minutes, setMinutes] = useState(3);
+  const [mode, setMode] = useState<"intl" | "browser" | "stream">("browser");
+  const est = costEstimate({
+    waChatsPerDay: chats,
+    waRepliesPerChat: replies,
+    callsPerDay: calls,
+    callMinutes: minutes,
+    callMode: mode,
+  });
+  const num = (
+    id: string,
+    label: string,
+    value: number,
+    set: (n: number) => void
+  ) => (
+    <div className="field" key={id}>
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        type="number"
+        min={0}
+        value={value}
+        onChange={e => set(Number(e.target.value))}
+      />
+    </div>
+  );
+  return (
+    <div style={{ marginTop: 28 }}>
+      <p className="eyebrow">
+        Cost calculator — unlimited inbound, pay-per-use
+      </p>
+      <p className="hint" style={{ margin: "6px 0 14px", maxWidth: "62ch" }}>
+        No seats, no message cap, no monthly agent fee. WhatsApp Desk and Calls
+        Desk answer every inbound chat and call, 24 hours a day; you pay only
+        for what Meta/Twilio deliver, at published list rates (Meta Oct 2026
+        card; Twilio voice page). Nigeria's exact WhatsApp rate sits in Meta's
+        regional card — the calculator uses a $0.012 planning rate, so confirm
+        it before budgeting.
+      </p>
+      <div className="grid-3">
+        {num("cost-chats", "Inbound WhatsApp chats / day", chats, setChats)}
+        {num("cost-replies", "Desk replies per chat", replies, setReplies)}
+        {num("cost-calls", "Inbound calls / day", calls, setCalls)}
+        {num("cost-minutes", "Average call minutes", minutes, setMinutes)}
+        <div className="field">
+          <label htmlFor="cost-mode">How calls reach the Desk</label>
+          <select
+            id="cost-mode"
+            value={mode}
+            onChange={e =>
+              setMode(e.target.value as "intl" | "browser" | "stream")
+            }
+          >
+            <option value="browser">
+              Tap-to-talk from site/WhatsApp (best in Nigeria)
+            </option>
+            <option value="intl">International answering number</option>
+            <option value="stream">
+              International number + streaming speech
+            </option>
+          </select>
+        </div>
+      </div>
+      <p className="hint">
+        At these numbers: {est.waRepliesPerMonth.toLocaleString()} WhatsApp
+        replies/month · {est.callMinutesPerMonth.toLocaleString()} call
+        minutes/month.
+      </p>
+      <ul style={{ marginTop: 8, fontSize: "var(--t-sm)", lineHeight: 1.55 }}>
+        {est.lines.map(l => (
+          <li key={l.label}>
+            <strong>{l.label}:</strong> ${l.monthlyUSD.toFixed(2)}/month —{" "}
+            {l.note}
+          </li>
+        ))}
+      </ul>
+      <p style={{ marginTop: 10 }}>
+        <strong>
+          About ${est.totalUSD.toFixed(2)} / month (≈ ₦
+          {Math.round(est.totalNGN).toLocaleString()} at ₦1,500/$1 planning
+          rate)
+        </strong>{" "}
+        — and it only grows if customers actually talk to you.
+      </p>
+    </div>
+  );
+}
 
 export default function SalesTeam() {
   const [tab, setTab] = useState<Tab>("qualify");
@@ -336,6 +440,100 @@ export default function SalesTeam() {
   );
   const planMinutes = plan.reduce((n, s) => n + s.minutes, 0);
 
+  /* ------------------------------------------------- WhatsApp Desk simulator */
+  type WaLine = { from: "client" | "desk"; text: string };
+  const [waLines, setWaLines] = useState<WaLine[]>([]);
+  const [waInput, setWaInput] = useState("");
+  const [waMeta, setWaMeta] = useState<{
+    intent: string;
+    handoff: boolean;
+    offer: string | null;
+  } | null>(null);
+  const sendWa = (raw: string) => {
+    const text = raw.trim();
+    if (!text) return;
+    const history = [
+      ...waLines.map(l => ({
+        role: l.from === "client" ? "user" : "assistant",
+        content: l.text,
+      })),
+      { role: "user", content: text },
+    ];
+    const reply = whatsappReply(history);
+    setWaLines(p => [
+      ...p,
+      { from: "client", text },
+      { from: "desk", text: reply.text },
+    ]);
+    setWaMeta({
+      intent: reply.intent,
+      handoff: reply.handoff,
+      offer: reply.matchedOffer?.name ?? null,
+    });
+    setWaInput("");
+  };
+
+  /* ------------------------------------------------------ Calls Desk simulator */
+  type CallLine = { who: "caller" | "easywurld"; text: string };
+  const [callLines, setCallLines] = useState<CallLine[]>([]);
+  const [callLive, setCallLive] = useState(false);
+  const [callSecs, setCallSecs] = useState(0);
+  const [callStepN, setCallStepN] = useState(0);
+  const [callCollected, setCallCollected] = useState<CallCollected>({});
+  const [callDone, setCallDone] = useState(false);
+
+  useEffect(() => {
+    if (!callLive) return;
+    const id = setTimeout(() => setCallSecs(s => s + 1), 1000);
+    return () => clearTimeout(id);
+  }, [callLive, callSecs]);
+
+  const startCallSim = () => {
+    setCallLines([{ who: "easywurld", text: callGreeting() }]);
+    setCallLive(true);
+    setCallSecs(0);
+    setCallStepN(0);
+    setCallCollected({});
+    setCallDone(false);
+  };
+  const sayOnCall = (raw: string) => {
+    const text = raw.trim();
+    if (!text || !callLive) return;
+    const turn = callStep(callStepN, text, callCollected);
+    setCallLines(p => [
+      ...p,
+      { who: "caller", text },
+      {
+        who: "easywurld",
+        text:
+          turn.say +
+          (turn.recordVoicemail ? "  [voicemail recording starts]" : ""),
+      },
+    ]);
+    setCallCollected(turn.collected);
+    setCallStepN(turn.step);
+    if (turn.done) {
+      setCallDone(true);
+      setCallLive(false);
+    }
+  };
+  const callClock = `${Math.floor(callSecs / 60)}:${String(callSecs % 60).padStart(2, "0")}`;
+  const callEndSummary = useMemo(
+    () =>
+      callDone || !callLive
+        ? callSummary(
+            callCollected,
+            callLines
+              .map(
+                l => `${l.who === "caller" ? "Caller" : "Easywurld"}: ${l.text}`
+              )
+              .join("\n")
+          )
+        : null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [callDone]
+  );
+
   const setLeadField =
     (k: keyof LeadLike) =>
     (
@@ -425,7 +623,9 @@ export default function SalesTeam() {
                 ["qualify", "1 · Qualify a lead"],
                 ["outreach", "2 · Write outreach"],
                 ["scout", "3 · Scout a trade & area"],
-                ["today", "4 · Today’s 30 minutes"],
+                ["whatsapp", "4 · WhatsApp Desk"],
+                ["calls", "5 · Calls Desk"],
+                ["today", "6 · Today’s 30 minutes"],
               ] as [Tab, string][]
             ).map(([id, label]) => (
               <button
@@ -990,6 +1190,436 @@ export default function SalesTeam() {
                 label="Copy sheet row starter"
               />
             </div>
+          </div>
+        </section>
+      )}
+
+      {tab === "whatsapp" && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="grid-2" style={{ alignItems: "start" }}>
+              <div>
+                <p className="eyebrow">
+                  WhatsApp Desk · talk to it like a client
+                </p>
+                <p
+                  className="hint"
+                  style={{ margin: "8px 0 12px", maxWidth: "52ch" }}
+                >
+                  This is the exact brain behind <code>/api/whatsapp</code>.
+                  Type or tap a scenario and watch how it chats: short plain
+                  replies, one offer matched to the problem, a human exit on
+                  request, and STOP honoured instantly.
+                </p>
+                <div
+                  style={{
+                    border: "1px solid var(--line)",
+                    borderRadius: 10,
+                    background: "var(--white)",
+                    padding: 16,
+                    minHeight: 260,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                  }}
+                  aria-live="polite"
+                >
+                  {waLines.length === 0 && (
+                    <p className="hint">
+                      No messages yet. Say hello below — or run a scenario.
+                    </p>
+                  )}
+                  {waLines.map((l, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        alignSelf:
+                          l.from === "client" ? "flex-end" : "flex-start",
+                        background:
+                          l.from === "client"
+                            ? "#D9F2E3"
+                            : "var(--paper, #F4EFE4)",
+                        border: "1px solid var(--line)",
+                        borderRadius: 10,
+                        padding: "8px 12px",
+                        maxWidth: "82%",
+                        fontSize: "var(--t-sm)",
+                        lineHeight: 1.45,
+                      }}
+                    >
+                      {l.text}
+                    </div>
+                  ))}
+                </div>
+                <form
+                  onSubmit={e => {
+                    e.preventDefault();
+                    sendWa(waInput);
+                  }}
+                  style={{ display: "flex", gap: 8, marginTop: 10 }}
+                >
+                  <input
+                    aria-label="Type as a WhatsApp client"
+                    placeholder="Type as a client… e.g. how much is a website?"
+                    value={waInput}
+                    onChange={e => setWaInput(e.target.value)}
+                    style={{
+                      flex: 1,
+                      border: "1px solid var(--line)",
+                      borderRadius: 4,
+                      padding: "10px 12px",
+                    }}
+                  />
+                  <button type="submit" className="btn btn-wa">
+                    <MessageCircle size={16} /> Send
+                  </button>
+                </form>
+                <div className="filters" style={{ marginTop: 10 }}>
+                  {[
+                    "How much is a website?",
+                    "I need a website this week",
+                    "Can I talk to a person?",
+                    "My customers message me on WhatsApp and I lose chats",
+                    "STOP",
+                  ].map(s => (
+                    <button key={s} type="button" onClick={() => sendWa(s)}>
+                      {s}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  style={{ marginTop: 12 }}
+                  onClick={() => {
+                    setWaLines([]);
+                    setWaMeta(null);
+                  }}
+                >
+                  Clear chat
+                </button>
+              </div>
+              <div aria-live="polite">
+                <p className="eyebrow">How the Desk decided</p>
+                {waMeta ? (
+                  <ul
+                    style={{
+                      marginTop: 10,
+                      fontSize: "var(--t-sm)",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    <li>
+                      Intent: <strong>{waMeta.intent}</strong>
+                    </li>
+                    <li>
+                      Offer matched:{" "}
+                      <strong>
+                        {waMeta.offer ?? "none yet — still qualifying"}
+                      </strong>
+                    </li>
+                    <li>
+                      Human handoff:{" "}
+                      <strong>
+                        {waMeta.handoff ? "yes — a person replies next" : "no"}
+                      </strong>
+                    </li>
+                  </ul>
+                ) : (
+                  <p className="hint" style={{ marginTop: 10 }}>
+                    Send a message to see intent, offer match and handoff
+                    decisions here.
+                  </p>
+                )}
+                <p className="eyebrow" style={{ marginTop: 18 }}>
+                  The rules it chats by
+                </p>
+                <ul
+                  style={{
+                    marginTop: 8,
+                    fontSize: "var(--t-sm)",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <li>
+                    Every inbound message answered — day or night, no cap. The
+                    client started the chat.
+                  </li>
+                  <li>
+                    Price rule: ₦5,000 offers named plainly; service work priced
+                    only after the job is known.
+                  </li>
+                  <li>
+                    “Human”, “call me” → a person takes over, and the Desk says
+                    so.
+                  </li>
+                  <li>“STOP” → removed, no argument, no more messages.</li>
+                  <li>
+                    Cold first-touch messages stay human-sent at ≤15/day (Writer
+                    drafts) — that cap protects the number.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <CostCalculator />
+          </div>
+        </section>
+      )}
+
+      {tab === "calls" && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="grid-2" style={{ alignItems: "start" }}>
+              <div>
+                <p className="eyebrow">
+                  Calls Desk · hear the flow as a transcript
+                </p>
+                <p
+                  className="hint"
+                  style={{ margin: "8px 0 12px", maxWidth: "54ch" }}
+                >
+                  This is the exact script behind <code>/api/voice</code>. Start
+                  a demo call, then speak/type as the caller. Three questions,
+                  short spoken turns, price handled without derailing — and
+                  anything unresolved ends in a voicemail, never a dead end.
+                </p>
+                <div
+                  style={{
+                    border: "1px solid var(--line)",
+                    borderRadius: 10,
+                    background: "var(--white)",
+                    padding: 16,
+                    minHeight: 260,
+                  }}
+                >
+                  <p style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <Phone size={18} />
+                    <strong>
+                      {callLive
+                        ? `Live demo call · ${callClock}`
+                        : callDone
+                          ? `Call ended · ${callClock}`
+                          : "No call yet"}
+                    </strong>
+                  </p>
+                  <div
+                    aria-live="polite"
+                    style={{
+                      marginTop: 12,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 8,
+                    }}
+                  >
+                    {callLines.length === 0 && (
+                      <p className="hint">
+                        Press “Start demo call”, then answer as the caller.
+                      </p>
+                    )}
+                    {callLines.map((l, i) => (
+                      <p
+                        key={i}
+                        style={{
+                          fontSize: "var(--t-sm)",
+                          lineHeight: 1.5,
+                          alignSelf:
+                            l.who === "caller" ? "flex-end" : "flex-start",
+                          maxWidth: "85%",
+                        }}
+                      >
+                        <span className="hint">
+                          {l.who === "caller" ? "Caller" : "Easywurld"}:{" "}
+                        </span>
+                        {l.text}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+                {!callLive && !callDone && (
+                  <button
+                    type="button"
+                    className="btn btn-solid"
+                    style={{ marginTop: 12 }}
+                    onClick={startCallSim}
+                  >
+                    <Phone size={16} /> Start demo call
+                  </button>
+                )}
+                {callLive && (
+                  <>
+                    <form
+                      onSubmit={e => {
+                        e.preventDefault();
+                        sayOnCall(
+                          document.getElementById("call-say")
+                            ? (
+                                document.getElementById(
+                                  "call-say"
+                                ) as HTMLInputElement
+                              ).value
+                            : ""
+                        );
+                        (
+                          document.getElementById(
+                            "call-say"
+                          ) as HTMLInputElement
+                        ).value = "";
+                      }}
+                      style={{ display: "flex", gap: 8, marginTop: 10 }}
+                    >
+                      <input
+                        id="call-say"
+                        aria-label="Say this as the caller"
+                        placeholder="Say this as the caller…"
+                        style={{
+                          flex: 1,
+                          border: "1px solid var(--line)",
+                          borderRadius: 4,
+                          padding: "10px 12px",
+                        }}
+                      />
+                      <button type="submit" className="btn btn-solid">
+                        Speak
+                      </button>
+                    </form>
+                    <div className="filters" style={{ marginTop: 10 }}>
+                      {[
+                        "I run a restaurant in Lekki",
+                        "How much does it cost?",
+                        "I need it this week",
+                        "Can I talk to a person?",
+                        "Not interested",
+                      ].map(s => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => sayOnCall(s)}
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      style={{ marginTop: 12 }}
+                      onClick={() => {
+                        setCallLive(false);
+                        setCallDone(true);
+                      }}
+                    >
+                      End call
+                    </button>
+                  </>
+                )}
+                {callDone && callEndSummary && (
+                  <div style={{ marginTop: 16 }} aria-live="polite">
+                    <p className="eyebrow">
+                      End of call · logged for the sheet
+                    </p>
+                    <p
+                      style={{
+                        marginTop: 8,
+                        fontSize: "var(--t-sm)",
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      <strong>{callEndSummary.tier}</strong> (
+                      {callEndSummary.score}/100)
+                      {callEndSummary.matchedOffer && (
+                        <> · Offer: {callEndSummary.matchedOffer.name}</>
+                      )}
+                      <br />
+                      {callEndSummary.nextAction}
+                    </p>
+                    <pre
+                      style={preStyle}
+                    >{`Outreach row (tab-separated, paste into the sheet):\n${callEndSummary.sheetRow}`}</pre>
+                    <p style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                      <CopyButton
+                        text={callLines
+                          .map(
+                            l =>
+                              `${l.who === "caller" ? "Caller" : "Easywurld"}: ${l.text}`
+                          )
+                          .join("\n")}
+                        label="Copy transcript"
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-ghost"
+                        onClick={startCallSim}
+                      >
+                        <Phone size={16} /> Call again
+                      </button>
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div>
+                <p className="eyebrow">How the Desk chats on a call</p>
+                <ol
+                  style={{
+                    marginTop: 10,
+                    fontSize: "var(--t-sm)",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  <li>
+                    <strong>Greet + one question:</strong> “What does your
+                    business do?”
+                  </li>
+                  <li>
+                    <strong>Need:</strong> “What are you trying to fix first?”
+                  </li>
+                  <li>
+                    <strong>Timeline:</strong> “When do you want it done by?” —
+                    “this week” is noted and speeds everything up.
+                  </li>
+                  <li>
+                    <strong>Price, if asked:</strong> five-thousand-naira guides
+                    now; service jobs priced after scope. Then straight back to
+                    the question — no derail, no hard sell.
+                  </li>
+                  <li>
+                    <strong>Number:</strong> “What WhatsApp number should we
+                    reach you on?”
+                  </li>
+                  <li>
+                    <strong>Close:</strong> the matched offer or the free
+                    3-point check, confirmed, goodbye.
+                  </li>
+                </ol>
+                <p className="eyebrow" style={{ marginTop: 16 }}>
+                  Exits that always work
+                </p>
+                <ul
+                  style={{
+                    marginTop: 8,
+                    fontSize: "var(--t-sm)",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  <li>
+                    “Talk to a person” → callback promised today; number
+                    captured or voicemail taken.
+                  </li>
+                  <li>“Not interested” → polite goodbye, no argument.</li>
+                  <li>
+                    Silence / unclear audio → one repeat, then voicemail. Nobody
+                    hangs up on a robot maze.
+                  </li>
+                </ul>
+                <p className="hint" style={{ marginTop: 12 }}>
+                  In Nigeria the cheapest door in is tap-to-talk: a “Call
+                  Easywurld” button on the site or WhatsApp label opens this
+                  same Desk over the caller’s data — no international dialling.
+                  An international answering number works too; the calculator
+                  below compares both.
+                </p>
+              </div>
+            </div>
+            <CostCalculator />
           </div>
         </section>
       )}

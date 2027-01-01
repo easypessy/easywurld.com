@@ -53,6 +53,7 @@ api/lead.ts             every form on the site posts here
 api/enquiry.ts          legacy brief endpoint (keep for old cached pages)
 api/_lib/leads.ts       validation, honeypot, throttling, forwarding
 api/chat.ts  api/team.ts  the AI sales team (docs/ai-sales-team.md)
+api/whatsapp.ts  api/voice.ts  the always-on desks (docs/calls-whatsapp-agents.md)
 api/_lib/team.ts        model runner + checks; rules mode without a key
 client/src/lib/salesTeam.ts  the agents' shared brain (scoring, drafts)
 client/src/pages/SalesTeam.tsx  the /sales-team owner console
@@ -156,6 +157,15 @@ chat/outreach drafts, inside the same checks: word limits, no invented
 price besides the ₦5,000 offers, no promised results. Nothing auto-sends —
 a person presses send in WhatsApp or Zoho.
 
+**[docs/calls-whatsapp-agents.md](docs/calls-whatsapp-agents.md)** adds the
+two always-on desks: a WhatsApp Desk answering inbound chats 24 hours a day
+(`POST /api/whatsapp`, Meta Cloud API) and a Calls Desk answering calls with
+a short spoken script (`POST /api/voice`, Twilio/TwiML or tap-to-talk).
+Inbound is unlimited and pay-per-use — Meta's first 1,000 WhatsApp service
+replies a month are free, then pennies per reply; per-minute call costs are
+in the doc's tables and the console's calculator. Both desks run in
+dry-run/simulator mode until `WHATSAPP_*` / `TWILIO_AUTH_TOKEN` are set.
+
 ## Being found
 
 `/answers` is the answer-engine page: 14 real questions, each with a
@@ -181,6 +191,8 @@ Environment variables (see `.env.example`):
 | `MODEL_BASE_URL`    | server | optional: provider base URL (default Gemini)    |
 | `MODEL_NAME`        | server | optional: model id (default `gemini-2.0-flash`) |
 | `TEAM_SECRET`       | server | optional: locks `/api/team` to the console      |
+| `WHATSAPP_*`        | server | optional: Meta Cloud API for the WhatsApp Desk  |
+| `TWILIO_AUTH_TOKEN` | server | optional: Calls Desk telephony                  |
 
 - build command `npm run build`, output `dist/public`
 - framework `vite`

@@ -38,12 +38,23 @@ export const LIMITS = {
   whatsappWords: 70,
   coldEmailWords: 120,
   chatWords: 80,
+  /** Meta gives each business number 1,000 free service replies a month. */
+  whatsappFreePerMonth: 1000,
+  /** One spoken turn on a call. Short is not rude; long is unlistenable. */
+  callTurnWords: 40,
 } as const;
 
 /* ------------------------------------------------------------------ agents */
 
 export type AgentId =
-  "receptionist" | "scout" | "writer" | "qualifier" | "followup" | "manager";
+  | "receptionist"
+  | "whatsapp"
+  | "calls"
+  | "scout"
+  | "writer"
+  | "qualifier"
+  | "followup"
+  | "manager";
 
 export type Agent = {
   id: AgentId;
@@ -60,6 +71,20 @@ export const AGENTS: Agent[] = [
     job: "Answers visitors on the site chat, asks what business they run, and moves warm chats to WhatsApp or the form.",
     runs: "On the website, whenever someone types a question.",
     limit: "About 80 words. Never quotes a service price.",
+  },
+  {
+    id: "whatsapp",
+    name: "WhatsApp Desk",
+    job: "Answers every inbound WhatsApp chat, day and night: price questions, qualify, book the free check, hand over to a person on request.",
+    runs: "On the business WhatsApp number, the moment a message lands.",
+    limit: "Inbound is unlimited. Cold outbound stays at the playbook cap.",
+  },
+  {
+    id: "calls",
+    name: "Calls Desk",
+    job: "Answers calls in a calm spoken voice: three short questions, the price rule, then a callback or a voicemail with the facts captured.",
+    runs: "On the answering number and the tap-to-talk button, 24 hours a day.",
+    limit: "Short spoken turns. A human takes over on request, or at close.",
   },
   {
     id: "scout",
@@ -896,4 +921,394 @@ export function receptionistReply(
   return cap(
     "I can point you to the right help. Tell me what your business does and what you are trying to fix — a website, Google visibility, chat replies, posts, or words — and I will name one starting place."
   );
+}
+
+/* --------------------------------------------------------- whatsapp desk */
+
+/**
+ * The WhatsApp Desk brain for inbound chats. Same facts and price rule as
+ * the Receptionist, plus the two things WhatsApp chats need that a web form
+ * does not: an instant "talk to a person" exit, and a STOP that ends the
+ * conversation for good. Inbound volume is unlimited — the client started
+ * the chat; the cold-outbound caps in the playbook still apply to messages
+ * Easywurld starts.
+ */
+export type WaIntent =
+  "stop" | "human" | "price" | "urgent" | "greeting" | "thanks" | "other";
+
+export type WaReply = {
+  text: string;
+  intent: WaIntent;
+  handoff: boolean;
+  matchedOffer: OfferMatch | null;
+};
+
+/**
+ * A price QUESTION, not the word "prices" inside a problem statement
+ * ("people cannot see our prices" is a need, not a price ask).
+ */
+const isPriceQuestion = (t: string): boolean =>
+  /\b(how much|what does it cost|what will it cost|your price|your cost|your charges?)\b/.test(
+    t
+  ) ||
+  /\bprice\b/.test(t) ||
+  /\bcost\b/.test(t);
+
+export function whatsappReply(
+  messages: { role: string; content: string }[]
+): WaReply {
+  const last =
+    [...messages].reverse().find(m => m.role === "user")?.content ?? "";
+  const t = last.trim().toLowerCase();
+  const matchedOffer = matchOffer(last);
+
+  if (/^(stop|remove|unsubscribe|leave me alone|no more messages)\b/.test(t))
+    return {
+      text: "Okay, thank you. I have removed your number. We will not message you again.",
+      intent: "stop",
+      handoff: false,
+      matchedOffer: null,
+    };
+
+  if (
+    /\b(human|real person|someone real|talk to a person|call me|agent please)\b/.test(
+      t
+    )
+  )
+    return {
+      text: "Of course. I will have a person reply here shortly. While you wait — what business do you run, and what do you need help with? That way the reply can answer you directly.",
+      intent: "human",
+      handoff: true,
+      matchedOffer,
+    };
+
+  if (
+    /\b(good morning|good afternoon|good evening|hello|hi|hey)\b/.test(t) &&
+    t.length < 40
+  )
+    return {
+      text: "Hello, welcome to Easywurld. What does your business do, and what are you trying to fix?",
+      intent: "greeting",
+      handoff: false,
+      matchedOffer: null,
+    };
+
+  const urgent = URGENT.test(last);
+  const intent: WaIntent = isPriceQuestion(t)
+    ? "price"
+    : urgent
+      ? "urgent"
+      : /\b(thank|thanks|great|perfect|that works)\b/.test(t)
+        ? "thanks"
+        : "other";
+
+  let text = receptionistReply(messages);
+  // WhatsApp is a conversation, not a web page: drop the page addresses.
+  text = text
+    .replace(/\s*at \/offers\/[\w-]+/g, "")
+    .replace(/\s*at \/offers\b/g, " on the Offers page")
+    .replace(/\s*\/offers\/[\w-]+/g, "");
+  if (urgent && intent !== "price")
+    // "human" already returned above
+    text = `Noted — soon matters. ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+
+  // "human" returned earlier with handoff: true — never reached here.
+  return {
+    text: guardText(text, { publicFacing: true }),
+    intent,
+    handoff: false,
+    matchedOffer,
+  };
+}
+
+/* -------------------------------------------------------------- calls desk */
+
+/**
+ * The Calls Desk: a spoken, step-by-step conversation. Each turn is short
+ * enough to say out loud. The flow asks exactly three qualifying questions
+ * (business, need, timeline), answers price questions without derailing,
+ * jumps to a callback on "human", and closes politely on "stop" or
+ * "not interested". Anything unanswered ends in a recorded voicemail, so no
+ * caller is ever lost to a wrong turn.
+ *
+ * Stateless by design — the telephony webhook carries `collected` answers
+ * from turn to turn in the action URL, so the same engine runs behind
+ * Twilio TwiML, a streaming voice provider, or the console simulator.
+ */
+export type CallCollected = {
+  business?: string;
+  need?: string;
+  timeline?: string;
+  number?: string;
+};
+
+export type CallTurn = {
+  say: string;
+  step: number;
+  collected: CallCollected;
+  done: boolean;
+  recordVoicemail: boolean;
+  intent: WaIntent | "not-interested" | "number";
+};
+
+const CALL_PRICE =
+  "Our guides and packs are five thousand naira each. A website or service job depends on the job, so we price it after we know the work.";
+const CALL_QUESTIONS = [
+  "What does your business do?",
+  "What are you trying to fix first?",
+  "When do you want it done by?",
+  "What WhatsApp number should we reach you on?",
+];
+
+export function callGreeting(): string {
+  return `Hello, thank you for calling Easywurld. ${CALL_QUESTIONS[0]}`;
+}
+
+export function callStep(
+  step: number,
+  utteranceRaw: string,
+  collected: CallCollected = {}
+): CallTurn {
+  const utterance = utteranceRaw.trim();
+  const t = utterance.toLowerCase();
+  const next = { ...collected };
+  const done = (
+    say: string,
+    intent: CallTurn["intent"],
+    record = false
+  ): CallTurn => ({
+    say: guardText(say, { publicFacing: true }),
+    step: 99,
+    collected: next,
+    done: true,
+    recordVoicemail: record,
+    intent,
+  });
+
+  if (
+    /^(stop|remove|no thanks|not interested|don't call|no longer interested)/.test(
+      t
+    ) ||
+    /\b(not interested|stop calling)\b/.test(t)
+  )
+    return done(
+      "No problem at all. Thank you for your time. We will leave you in peace.",
+      "not-interested"
+    );
+
+  if (
+    /\b(human|real person|someone real|talk to a person|agent please|call me back)\b/.test(
+      t
+    )
+  ) {
+    next.number = utterance.match(/(\+?[\d][\d\s-]{7,})/)?.[1]?.trim();
+    return done(
+      `Of course. I will arrange a callback.${next.number ? ` We have ${next.number}.` : " Please leave your name and number after the tone."} Someone will call you back today.`,
+      "human",
+      !next.number
+    );
+  }
+
+  if (!utterance || /^(sorry|i did ?n'?t|speak up|repeat)/.test(t))
+    return {
+      say: guardText(
+        `Sorry, I did not catch that. ${CALL_QUESTIONS[Math.min(step, 3)]}`,
+        { publicFacing: true }
+      ),
+      step,
+      collected: next,
+      done: false,
+      recordVoicemail: false,
+      intent: "other",
+    };
+
+  if (isPriceQuestion(t))
+    return {
+      say: guardText(`${CALL_PRICE} ${CALL_QUESTIONS[Math.min(step, 3)]}`, {
+        publicFacing: true,
+      }),
+      step,
+      collected: next,
+      done: false,
+      recordVoicemail: false,
+      intent: "price",
+    };
+
+  // Store the answer for the question that was just asked, then move on.
+  const offer = matchOffer(utterance);
+  if (step === 0) next.business = utterance;
+  else if (step === 1) next.need = utterance;
+  else if (step === 2) next.timeline = utterance;
+  else if (step === 3)
+    next.number =
+      utterance.match(/(\+?[\d][\d\s-]{7,})/)?.[1]?.trim() ?? utterance;
+
+  if (step >= 3) {
+    const pitch = offer
+      ? `For that, ${offer.name} is five thousand naira and you can start today.`
+      : "We also offer a free three-point check of your website — what costs you enquiries, what to fix first, and what to leave alone.";
+    return done(
+      `Thank you. ${pitch} We will reach you on WhatsApp shortly with the details. Goodbye for now.`,
+      "number"
+    );
+  }
+
+  const urgentPrefix = URGENT.test(utterance) ? "Noted, soon matters. " : "";
+  return {
+    say: guardText(`${urgentPrefix}${CALL_QUESTIONS[step + 1]}`, {
+      publicFacing: true,
+    }),
+    step: step + 1,
+    collected: next,
+    done: false,
+    recordVoicemail: false,
+    intent: URGENT.test(utterance) ? "urgent" : "other",
+  };
+}
+
+/** End-of-call summary: what to log in the sheet and what happens next. */
+export function callSummary(collected: CallCollected, transcript: string) {
+  const q = scoreLead({
+    business: collected.business ?? "",
+    need: collected.need ?? "",
+    message: collected.need ?? "",
+    whatsapp: collected.number ?? "",
+    timeline: collected.timeline ?? "",
+  });
+  return {
+    tier: q.tier,
+    score: q.score,
+    matchedOffer: q.matchedOffer,
+    nextAction:
+      q.tier === "Hot" || q.tier === "Warm"
+        ? "Call back or WhatsApp within the hour — the answer is already warm."
+        : "Send the free three-point check promise by WhatsApp today, then one follow-up if quiet.",
+    sheetRow: [
+      new Date().toISOString().slice(0, 10),
+      collected.business ?? "",
+      "Phone call",
+      "",
+      "",
+      collected.number ?? "",
+      transcript ? transcript.slice(0, 120) : (collected.need ?? ""),
+      "0",
+      new Date().toISOString().slice(0, 10),
+      "Yes",
+      "Replied",
+      `Call Desk · ${q.tier} (${q.score}/100)`,
+    ].join("\t"),
+  };
+}
+
+/* -------------------------------------------------------------- cost model */
+
+/**
+ * Planning-rate cost model for the two always-on desks. Rates are the
+ * published list prices (Meta Oct 2026 rate card; Twilio voice page) with
+ * Nigeria's WhatsApp service rate taken at a $0.012 planning assumption —
+ * Nigeria sits in Meta's regional pricing, so confirm the exact naira rate
+ * on the rate card before budgeting. Tuition: inbound usage is pay-per-use
+ * with no seat or message cap; the only fixed cost is the phone number.
+ */
+export const NGN_PER_USD = 1500;
+export const COST_RATES = {
+  whatsappServicePerMessage: 0.012, // planning assumption, per delivered reply
+  whatsappFreePerMonth: LIMITS.whatsappFreePerMonth,
+  numberPerMonth: 1.15,
+  inboundMinute: 0.0085, // international/local number, receive
+  browserMinute: 0.004, // tap-to-talk: browser/app leg, both directions
+  gatherPerUse: 0.02, // Twilio speech gather, per turn
+  streamingSttPerMinute: 0.0043, // Deepgram-class streaming transcription
+} as const;
+
+export type CostLine = { label: string; monthlyUSD: number; note: string };
+
+export function costEstimate(input: {
+  waChatsPerDay: number;
+  waRepliesPerChat: number;
+  callsPerDay: number;
+  callMinutes: number;
+  /** intl: clients dial an international answering number.
+   *  browser: tap-to-talk from the site or WhatsApp (recommended in NG).
+   *  stream: intl number + streaming speech (cheapest at call volume). */
+  callMode: "intl" | "browser" | "stream";
+}): {
+  lines: CostLine[];
+  totalUSD: number;
+  totalNGN: number;
+  waRepliesPerMonth: number;
+  callMinutesPerMonth: number;
+} {
+  const days = 30;
+  const clamp = (n: number, max: number) =>
+    Math.max(0, Math.min(max, Number.isFinite(n) ? n : 0));
+  const chats = clamp(input.waChatsPerDay, 1000);
+  const replies = clamp(input.waRepliesPerChat, 20);
+  const calls = clamp(input.callsPerDay, 1000);
+  const minutes = clamp(input.callMinutes, 30);
+
+  const waRepliesPerMonth = Math.round(chats * days * replies);
+  const waPaid = Math.max(
+    0,
+    waRepliesPerMonth - COST_RATES.whatsappFreePerMonth
+  );
+  const callMinutesPerMonth = Math.round(calls * days * minutes);
+
+  const lines: CostLine[] = [
+    {
+      label: "WhatsApp replies (Meta service messages)",
+      monthlyUSD: waPaid * COST_RATES.whatsappServicePerMessage,
+      note: `First ${COST_RATES.whatsappFreePerMonth.toLocaleString()} replies/month free, then $${COST_RATES.whatsappServicePerMessage} each. Customers' own messages are never charged.`,
+    },
+    {
+      label: "Answering number rental",
+      monthlyUSD: input.callMode === "browser" ? 0 : COST_RATES.numberPerMonth,
+      note:
+        input.callMode === "browser"
+          ? "Tap-to-talk needs no rented number — the caller taps Call in your site or WhatsApp."
+          : "One international answering number (Twilio has no Nigerian voice numbers).",
+    },
+  ];
+
+  if (input.callMode === "browser") {
+    lines.push({
+      label: "Tap-to-talk calls (browser/app leg)",
+      monthlyUSD: callMinutesPerMonth * COST_RATES.browserMinute,
+      note: "Client taps Call on your site or WhatsApp and talks over data. No international dialling, no number rental needed for these.",
+    });
+  } else {
+    lines.push({
+      label: "Call minutes received",
+      monthlyUSD: callMinutesPerMonth * COST_RATES.inboundMinute,
+      note: "Per minute, rounded up by the carrier. The caller pays their own phone company to reach the number.",
+    });
+    if (input.callMode === "intl") {
+      lines.push({
+        label: "Speech turns (listen-and-answer)",
+        monthlyUSD: calls * days * 4 * COST_RATES.gatherPerUse,
+        note: "About 4 spoken turns per call. Fine for a few calls a day; streaming wins beyond that.",
+      });
+    } else {
+      lines.push({
+        label: "Streaming speech-to-text",
+        monthlyUSD: callMinutesPerMonth * COST_RATES.streamingSttPerMinute,
+        note: "Continuous transcription — cheaper than per-turn gathers once calls pass a few a day.",
+      });
+    }
+  }
+
+  lines.push({
+    label: "Hosting + the agents' brain",
+    monthlyUSD: 0,
+    note: "Runs on the existing Vercel serverless functions. Rules mode is free; model overflow, if ever needed, is fractions of a cent per chat.",
+  });
+
+  const totalUSD = lines.reduce((n, l) => n + l.monthlyUSD, 0);
+  return {
+    lines,
+    totalUSD,
+    totalNGN: totalUSD * NGN_PER_USD,
+    waRepliesPerMonth,
+    callMinutesPerMonth,
+  };
 }
