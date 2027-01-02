@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,833
+Your homepage looks fine. To you.
+
+2
+00:00:04,233 --> 00:00:07,933
+On a phone, it opens with a logo and a menu.
+
+3
+00:00:08,333 --> 00:00:12,567
+Five seconds pass. The offer is still not there.
+
+4
+00:00:12,967 --> 00:00:17,467
+A stranger asks: what is sold here? For whom?
+
+5
+00:00:17,867 --> 00:00:21,967
+Where is the price, the condition, the contact?
+
+6
+00:00:22,367 --> 00:00:26,100
+If the first screen stays silent, they leave.
+
+7
+00:00:26,500 --> 00:00:30,500
+Move the offer above the fold, in plain text.
+
+8
+00:00:30,900 --> 00:00:34,800
+Put one contact route where the thumb already is.
+
+9
+00:00:35,200 --> 00:00:39,967
+Open your homepage now. What can you read in five seconds?

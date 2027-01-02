@@ -1,0 +1,90 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1244,
+  "source": "JAN27 D02 S1 script v1 (production/d02-homepage/SCRIPT.md) from calendar hook direction; voice-00 measured clips, 12f gaps, 45f tail",
+  "scenes": [
+    {
+      "id": "L1",
+      "start": 0,
+      "voiceEnd": 115,
+      "end": 127,
+      "audio": "vo/line1.mp3",
+      "text": "Your homepage looks fine. To you.",
+      "durationSec": 3.82
+    },
+    {
+      "id": "L2",
+      "start": 127,
+      "voiceEnd": 238,
+      "end": 250,
+      "audio": "vo/line2.mp3",
+      "text": "On a phone, it opens with a logo and a menu.",
+      "durationSec": 3.7
+    },
+    {
+      "id": "L3",
+      "start": 250,
+      "voiceEnd": 377,
+      "end": 389,
+      "audio": "vo/line3.mp3",
+      "text": "Five seconds pass. The offer is still not there.",
+      "durationSec": 4.22
+    },
+    {
+      "id": "L4",
+      "start": 389,
+      "voiceEnd": 524,
+      "end": 536,
+      "audio": "vo/line4.mp3",
+      "text": "A stranger asks: what is sold here? For whom?",
+      "durationSec": 4.49
+    },
+    {
+      "id": "L5",
+      "start": 536,
+      "voiceEnd": 659,
+      "end": 671,
+      "audio": "vo/line5.mp3",
+      "text": "Where is the price, the condition, the contact?",
+      "durationSec": 4.1
+    },
+    {
+      "id": "L6",
+      "start": 671,
+      "voiceEnd": 783,
+      "end": 795,
+      "audio": "vo/line6.mp3",
+      "text": "If the first screen stays silent, they leave.",
+      "durationSec": 3.74
+    },
+    {
+      "id": "L7",
+      "start": 795,
+      "voiceEnd": 915,
+      "end": 927,
+      "audio": "vo/line7.mp3",
+      "text": "Move the offer above the fold, in plain text.",
+      "durationSec": 4.01
+    },
+    {
+      "id": "L8",
+      "start": 927,
+      "voiceEnd": 1044,
+      "end": 1056,
+      "audio": "vo/line8.mp3",
+      "text": "Put one contact route where the thumb already is.",
+      "durationSec": 3.89
+    },
+    {
+      "id": "L9",
+      "start": 1056,
+      "voiceEnd": 1199,
+      "end": 1211,
+      "audio": "vo/line9.mp3",
+      "text": "Open your homepage now. What can you read in five seconds?",
+      "durationSec": 4.78
+    }
+  ]
+}
