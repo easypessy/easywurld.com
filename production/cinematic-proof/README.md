@@ -20,3 +20,12 @@ Voice-00 lines 1 + 8 of the approved D01 rework script over a synthesized pad sc
 6. Tap (shot2) — rows light OFFER/CONDITIONS/CONTACT in sequence — L7–L8. ITU stat beat: glass data panels, bounded labels — L5/L6 alt order per script.
 7. To-camera close, small Happy New Year 2027 — L9.
 Each shot generated from the approved presenter reference for consistency, then the same custom renderer at 1080×1920/30 fps with the measured voice timeline.
+
+## Full D01 film (2 Jan 2027, realistic talking-head direction)
+Owner update: *no cartoon — realistic photoreal AI influencer, talking-head, seamless editing, on Drive.*
+- Renderer: `build_d01_cinematic.py` (Pillow/NumPy, 1080x1920 @ 30 fps, 1460 frames). Timeline from `production/d01-rework/timeline.json`, voice-00 lines 1-9.
+- Presenter shots: `talkA-midspk.png` (mid-speech), `talkB-wide.png` / `talkC-closed.png` (mouth variants edited from talkA for speaking motion), `shot1-pointing.png`, `shot2-tap.png`, `broll-glassphone.png` (glass phone close-up).
+- Beats: talking-head segs 1/7/9 with mouth-shape blends + push-ins; pointing seg 2; glass-phone segs 3-4 (rows light OFFER -> CONDITIONS -> CONTACT); bounded ITU stat panels segs 5-6 ("WORLD 76%" / "AFRICA 42%", not Nigeria, not buyers); tap seg 8 with pulse; self-check pills + Happy New Year 2027 badge seg 9. Letterbox, grain, vignette, synthesized pad + voice.
+- **Master:** `JAN27-D01-CINEMATIC-1080.mp4` — 48.69 s, H.264 1080x1920/AAC stereo, decode OK, mean -19.8 dB / max -3.2 dBFS. Drive: https://drive.google.com/file/d/19-eNHTwOhJboyTKghPBiAs7CjHRjKs0M/view?usp=drivesdk (folder `15U5UX5SzQV4gbQE3hoWzDESDiit4h6qF`).
+- QA defects found and fixed before upload: stat-panel text overflow (panel widened, fonts reduced), glass rows spilling past phone (repositioned), Pillow RGBA draw replacing pixels (moved to transparent-layer composite), last-second black fade (now gradual numpy fade), self-check pill checkmarks overlapping text (dynamic pill width). Verified from decoded MP4 frames at 15.8 s / 27.5 s / 38.3 s / 44 s / 47.8 s.
+- **Honest limit:** no true lip-sync/moving talking-head generation is available; motion is push-ins, breathing sway and mouth-shape blends over photoreal stills, with voice-over narration. If a real lip-sync tool is approved/available later, the same shots can be re-generated as moving video.
